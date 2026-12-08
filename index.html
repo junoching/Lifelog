@@ -378,7 +378,7 @@
     <button class="nav-row" id="navToday">今日<span class="chev">›</span></button>
     <button class="nav-row" id="navSearch">搜尋<span class="chev">›</span></button>
     <button class="nav-row" id="navMonth">月曆<span class="chev">›</span></button>
-    <button class="nav-row" id="navMonthly">每月支出<span class="chev">›</span></button>
+    <button class="nav-row" id="navMonthly">每月總覽<span class="chev">›</span></button>
     <button class="nav-row" id="navSettings">設定<span class="chev">›</span></button>
   </div>
 </div>
@@ -437,7 +437,7 @@
 <div class="page-overlay" id="monthlyPage">
   <div class="page-head">
     <button id="monthlyBack" aria-label="返回">‹</button>
-    <h2>每月支出</h2>
+    <h2>每月總覽</h2>
   </div>
   <div class="ov-nav">
     <button id="ovPrev" aria-label="上個月">‹</button>
@@ -447,6 +447,7 @@
   <div class="spend-hero"><small>本月總支出</small><strong id="ovTotal">$0</strong></div>
   <p class="ov-meta" id="ovMeta"></p>
   <div id="ovBudget"></div>
+  <div id="ovRecap"></div>
   <div id="ovCats"></div>
   <div id="ovList"></div>
 </div>
@@ -499,7 +500,7 @@
     if(!raw)return;
     try{
       var s=JSON.parse(raw);
-      tasks=(s.tasks||[]).map(function(x){return {t:String(x.t||''),done:!!x.done,off:offFromDateStr(x.date),time:x.time||null,rep:(x.rep==='w'||x.rep==='m')?x.rep:null,rd:(+x.rd>=1&&+x.rd<=31)?+x.rd:null};}).filter(function(x){return x.t&&x.off!==null;});
+      tasks=(s.tasks||[]).map(function(x){return {t:String(x.t||''),done:!!x.done,off:offFromDateStr(x.date),time:x.time||null,rep:(x.rep==='w'||x.rep==='m')?x.rep:null,rd:(+x.rd>=1&&+x.rd<=31)?+x.rd:null,doff:x.doneDate?offFromDateStr(x.doneDate):null};}).filter(function(x){return x.t&&x.off!==null;});
       overdue=(s.overdue||[]).map(function(x){return {t:String(x.t||''),fromDate:x.fromDate||dateStrFromOff(0),rep:(x.rep==='w'||x.rep==='m')?x.rep:null,rd:(+x.rd>=1&&+x.rd<=31)?+x.rd:null};}).filter(function(x){return x.t;});
       expenses=(s.expenses||[]).map(function(x){return {t:String(x.t||''),amt:+x.amt||0,cat:x.cat||'其他',off:offFromDateStr(x.date),link:x.link||null};}).filter(function(x){return x.t&&x.off!==null&&x.amt>0;});
       quickExp=(s.quick||[]).map(function(x){return {t:String(x.t||''),amt:+x.amt||0,cat:x.cat||'其他'};}).filter(function(x){return x.t&&x.amt>0;});
@@ -514,7 +515,7 @@
   function saveState(){
     try{
       localStorage.setItem(LS_KEY,JSON.stringify({
-        tasks:tasks.map(function(x){return {t:x.t,done:x.done,date:dateStrFromOff(x.off),time:x.time,rep:x.rep||null,rd:x.rd||null};}),
+        tasks:tasks.map(function(x){return {t:x.t,done:x.done,date:dateStrFromOff(x.off),time:x.time,rep:x.rep||null,rd:x.rd||null,doneDate:x.doff==null?null:dateStrFromOff(x.doff)};}),
         overdue:overdue.map(function(x){return {t:x.t,fromDate:x.fromDate,rep:x.rep||null,rd:x.rd||null};}),
         expenses:expenses.map(function(x){return {t:x.t,amt:x.amt,cat:x.cat,date:dateStrFromOff(x.off),link:x.link};}),
         quick:quickExp.map(function(x){return {t:x.t,amt:x.amt,cat:x.cat};}),
@@ -857,7 +858,7 @@
     var ed=e.target.closest('[data-edit-task]');
     if(ed){openEdit('task',+ed.dataset.editTask);return;}
     var row=e.target.closest('[data-task]');if(!row)return;
-    if(row.dataset.done){var ri=+row.dataset.task;tasks[ri].done=false;enterTaskIdx=ri;renderAll();toast('已重新開啟');return;}
+    if(row.dataset.done){var ri=+row.dataset.task;tasks[ri].done=false;tasks[ri].doff=null;enterTaskIdx=ri;renderAll();toast('已重新開啟');return;}
     var ci=+row.dataset.task;
     completeTask(ci);
     toast('已完成',{label:'記錄支出',ms:4500,fn:function(){openLinkSheet(ci);}});
@@ -883,7 +884,7 @@
      相關支出改做完成後補記：toast 出「記錄支出」先開 linkSheet，
      嗰度㩒邊度關都唔會改動任何狀態。 */
   function completeTask(i){
-    var t=tasks[i];t.done=true;
+    var t=tasks[i];t.done=true;t.doff=0;
     if(t.rep){
       var noff=nextRepOff(t);
       if(noff!==null&&!tasks.some(function(y){return !y.done&&y.t===t.t&&y.rep===t.rep&&y.off===noff;})){
@@ -1162,7 +1163,7 @@
     rd.readAsText(f);
   });
 
-  /* ---- 每月支出總覽（lite） ---- */
+  /* ---- 每月總覽（支出＋輕量回顧） ---- */
   var ovY=today.getFullYear(), ovM=today.getMonth();
   function renderMonthly(){
     $('ovLabel').textContent=ovY+'年'+(ovM+1)+'月';
@@ -1170,6 +1171,13 @@
     var total=list.reduce(function(s,x){return s+x.amt;},0);
     $('ovTotal').textContent=fmtAmt(total);
     $('ovBudget').innerHTML=budget?budgetHTML(total):'';
+    var jList=journal.filter(function(x){var d=dateOf(x.off);return d.getFullYear()===ovY&&d.getMonth()===ovM;});
+    var jDays={};jList.forEach(function(x){jDays[x.off]=1;});
+    var doneN=tasks.filter(function(x){if(!x.done)return false;var d=dateOf(x.doff!=null?x.doff:x.off);return d.getFullYear()===ovY&&d.getMonth()===ovM;}).length;
+    var recap='';
+    if(jList.length)recap+='<div class="bd-row"><div class="bd-head"><span>日記</span><span class="bd-amt">'+Object.keys(jDays).length+' 日 · '+jList.length+' 則</span></div></div>';
+    if(doneN)recap+='<div class="bd-row"><div class="bd-head"><span>待辦</span><span class="bd-amt">完成 '+doneN+' 件</span></div></div>';
+    $('ovRecap').innerHTML=recap?'<div class="card" style="padding:14px 16px;margin:14px 0">'+recap+'</div>':'';
     if(!list.length){$('ovMeta').textContent='';$('ovCats').innerHTML='';$('ovList').innerHTML=emptyState('exp','本月尚無支出記錄。');return;}
     var daysInMonth=new Date(ovY,ovM+1,0).getDate();
     var elapsed=(ovY===today.getFullYear()&&ovM===today.getMonth())?today.getDate():daysInMonth;
