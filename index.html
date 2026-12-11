@@ -379,6 +379,7 @@
     <button class="nav-row" id="navSearch">搜尋<span class="chev">›</span></button>
     <button class="nav-row" id="navMonth">月曆<span class="chev">›</span></button>
     <button class="nav-row" id="navMonthly">每月總覽<span class="chev">›</span></button>
+    <button class="nav-row" id="navInbox">未排期待辦<span style="color:var(--muted);font-size:14px;font-weight:600" id="inboxCount"></span><span class="chev">›</span></button>
     <button class="nav-row" id="navSettings">設定<span class="chev">›</span></button>
   </div>
 </div>
@@ -452,6 +453,19 @@
   <div id="ovList"></div>
 </div>
 
+<div class="page-overlay" id="inboxPage">
+  <div class="page-head">
+    <button id="inboxBack" aria-label="返回">‹</button>
+    <h2>未排期待辦</h2>
+  </div>
+  <p class="ov-meta" style="text-align:left">諗到先記低，遲啲先排期。</p>
+  <div class="card" id="inboxList" style="padding:6px 16px"></div>
+  <div class="composer" id="inboxComposer">
+    <input id="inboxInput" placeholder="諗到嘢，打低先…" enterkeyhint="done" maxlength="140">
+    <button class="add-btn" id="inboxAdd">+</button>
+  </div>
+</div>
+
 <div class="sheet-backdrop" id="editSheet">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editTitle">
     <h3 id="editTitle">編輯</h3>
@@ -500,7 +514,7 @@
     if(!raw)return;
     try{
       var s=JSON.parse(raw);
-      tasks=(s.tasks||[]).map(function(x){return {t:String(x.t||''),done:!!x.done,off:offFromDateStr(x.date),time:x.time||null,rep:(x.rep==='w'||x.rep==='m')?x.rep:null,rd:(+x.rd>=1&&+x.rd<=31)?+x.rd:null,doff:x.doneDate?offFromDateStr(x.doneDate):null};}).filter(function(x){return x.t&&x.off!==null;});
+      tasks=(s.tasks||[]).map(function(x){return {t:String(x.t||''),done:!!x.done,off:offFromDateStr(x.date),time:x.time||null,rep:(x.rep==='w'||x.rep==='m')?x.rep:null,rd:(+x.rd>=1&&+x.rd<=31)?+x.rd:null,doff:x.doneDate?offFromDateStr(x.doneDate):null};}).filter(function(x){return x.t&&(x.off!==null||x.date==null);});
       overdue=(s.overdue||[]).map(function(x){return {t:String(x.t||''),fromDate:x.fromDate||dateStrFromOff(0),rep:(x.rep==='w'||x.rep==='m')?x.rep:null,rd:(+x.rd>=1&&+x.rd<=31)?+x.rd:null};}).filter(function(x){return x.t;});
       expenses=(s.expenses||[]).map(function(x){return {t:String(x.t||''),amt:+x.amt||0,cat:x.cat||'其他',off:offFromDateStr(x.date),link:x.link||null};}).filter(function(x){return x.t&&x.off!==null&&x.amt>0;});
       quickExp=(s.quick||[]).map(function(x){return {t:String(x.t||''),amt:+x.amt||0,cat:x.cat||'其他'};}).filter(function(x){return x.t&&x.amt>0;});
@@ -515,7 +529,7 @@
   function saveState(){
     try{
       localStorage.setItem(LS_KEY,JSON.stringify({
-        tasks:tasks.map(function(x){return {t:x.t,done:x.done,date:dateStrFromOff(x.off),time:x.time,rep:x.rep||null,rd:x.rd||null,doneDate:x.doff==null?null:dateStrFromOff(x.doff)};}),
+        tasks:tasks.map(function(x){return {t:x.t,done:x.done,date:x.off==null?null:dateStrFromOff(x.off),time:x.time,rep:x.rep||null,rd:x.rd||null,doneDate:x.doff==null?null:dateStrFromOff(x.doff)};}),
         overdue:overdue.map(function(x){return {t:x.t,fromDate:x.fromDate,rep:x.rep||null,rd:x.rd||null};}),
         expenses:expenses.map(function(x){return {t:x.t,amt:x.amt,cat:x.cat,date:dateStrFromOff(x.off),link:x.link};}),
         quick:quickExp.map(function(x){return {t:x.t,amt:x.amt,cat:x.cat};}),
@@ -639,7 +653,7 @@
     var w=document.querySelector('.wrap');
     w.classList.remove('day-swap');void w.offsetWidth;w.classList.add('day-swap');
   }
-  function renderAll(){renderWeek();renderTasks();renderOverdue();renderExpenses();renderQuickExp();renderBudgetLine();renderJournal();saveState();enterTaskIdx=-1;enterExpIdx=-1;popTaskIdx=-1;}
+  function renderAll(){renderWeek();renderTasks();renderOverdue();renderExpenses();renderQuickExp();renderBudgetLine();renderJournal();renderInbox();saveState();enterTaskIdx=-1;enterExpIdx=-1;popTaskIdx=-1;}
   function gotoDay(off){selOffset=off;stripBase=mondayOf(dateOf(off));$('taskComposer').style.display='none';$('expComposer').style.display='none';$('journalComposer').style.display='none';renderAll();daySwap();window.scrollTo({top:0,behavior:'smooth'});}
 
   $('weekStrip').addEventListener('click',function(e){
@@ -656,13 +670,14 @@
     renderAll();daySwap();window.scrollTo({top:0,behavior:'smooth'});
   });
 
-  var viewY, viewM, monthNav=false;
+  var viewY, viewM, monthNav=false, schedIdx=null;
   // 新增列目標日期（同而家睇緊嗰日分開）：揀日期只記低，唔即時跳頁；撳「＋」嗰下先跳過去
   var composerOff=null;
   function pickTarget(){return ($('taskComposer').style.display!=='none'&&composerOff!==null)?composerOff:selOffset;}
   function renderComposerDate(){var off=pickTarget();$('taskDateBtn').textContent=off===0?'今日':fmt(dateOf(off));}
-  function openMonth(){var d=dateOf(pickTarget());viewY=d.getFullYear();viewM=d.getMonth();renderMonth();$('monthSheet').classList.add('open');}
-  function openMonthNav(){monthNav=true;var d=dateOf(selOffset);viewY=d.getFullYear();viewM=d.getMonth();renderMonth();$('monthSheet').classList.add('open');}
+  function openMonth(){schedIdx=null;var d=dateOf(pickTarget());viewY=d.getFullYear();viewM=d.getMonth();renderMonth();$('monthSheet').classList.add('open');}
+  function openMonthNav(){schedIdx=null;monthNav=true;var d=dateOf(selOffset);viewY=d.getFullYear();viewM=d.getMonth();renderMonth();$('monthSheet').classList.add('open');}
+  function openMonthSched(i){schedIdx=i;viewY=today.getFullYear();viewM=today.getMonth();renderMonth();$('monthSheet').classList.add('open');}
   function renderMonth(){
     $('mcalLabel').textContent=viewY+'年'+(viewM+1)+'月';
     var first=new Date(viewY,viewM,1), startIdx=(first.getDay()+6)%7, days=new Date(viewY,viewM+1,0).getDate();
@@ -681,10 +696,11 @@
     var b=e.target.closest('[data-moff]');if(!b)return;
     var off=+b.dataset.moff;$('monthSheet').classList.remove('open');
     if(monthNav){monthNav=false;gotoDay(off);return;}
+    if(schedIdx!=null){var ti=schedIdx;schedIdx=null;tasks[ti].off=off;renderAll();toast('已排期到 '+fmt(dateOf(off)));return;}
     composerOff=off;
     renderComposerDate();
   });
-  $('monthSheet').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
+  $('monthSheet').addEventListener('click',function(e){if(e.target===this){schedIdx=null;this.classList.remove('open');}});
   $('menuBtn').addEventListener('click',function(){$('navSheet').classList.add('open');});
   $('navSheet').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
   $('navToday').addEventListener('click',function(){$('navSheet').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});});
@@ -697,14 +713,14 @@
     var q=$('searchInput').value.trim().toLowerCase(), box=$('searchResults');
     if(!q){box.innerHTML='<div class="page-empty">輸入關鍵字，搜尋所有待辦與支出。</div>';return;}
     function hit(t){return String(t||'').toLowerCase().indexOf(q)>-1;}
-    var th=tasks.filter(function(x){return hit(x.t);}).sort(function(a,b){return b.off-a.off;});
+    var th=tasks.filter(function(x){return hit(x.t);}).sort(function(a,b){return (b.off==null?-1e9:b.off)-(a.off==null?-1e9:a.off);});
     var oh=overdue.filter(function(x){return hit(x.t);});
     var eh=expenses.filter(function(x){return hit(x.t)||hit(x.cat);}).sort(function(a,b){return b.off-a.off;});
     if(!th.length&&!oh.length&&!eh.length){box.innerHTML=emptyState('search','找不到相關記錄。');return;}
     var html='';
     if(th.length||oh.length){
       html+='<h3 class="sr-group">待辦</h3>';
-      th.forEach(function(x){html+='<button class="sr-row" data-sr-off="'+x.off+'"><span class="sr-t">'+esc(x.t)+'<small>'+fmt(dateOf(x.off))+(x.time?' · '+esc(x.time):'')+'</small></span><span class="sr-side state">'+(x.done?'已完成':'未完成')+'</span></button>';});
+      th.forEach(function(x){html+=x.off==null?'<button class="sr-row" data-sr-inbox="1"><span class="sr-t">'+esc(x.t)+'<small>未排期</small></span><span class="sr-side state">未排期</span></button>':'<button class="sr-row" data-sr-off="'+x.off+'"><span class="sr-t">'+esc(x.t)+'<small>'+fmt(dateOf(x.off))+(x.time?' · '+esc(x.time):'')+'</small></span><span class="sr-side state">'+(x.done?'已完成':'未完成')+'</span></button>';});
       oh.forEach(function(x){html+='<button class="sr-row" data-sr-off="0"><span class="sr-t">'+esc(x.t)+'<small>未完成 · 原定 '+esc(overdueLabel(x.fromDate))+'</small></span><span class="sr-side state">未完成</span></button>';});
     }
     if(eh.length){
@@ -716,7 +732,7 @@
   $('navSearch').addEventListener('click',function(){$('navSheet').classList.remove('open');$('searchPage').classList.add('open');renderSearch();setTimeout(function(){$('searchInput').focus();},250);});
   $('searchBack').addEventListener('click',function(){$('searchPage').classList.remove('open');});
   $('searchInput').addEventListener('input',renderSearch);
-  $('searchResults').addEventListener('click',function(e){var b=e.target.closest('[data-sr-off]');if(!b)return;$('searchPage').classList.remove('open');gotoDay(+b.dataset.srOff);});
+  $('searchResults').addEventListener('click',function(e){var ib=e.target.closest('[data-sr-inbox]');if(ib){$('searchPage').classList.remove('open');renderInbox();$('inboxPage').classList.add('open');return;}var b=e.target.closest('[data-sr-off]');if(!b)return;$('searchPage').classList.remove('open');gotoDay(+b.dataset.srOff);});
   $('monthlyBack').addEventListener('click',function(){$('monthlyPage').classList.remove('open');});
 
   var editTarget=null, editRepVal=null;
@@ -1173,7 +1189,7 @@
     $('ovBudget').innerHTML=budget?budgetHTML(total):'';
     var jList=journal.filter(function(x){var d=dateOf(x.off);return d.getFullYear()===ovY&&d.getMonth()===ovM;});
     var jDays={};jList.forEach(function(x){jDays[x.off]=1;});
-    var doneN=tasks.filter(function(x){if(!x.done)return false;var d=dateOf(x.doff!=null?x.doff:x.off);return d.getFullYear()===ovY&&d.getMonth()===ovM;}).length;
+    var doneN=tasks.filter(function(x){if(!x.done||(x.off==null&&x.doff==null))return false;var d=dateOf(x.doff!=null?x.doff:x.off);return d.getFullYear()===ovY&&d.getMonth()===ovM;}).length;
     var recap='';
     if(jList.length)recap+='<div class="bd-row"><div class="bd-head"><span>日記</span><span class="bd-amt">'+Object.keys(jDays).length+' 日 · '+jList.length+' 則</span></div></div>';
     if(doneN)recap+='<div class="bd-row"><div class="bd-head"><span>待辦</span><span class="bd-amt">完成 '+doneN+' 件</span></div></div>';
@@ -1199,6 +1215,34 @@
     }
     $('ovList').innerHTML=html;
   }
+  /* ---- 未排期待辦 Inbox ---- */
+  function renderInbox(){
+    var list=tasks.map(function(x,i){return {x:x,i:i};}).filter(function(o){return o.x.off==null;});
+    $('inboxCount').textContent=list.length?('（'+list.length+'）'):'';
+    $('inboxList').innerHTML=list.map(function(o){var x=o.x;
+      return '<div class="swipe" tabindex="0" role="group" aria-label="未排期待辦"><div class="row swipe-content"><div></div><div class="label">'+esc(x.t)+'<small>未排期</small></div><div class="chips" style="margin:0"><button class="on" data-sched="'+o.i+'">排期</button></div></div><span class="swipe-actions" inert><button class="swipe-act del" data-del-inbox="'+o.i+'">刪除</button></span></div>';
+    }).join('')||emptyState('task','暫時未有未排期嘅待辦。');
+  }
+  $('inboxList').addEventListener('click',function(e){
+    var sc=e.target.closest('[data-sched]');
+    if(sc){openMonthSched(+sc.dataset.sched);return;}
+    var del=e.target.closest('[data-del-inbox]');
+    if(del){
+      var di=+del.dataset.delInbox,swEl=del.closest('.swipe');
+      if(swEl)swEl.classList.add('row-exit');
+      setTimeout(function(){deleteWithUndo(tasks,di,'已刪除待辦');},200);
+      return;
+    }
+  });
+  function addInbox(){
+    var v=$('inboxInput').value.trim();if(!v)return;
+    tasks.push({t:v,done:false,off:null,time:null,rep:null,rd:null,doff:null});
+    $('inboxInput').value='';renderAll();toast('已記低');
+  }
+  $('inboxAdd').addEventListener('click',addInbox);
+  $('inboxInput').addEventListener('keydown',function(e){if(e.key==='Enter')addInbox();});
+  $('navInbox').addEventListener('click',function(){$('navSheet').classList.remove('open');renderInbox();$('inboxPage').classList.add('open');});
+  $('inboxBack').addEventListener('click',function(){$('inboxPage').classList.remove('open');});
   $('ovPrev').addEventListener('click',function(){ovM--;if(ovM<0){ovM=11;ovY--;}renderMonthly();});
   $('ovNext').addEventListener('click',function(){ovM++;if(ovM>11){ovM=0;ovY++;}renderMonthly();});
 
