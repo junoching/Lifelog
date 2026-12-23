@@ -355,7 +355,7 @@ button.panel:active .pin{transform:scale(.94)}
 
 /* calendar panel: mini month stretched to fill the compartment */
 .calpanel .pin{padding:14px 14px 10px;justify-content:center}
-.panelhead{display:flex;align-items:center;justify-content:center;gap:8px;padding-right:36px}
+.panelhead{display:flex;align-items:center;justify-content:center;gap:8px}
 .panelhead .pt{font-size:19px;font-weight:700;color:var(--hi)}
 .panelhead .obj{width:28px;height:28px}
 .mini{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:1fr;flex:1;width:100%;margin-top:8px;
@@ -761,7 +761,6 @@ html[data-kind="minimal"] .qslot .catkeys{margin-top:10px}
   .clockpanel .digital{font-size:39px}
   .calpanel .pin{padding:12px 10px 8px}
   .panelhead .pt{font-size:17px}
-  .panelhead{padding-right:33px}
   .panelhead .obj{width:25px;height:25px}
   .widepanel .pin{gap:9px;padding:8px 10px 12px}
   .widepanel .obj{width:40px;height:40px}
@@ -855,7 +854,6 @@ body.editing .wall .panel.placeholder.landing{background:transparent;outline-col
 .widepanel[data-size="4x2"] .wtext{font-size:16px}
 .calpanel[data-size="4x2"] .mini{font-size:19px}
 .calpanel[data-size="4x2"] .panelhead .pt{font-size:24px}
-.calpanel[data-size="4x2"] .panelhead{padding-right:42px}
 .calpanel[data-size="4x2"] .panelhead .obj{width:34px;height:34px}
 @media(prefers-reduced-motion:reduce){
   .panel{animation:none}
@@ -1730,7 +1728,7 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · v36</span>
+    <span class="demo" id="saveState">本機保存 · v37</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
@@ -1979,7 +1977,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · v36":"未能本機保存 · v36";
+  if(el)el.textContent=storageOk?"本機保存 · v37":"未能本機保存 · v37";
 }
 
 /* ---------- little objects that sit on the material ---------- */
