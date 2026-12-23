@@ -271,8 +271,14 @@ button{cursor:pointer;border:0;background:none;color:inherit;padding:0}
 .view.on{display:block}
 svg.obj{display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
 
-/* ---------- status strip ---------- */
-.topbar{height:48px;display:flex;align-items:center;gap:10px;padding:0 12px;
+/* ---------- status strip ----------
+   Home-screen standalone (black-translucent status bar + viewport-fit=cover)
+   draws the page under the iOS status bar / Dynamic Island, so the strip
+   reserves the top safe-area inset above its 48px row; the inset is 0 in a
+   Safari tab and in the Muse shell, leaving those layouts unchanged. */
+.topbar{min-height:calc(48px + env(safe-area-inset-top,0px));
+  display:flex;align-items:center;gap:10px;
+  padding:env(safe-area-inset-top,0px) 12px 0;
   background:var(--mat-b);box-shadow:var(--bevel);font-size:13px}
 .segs{display:flex;gap:2px;flex:none}
 .segs i{width:14px;height:14px;display:block;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
@@ -414,7 +420,7 @@ button.panel:active .pin{transform:scale(.94)}
    labels on material strips (never floating on the black groove),
    content optically centred like the home panels. */
 section.sub{padding-bottom:26px;background:var(--mat-b);
-  min-height:calc(100dvh - 48px -
+  min-height:calc(100dvh - 48px - env(safe-area-inset-top,0px) -
     max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .subhead{position:relative;height:58px;display:flex;align-items:center;justify-content:center;
   background:var(--sec);
@@ -628,7 +634,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pale);outline-o
 /* home wall fills the screen: the last compartment row stretches
    so no empty strip is left under the wall */
 html:not([data-kind="minimal"]) #view-home.on{display:flex;flex-direction:column;
-  min-height:calc(100dvh - 48px -
+  min-height:calc(100dvh - 48px - env(safe-area-inset-top,0px) -
     max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #wall{display:flex;flex-direction:column;flex:1}
 #wall .wall:last-child{flex:1;
@@ -743,7 +749,7 @@ html[data-kind="minimal"] .qslot .catkeys{margin-top:10px}
 @media(max-width:480px){
   .themestrip .sw{width:30px;height:30px}
   .themestrip button{min-height:68px}
-  .topbar{gap:8px;padding:0 10px}
+  .topbar{gap:8px;padding:env(safe-area-inset-top,0px) 10px 0}
   .segs i{width:11px;height:11px}
   .topbar .demo{font-size:10.5px}
   .icopanel .pin{padding:11px 2px 1px;gap:3px}
@@ -784,7 +790,8 @@ html[data-kind="minimal"] .qslot .catkeys{margin-top:10px}
   color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;
   box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
 /* ---------- long-press panel editing （擬物 edit mode) ---------- */
-.editbar{position:sticky;top:0;z-index:35;display:flex;align-items:center;gap:10px;
+.editbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:35;
+  display:flex;align-items:center;gap:10px;
   padding:9px 12px;background:var(--sec);box-shadow:var(--bevel);margin-top:2px}
 .editbar .einfo{flex:1;min-width:0}
 .editbar .et{font-size:16px;font-weight:700;letter-spacing:.2em;color:var(--sec-ink);
@@ -1212,7 +1219,8 @@ html[data-kind="minimal"] #editBar{display:none!important}
 html[data-kind="minimal"] svg.obj{filter:none}
 
 /* header: v2 big date + summary strip */
-html[data-kind="minimal"] .topbar{height:auto;flex-wrap:wrap;gap:12px;padding:26px 16px 6px;
+html[data-kind="minimal"] .topbar{height:auto;min-height:0;flex-wrap:wrap;gap:12px;
+  padding:calc(26px + env(safe-area-inset-top,0px)) 16px 6px;
   background:none;box-shadow:none}
 html[data-kind="minimal"] .segs{display:none}
 html[data-kind="minimal"] .topbar .date{flex:1 1 100%;font-size:44px;font-weight:900;
@@ -1373,7 +1381,8 @@ html[data-kind="minimal"] .shell{max-width:600px;
     box-shadow:0 30px 80px rgba(70,70,140,.25);min-height:calc(100dvh - 56px)}
 }
 /* header: small muted line over a bold date, round white keys */
-html[data-kind="minimal"] .topbar{align-items:center;gap:10px;padding:30px 20px 2px}
+html[data-kind="minimal"] .topbar{align-items:center;gap:10px;
+  padding:calc(30px + env(safe-area-inset-top,0px)) 20px 2px}
 html[data-kind="minimal"] .topbar .date{flex:1 1 auto;display:flex;flex-direction:column;
   font-size:29px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
 html[data-kind="minimal"] .topbar .date small{order:-1;font-size:13px;font-weight:500;
