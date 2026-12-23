@@ -19,7 +19,7 @@
 :root{
   /* 擬物 material: one dark brushed surface, compartments divided by grooves.
      Colour lives in the small objects sitting on it, not in the panels. */
-  --bg:#101214; --groove:#0a0b0c;
+  --bg:#101214; --groove:#0a0b0c; --seam:3px;
   --ink:#f3f1ea; --muted:#a8a59c; --faint:#74726b;
   --red:#e23a2e; --blue:#4a90c4; --pale:#a9c6de; --cream:#f0e6cf;
   --gold:#e8b13a; --green:#5da863; --lilac:#c3a6cf;
@@ -292,7 +292,7 @@ svg.obj{display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
 /* ---------- section bars (genre strips) ---------- */
 .secbar{position:relative;height:46px;display:flex;align-items:center;justify-content:center;
   background:var(--sec);
-  box-shadow:var(--bevel);margin-top:2px}
+  box-shadow:var(--bevel);margin-top:var(--seam)}
 .secbar .t{font-size:17px;font-weight:500;letter-spacing:.32em;text-indent:.32em;color:var(--sec-ink);
   text-shadow:var(--tsh)}
 .secbar .cnt{position:absolute;right:12px;min-width:24px;height:24px;border-radius:12px;
@@ -302,12 +302,13 @@ svg.obj{display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
 .secbar .cnt.red{background:radial-gradient(circle at 35% 30%,#ff8a7a,var(--red) 65%,#a51f14)}
 
 /* ---------- panel compartments ----------
-   One groove rhythm everywhere: 2px between compartments inside a
-   wall, and the same 2px above each wall / secbar / list panel, so
-   every seam on the home screen reads the same width. */
-.wall{display:grid;gap:2px;margin-top:2px;grid-template-columns:repeat(4,1fr);
-  grid-auto-rows:calc((100vw - 6px)/4);grid-auto-flow:dense}
-@media(min-width:560px){.wall{grid-auto-rows:calc((560px - 6px)/4)}}
+   One groove rhythm everywhere: --seam between compartments inside
+   a wall, and the same --seam above each wall / secbar / list panel,
+   so every seam on the home screen reads the same width. 3px (not
+   2px) so phone pixel rounding cannot make some seams look thinner. */
+.wall{display:grid;gap:var(--seam);margin-top:var(--seam);grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:calc((100vw - 9px)/4);grid-auto-flow:dense}
+@media(min-width:560px){.wall{grid-auto-rows:calc((560px - 9px)/4)}}
 .panel{position:relative;overflow:hidden;text-align:center;color:var(--ink);
   background:var(--mat);box-shadow:var(--bevel);
   transform:translateY(calc(var(--jty,0px)*var(--lag,0)))
@@ -385,7 +386,7 @@ button.panel:active .pin{transform:scale(.94)}
 .budgetbar i.over{background:linear-gradient(180deg,#ff9a8a,var(--red) 55%,#a51f14)}
 
 /* todo list compartment */
-.todopanel{background:var(--mat-b);box-shadow:var(--bevel);margin-top:2px;padding:4px 0}
+.todopanel{background:var(--mat-b);box-shadow:var(--bevel);margin-top:var(--seam);padding:4px 0}
 .wtodo{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 14px;
   border-top:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
   font-size:15px;font-weight:500;
@@ -399,7 +400,7 @@ button.panel:active .pin{transform:scale(.94)}
   box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45)}
 .wtodo .t{flex:1}
 .overdue-line{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-  padding:12px 14px;background:var(--mat-c);box-shadow:var(--bevel);margin-top:2px;
+  padding:12px 14px;background:var(--mat-c);box-shadow:var(--bevel);margin-top:var(--seam);
   font-size:14px;color:var(--overdue-ink)}
 .overdue-line b{color:var(--sun)}
 
@@ -408,7 +409,7 @@ button.panel:active .pin{transform:scale(.94)}
 .genre.on{display:flex;flex-direction:column;flex:1}
 .genre.on button{flex:1}
 .genre button{width:100%;display:flex;align-items:center;justify-content:flex-start;gap:16px;text-align:left;
-  padding:19px 20px 13px;background:var(--mat);box-shadow:var(--bevel);margin-top:2px;min-height:84px;color:var(--ink)}
+  padding:19px 20px 13px;background:var(--mat);box-shadow:var(--bevel);margin-top:var(--seam);min-height:84px;color:var(--ink)}
 .genre button:active{filter:brightness(1.18)}
 .genre .g-t{font-size:21px;font-weight:500;color:var(--hi)}
 .genre .g-en{font-size:12px;color:var(--muted);margin-top:2px}
@@ -641,9 +642,9 @@ html:not([data-kind="minimal"]) #view-home.on{display:flex;flex-direction:column
     max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #wall{display:flex;flex-direction:column;flex:1}
 #wall .wall:last-child{flex:1;
-  grid-auto-rows:minmax(calc((100vw - 6px)/4),1fr)}
+  grid-auto-rows:minmax(calc((100vw - 9px)/4),1fr)}
 @media(min-width:560px){
-  #wall .wall:last-child{grid-auto-rows:minmax(calc((560px - 6px)/4),1fr)}}
+  #wall .wall:last-child{grid-auto-rows:minmax(calc((560px - 9px)/4),1fr)}}
 
 
 /* quick-slot editor sheet */
@@ -795,7 +796,7 @@ html[data-kind="minimal"] .qslot .catkeys{margin-top:10px}
 /* ---------- long-press panel editing （擬物 edit mode) ---------- */
 .editbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:35;
   display:flex;align-items:center;gap:10px;
-  padding:9px 12px;background:var(--sec);box-shadow:var(--bevel);margin-top:2px}
+  padding:9px 12px;background:var(--sec);box-shadow:var(--bevel);margin-top:var(--seam)}
 .editbar .einfo{flex:1;min-width:0}
 .editbar .et{font-size:16px;font-weight:700;letter-spacing:.2em;color:var(--sec-ink);
   text-shadow:var(--tsh)}
@@ -806,8 +807,8 @@ html[data-kind="minimal"] .qslot .catkeys{margin-top:10px}
 .editbar button:active{filter:brightness(1.2)}
 #editDone{background:linear-gradient(180deg,#f0564a,var(--red) 55%,#b3251a);color:#fff}
 body.editing .secbar,body.editing .todopanel,body.editing .overdue-line{opacity:.45}
-body.editing .wall{min-height:calc((100vw - 6px)/4)}
-@media(min-width:560px){body.editing .wall{min-height:calc((560px - 6px)/4)}}
+body.editing .wall{min-height:calc((100vw - 9px)/4)}
+@media(min-width:560px){body.editing .wall{min-height:calc((560px - 9px)/4)}}
 body.editing .wall .panel{touch-action:none;cursor:grab;
   animation:wiggle .3s ease-in-out infinite alternate}
 body.editing .wall .panel:nth-child(even){animation-delay:-.15s}
@@ -1642,7 +1643,7 @@ html[data-kind="minimal"] .sh-delete{width:100%;margin:14px 0 0;
 .toast .undo{flex:none;font-weight:900;color:inherit;
   text-decoration:underline;text-underline-offset:3px;
   min-height:32px;padding:0 2px}
-.backupbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-top:2px;
+.backupbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-top:var(--seam);
   padding:13px 14px;background:var(--mat-c);box-shadow:var(--bevel)}
 body.editing .backupbar{display:none}
 .backupbar .bb-text{flex:1;min-width:150px;text-align:left}
@@ -1730,7 +1731,7 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · 試用中</span>
+    <span class="demo" id="saveState">本機保存 · v35</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
@@ -1979,7 +1980,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · 試用中":"未能本機保存";
+  if(el)el.textContent=storageOk?"本機保存 · v35":"未能本機保存 · v35";
 }
 
 /* ---------- little objects that sit on the material ---------- */
@@ -2577,8 +2578,7 @@ function renderHome(){
   function wallHTML(g){
     var inner=layout[g].map(function(pid){return defs[pid]()}).join("");
     if(!inner&&editMode)inner='<div class="wallempty">拖到這裡</div>';
-    return '<div class="wall'+(wallPopped?" noanim":"")+'" data-wall="'+g+'"'+
-      (g===1?' style="margin-top:2px"':"")+">"+inner+"</div>";
+    return '<div class="wall'+(wallPopped?" noanim":"")+'" data-wall="'+g+'">'+inner+"</div>";
   }
   var html="";
   html+=secbar("今日");
