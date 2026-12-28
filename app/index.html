@@ -1110,7 +1110,7 @@ html[data-theme="ichimatsu"]{
   --gold:#555555; --green:#111111; --lilac:#8a8a8a;
   --pink:#555555; --yellow:#8a8a8a; --purple:#111111; --onpurple:#ffffff;
   --sky:#555555;
-  --pastel-a:#ffffff; --pastel-b:#111111; --pastel-c:#ffffff; --pastel-d:#ececec;
+  --pastel-a:#ffffff; --pastel-b:#e3e3e3; --pastel-c:#ffffff; --pastel-d:#ececec;
   --share-track:rgba(0,0,0,.1);
   --blackbar:#111111; --onblack:#ffffff;
   --sun:#6f6f6f; --sat:#6f6f6f; --sun2:#111111; --sat2:#111111; --done-ink:#111111;
@@ -1138,7 +1138,7 @@ html[data-theme="ichimatsu"]{
     --gold:#a3a3a3; --green:#f5f5f5; --lilac:#8a8a8a;
     --pink:#8a8a8a; --yellow:#a3a3a3; --purple:#f5f5f5; --onpurple:#111111;
     --sky:#a3a3a3;
-    --pastel-a:#1c1c1c; --pastel-b:#f5f5f5; --pastel-c:#1c1c1c; --pastel-d:#262626;
+    --pastel-a:#1c1c1c; --pastel-b:#2e2e2e; --pastel-c:#1c1c1c; --pastel-d:#262626;
     --share-track:rgba(255,255,255,.14);
     --blackbar:#f5f5f5; --onblack:#111111;
     --sun:#a3a3a3; --sat:#a3a3a3; --sun2:#f5f5f5; --sat2:#f5f5f5; --done-ink:#f5f5f5;
@@ -1319,7 +1319,8 @@ html[data-kind="minimal"] .themestrip button{border-radius:14px;box-shadow:none;
   background:var(--well)}
 html[data-kind="minimal"] .themestrip .tn{color:var(--ink);text-shadow:none}
 html[data-kind="minimal"] .themestrip button.on{box-shadow:inset 0 0 0 2px var(--blue)}
-html[data-kind="minimal"] .themestrip button.on::after{background:var(--blue);box-shadow:none}
+html[data-kind="minimal"] .themestrip button.on::after{background:var(--blue);
+  color:var(--onblack);box-shadow:none}
 
 /* home: v2 today view */
 html[data-kind="minimal"] #freshHome{display:block;padding:6px 16px 36px}
@@ -1686,15 +1687,18 @@ html[data-theme="koi"][data-kind="minimal"] .fnav .fadd:active{background:#c4000
 html[data-theme="koi"][data-kind="minimal"] .themestrip button.on{
   box-shadow:inset 0 0 0 2px #e60012}
 html[data-theme="koi"][data-kind="minimal"] .themestrip button.on::after{
-  background:#e60012}
-/* 黑白： plain white ground, one solid black tile, no pattern */
-html[data-theme="ichimatsu"] .fcell.pb{color:#ffffff;border-color:transparent}
+  background:#e60012;color:#ffffff}
+/* 黑白： plain white ground, one solid black tile, no pattern.
+   The black lives only on this tile — --pastel-b stays a light
+   grey, since chips / category cards / row icons reuse it under
+   black print (black there made the text invisible). */
+html[data-theme="ichimatsu"] .fcell.pb{background:#111111;color:#ffffff;border-color:transparent}
 html[data-theme="ichimatsu"] .fcell.pb .fk{color:#ffffff}
 html[data-theme="ichimatsu"][data-kind="minimal"] .sub .addday,
 html[data-theme="ichimatsu"][data-kind="minimal"] .sh-save{
   box-shadow:0 12px 26px rgba(0,0,0,.25)}
 @media (prefers-color-scheme:dark){
-  html[data-theme="ichimatsu"] .fcell.pb{color:#111111}
+  html[data-theme="ichimatsu"] .fcell.pb{background:#f5f5f5;color:#111111}
   html[data-theme="ichimatsu"] .fcell.pb .fk{color:#111111}
 }
 /* 淺卡其： deeper khaki tile, khaki capture shadow */
@@ -1704,6 +1708,24 @@ html[data-theme="sunaneko"][data-kind="minimal"] .sh-save{
   box-shadow:0 12px 26px rgba(125,108,70,.3)}
 @media (prefers-color-scheme:dark){
   html[data-theme="sunaneko"] .fcell.pb{background:#4a3f2a}
+}
+/* dark-surface print, checked across the four 極簡 themes in
+   light and dark: the done tick sits on --green (near-white in
+   some dark themes, so white print vanished), the switch knob
+   on --sub-accent, and activity numbers on the mid/peak heat
+   cells — each takes the ink paired with its surface. */
+html[data-kind="minimal"] .sub .row.done .check .box{color:var(--onblack)}
+html[data-kind="minimal"] #sndToggle[aria-checked="true"] .switch i{
+  background:var(--sub-accent-ink)}
+html[data-theme="teenage"] .heat .h2 span,
+html[data-theme="teenage"] .heat .h3 span{color:#1a1a1a}
+html[data-theme="ichimatsu"] .heat .h2 span{color:#111111}
+html[data-theme="sunaneko"] .heat .h2 span{color:#2a2113}
+@media (prefers-color-scheme:dark){
+  /* teenage danger red lightens in dark; white print on it was weak */
+  html[data-theme="teenage"] .setrow.confirm .set-name,
+  html[data-theme="teenage"] .setrow.confirm .set-sub,
+  html[data-theme="teenage"] .sub .datakeys button.confirm{color:#1a1a1a}
 }
 @media(min-width:700px){
   html[data-theme="koi"] .shell{box-shadow:0 30px 80px rgba(120,60,40,.3)}
@@ -1816,7 +1838,8 @@ html[data-kind="minimal"] #genre button{background:var(--sub-card);
 html[data-kind="minimal"] #genre button:active{filter:none;background:var(--sub-well)}
 html[data-kind="minimal"] #genre svg.obj{display:none}
 html[data-kind="minimal"] #genre .g-t{font-size:19px;font-weight:700;color:var(--ink)}
-html[data-kind="minimal"] #genre .g-n{background:var(--blue);box-shadow:none}
+html[data-kind="minimal"] #genre .g-n{background:var(--blue);color:var(--onblack);
+  box-shadow:none}
 html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
 @media(prefers-reduced-motion:reduce){.switch,.switch i{transition:none}}
 </style>
@@ -1826,7 +1849,7 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · v42</span>
+    <span class="demo" id="saveState">本機保存 · v43</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
@@ -2077,7 +2100,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · v42":"未能本機保存 · v42";
+  if(el)el.textContent=storageOk?"本機保存 · v43":"未能本機保存 · v43";
 }
 
 /* ---------- little objects that sit on the material ---------- */
