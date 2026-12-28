@@ -625,8 +625,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pale);outline-o
 /* ---------- back key ----------
    No bottom nav bar, floating key or top-bar capture key: home
    panels / fresh menu chips enter each page, sub pages return
-   with the back key, capture is the plus panel in the 今日 wall
-   (genre list row / fresh today button in those modes). */
+   with the back key. Capture is the plus panel in the 今日 wall
+   (genre list row / fresh today button in those modes), plus a
+   記一筆 key under the head of 搜尋 / 統計 so logging there does
+   not mean going home first. */
 .sub .subhead{gap:10px}
 .backkey{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
   font-size:22px;line-height:1;color:var(--hi);background:var(--sub-well)}
@@ -962,6 +964,9 @@ section.sub{background:var(--sub-bg);padding:0 16px 36px}
   color:var(--hi);background:var(--sub-card);border-radius:16px;box-shadow:none}
 .sub .addday svg.obj{width:24px;height:24px}
 .sub .addday:active{filter:none;opacity:.65}
+/* capture entry at the top of 搜尋 / 統計： the calendar's key, sitting
+   under the head so a thought can be logged without going home first */
+.sub .addday.addnow{margin-top:0;margin-bottom:12px}
 
 /* stats: flat cards, left aligned, bars get breathing room */
 .sub .budget{padding:22px 20px 20px;background:var(--sub-card);border-radius:20px;
@@ -1498,6 +1503,7 @@ html[data-kind="minimal"] .sub .addday{background:var(--purple);color:var(--onpu
   box-shadow:0 12px 26px rgba(109,93,246,.35)}
 html[data-kind="minimal"] .sub .addday::before{content:"+";font-size:22px;
   font-weight:600;line-height:1}
+html[data-kind="minimal"] .sub .addday.addnow{margin-top:0;margin-bottom:14px}
 /* stats: pastel category / count cards */
 html[data-kind="minimal"] .sub .secbar{padding:32px 2px 12px}
 html[data-kind="minimal"] .sub .secbar .t{font-size:20px;font-weight:800;
@@ -1726,7 +1732,7 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · v39</span>
+    <span class="demo" id="saveState">本機保存 · v40</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
@@ -1774,6 +1780,7 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
 
     <section class="view sub" id="view-search">
       <div class="subhead"><button class="backkey" data-back aria-label="返回今日">‹</button><div class="ttl"><span id="searchIco"></span><h1>搜尋</h1></div></div>
+      <button class="addday addnow" id="addFromSearch"><span data-ico="plus"></span><span>記一筆</span></button>
       <div class="inputpanel">
         <span class="inputico" id="searchInputIco"></span>
         <input id="searchInput" type="text" placeholder="輸入關鍵字，例如：午餐" autocomplete="off">
@@ -1791,6 +1798,7 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
 
     <section class="view sub" id="view-stats">
       <div class="subhead"><button class="backkey" data-back aria-label="返回今日">‹</button><div class="ttl"><span id="statsIco"></span><h1>統計</h1></div></div>
+      <button class="addday addnow" id="addFromStats"><span data-ico="plus"></span><span>記一筆</span></button>
       <div id="statsBody"></div>
     </section>
 
@@ -1975,7 +1983,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · v39":"未能本機保存 · v39";
+  if(el)el.textContent=storageOk?"本機保存 · v40":"未能本機保存 · v40";
 }
 
 /* ---------- little objects that sit on the material ---------- */
@@ -3309,6 +3317,11 @@ $("#resetLayoutRow").onclick=function(){
 $("#calPrev").onclick=function(){calCursor.setMonth(calCursor.getMonth()-1);renderCal();assignJelly()};
 $("#calNext").onclick=function(){calCursor.setMonth(calCursor.getMonth()+1);renderCal();assignJelly()};
 $("#addSelDay").onclick=function(){openSheet("todo",selDay)};
+/* 搜尋 / 統計 capture: same sheet as home; on 搜尋 a chosen type
+   filter carries over, 全部 keeps the usual 待辦 default */
+$("#addFromSearch").onclick=function(){
+  openSheet(searchFilter==="all"?undefined:searchFilter)};
+$("#addFromStats").onclick=function(){openSheet()};
 function addInbox(){
   var v=$("#inboxInput").value.trim();
   if(!v){toast("先寫下想記的事");return}
