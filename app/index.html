@@ -1036,70 +1036,72 @@ section.sub{background:var(--sub-bg);padding:0 16px 36px}
    expense / quick / journal); the panel wall and long-press
    editing stay with the 擬物 material themes. Each 極簡 theme
    follows the system light/dark setting.
-   紅藍白 NISHIKIGOI: classic red / blue / white — white ground,
-   deep blue today, vermilion capture and selection, red Sunday /
-   blue Saturday like a printed calendar. */
+   NISHIKIGOI: colours from the INFOBAR ZERO [NISHIKIGOI]
+   reference — vivid red frame as the main signal (capture,
+   selection, Sunday), cream ivory keys as ground and cards,
+   pale blue-violet keys as the secondary colour (Saturday,
+   data), dark grey screen for print and today. No deep blue. */
 html[data-theme="koi"]{
   color-scheme:light dark;
-  --page:#dfe6ef; --bg:#f7f8fa; --bg2:#eef1f6; --groove:#f7f8fa;
-  --ink:#1c2733; --hi:#1c2733; --sec-ink:#1c2733; --muted:#66727f; --faint:#a3adb8;
-  --red:#d23428; --blue:#2456a6; --pale:#2456a6; --cream:#dbe7f5;
-  --gold:#2456a6; --green:#2456a6; --lilac:#7fa8c9;
-  --pink:#8fb3d9; --yellow:#d23428; --purple:#d23428; --onpurple:#ffffff;
-  --sky:#2456a6;
-  --pastel-a:#dbe7f5; --pastel-b:#f9dcd8; --pastel-c:#ffffff; --pastel-d:#e8eef6;
+  --page:#e9e6de; --bg:#faf6ec; --bg2:#f3ecdc; --groove:#faf6ec;
+  --ink:#333336; --hi:#333336; --sec-ink:#333336; --muted:#7a7368; --faint:#b3aa9a;
+  --red:#e60012; --blue:#5f68ad; --pale:#5f68ad; --cream:#f3ecd9;
+  --gold:#5f68ad; --green:#5f68ad; --lilac:#c6cbe8;
+  --pink:#6f77b8; --yellow:#e60012; --purple:#e60012; --onpurple:#ffffff;
+  --sky:#9aa3d4;
+  --pastel-a:#dde0f2; --pastel-b:#f3ecd9; --pastel-c:#fffdf6; --pastel-d:#e8eaf6;
   --share-track:rgba(255,255,255,.65);
-  --blackbar:#16365e; --onblack:#ffffff;
-  --sun:#d23428; --sat:#2456a6; --sun2:#d23428; --sat2:#2456a6; --done-ink:#2456a6;
-  --mat:#ffffff; --mat-b:#ffffff; --mat-c:#ffffff; --sec:#ffffff;
-  --bevel:none; --well:#e8edf3;
-  --key:#ffffff; --key2:#e8edf3; --key-off:#e8edf3;
-  --key-on:#ffffff; --key-on-ink:#1c2733;
-  --navkey:transparent; --navon:transparent; --nav-inbox:#1c2733;
-  --input-ink:#1c2733; --ph:#a3adb8; --add-ink:#d23428;
-  --todaycell:#16365e; --today-ink:#ffffff; --selring:#d23428;
-  --heat0:#e8edf3; --heat1:#b9cfe8; --heat2:#5b84bd; --heat3:#2456a6;
-  --mini-ink:#1c2733; --out:#c2cbd6; --overdue-ink:#c0271b;
-  --line:#dde3ec; --tsh:none; --tsh2:none;
-  --toast-bg:#16365e; --toast-ink:#ffffff;
-  --sub-bg:#f7f8fa; --sub-card:#ffffff; --sub-well:#e8edf3; --sub-seg-on:#ffffff;
-  --sub-line:#e6ebf2; --sub-accent:#d23428; --sub-accent-ink:#ffffff;
-  --fshadow:0 12px 32px rgba(36,86,166,.13);
+  --blackbar:#333336; --onblack:#fffdf6;
+  --sun:#e60012; --sat:#5f68ad; --sun2:#c4000f; --sat2:#5f68ad; --done-ink:#5f68ad;
+  --mat:#fffdf6; --mat-b:#fffdf6; --mat-c:#fffdf6; --sec:#fffdf6;
+  --bevel:none; --well:#f0e9da;
+  --key:#fffdf6; --key2:#f0e9da; --key-off:#f0e9da;
+  --key-on:#fffdf6; --key-on-ink:#333336;
+  --navkey:transparent; --navon:transparent; --nav-inbox:#333336;
+  --input-ink:#333336; --ph:#b3aa9a; --add-ink:#e60012;
+  --todaycell:#333336; --today-ink:#fffdf6; --selring:#e60012;
+  --heat0:#ece5d5; --heat1:#ccd1ec; --heat2:#8f97cc; --heat3:#5f68ad;
+  --mini-ink:#333336; --out:#c9c0ac; --overdue-ink:#c4000f;
+  --line:#e7dfd0; --tsh:none; --tsh2:none;
+  --toast-bg:#333336; --toast-ink:#fffdf6;
+  --sub-bg:#faf6ec; --sub-card:#fffdf6; --sub-well:#f0e9da; --sub-seg-on:#fffdf6;
+  --sub-line:#ece3d2; --sub-accent:#e60012; --sub-accent-ink:#ffffff;
+  --fshadow:0 12px 32px rgba(140,105,60,.13);
   --numfont:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  html[data-theme="koi"]{ /* deep navy ground, red signal */
-    --page:#0a101c; --bg:#111a29; --bg2:#0d1522; --groove:#111a29;
-    --ink:#f2f5f9; --hi:#f2f5f9; --sec-ink:#f2f5f9; --muted:#9fb0c3; --faint:#64758a;
-    --red:#f0564a; --blue:#7fa8e0; --pale:#7fa8e0; --cream:#22344d;
-    --gold:#7fa8e0; --green:#7fa8e0; --lilac:#a9c6e8;
-    --pink:#a9c6e8; --yellow:#f0564a; --purple:#c92e22; --onpurple:#ffffff;
-    --sky:#7fa8e0;
-    --pastel-a:#22344d; --pastel-b:#4a211c; --pastel-c:#1a2638; --pastel-d:#1e2c42;
+  html[data-theme="koi"]{ /* dark grey screen ground, cream print, red signal */
+    --page:#121110; --bg:#1d1c1a; --bg2:#161514; --groove:#1d1c1a;
+    --ink:#f7f1e2; --hi:#f7f1e2; --sec-ink:#f7f1e2; --muted:#b8ae9c; --faint:#7d7565;
+    --red:#ff3b47; --blue:#aab1dd; --pale:#aab1dd; --cream:#38321f;
+    --gold:#aab1dd; --green:#aab1dd; --lilac:#c6cbe8;
+    --pink:#aab1dd; --yellow:#ff3b47; --purple:#e60012; --onpurple:#ffffff;
+    --sky:#8f97cc;
+    --pastel-a:#2c2f47; --pastel-b:#3a3325; --pastel-c:#26241f; --pastel-d:#232636;
     --share-track:rgba(255,255,255,.14);
-    --blackbar:#f2f5f9; --onblack:#16365e;
-    --sun:#f0564a; --sat:#7fa8e0; --sun2:#f0564a; --sat2:#7fa8e0; --done-ink:#7fa8e0;
-    --mat:#1a2638; --mat-b:#1a2638; --mat-c:#1a2638; --sec:#1a2638;
-    --well:#1e2a3d;
-    --key:#1a2638; --key2:#1e2a3d; --key-off:#1e2a3d;
-    --key-on:#1a2638; --key-on-ink:#f2f5f9;
-    --nav-inbox:#f2f5f9;
-    --input-ink:#f2f5f9; --ph:#64758a; --add-ink:#f0564a;
-    --todaycell:#f2f5f9; --today-ink:#16365e; --selring:#f0564a;
-    --heat0:#1e2a3d; --heat1:#2c4a73; --heat2:#4a74ad; --heat3:#8fb3e0;
-    --mini-ink:#f2f5f9; --out:#46586e; --overdue-ink:#ff9a8a;
-    --line:#2a3a52;
-    --toast-bg:#f2f5f9; --toast-ink:#16365e;
-    --sub-bg:#111a29; --sub-card:#1a2638; --sub-well:#223148; --sub-seg-on:#1a2638;
-    --sub-line:#2a3a52; --sub-accent:#f0564a; --sub-accent-ink:#ffffff;
+    --blackbar:#f3ecd9; --onblack:#333336;
+    --sun:#ff5a52; --sat:#aab1dd; --sun2:#ff5a52; --sat2:#aab1dd; --done-ink:#aab1dd;
+    --mat:#26241f; --mat-b:#26241f; --mat-c:#26241f; --sec:#26241f;
+    --well:#322e26;
+    --key:#26241f; --key2:#322e26; --key-off:#322e26;
+    --key-on:#26241f; --key-on-ink:#f7f1e2;
+    --nav-inbox:#f7f1e2;
+    --input-ink:#f7f1e2; --ph:#7d7565; --add-ink:#ff5a52;
+    --todaycell:#f3ecd9; --today-ink:#333336; --selring:#ff3b47;
+    --heat0:#322e26; --heat1:#3d4266; --heat2:#6f77b8; --heat3:#c6cbe8;
+    --mini-ink:#f7f1e2; --out:#5c5546; --overdue-ink:#ff9a8a;
+    --line:#3d382e;
+    --toast-bg:#f3ecd9; --toast-ink:#333336;
+    --sub-bg:#1d1c1a; --sub-card:#26241f; --sub-well:#38332a; --sub-seg-on:#26241f;
+    --sub-line:#3d382e; --sub-accent:#ff3b47; --sub-accent-ink:#ffffff;
     --fshadow:0 12px 32px rgba(0,0,0,.45);
   }
 }
 
-/* 黑白格 ICHIMATSU: black / white checker (市松模様). No colour
-   fields at all — black, white and greys; red survives only as
-   the small danger/overdue signal. The checker shows on the
-   ground and one overview tile (see character rules below). */
+/* 黑白 ICHIMATSU: black / white minimal, no checker pattern.
+   No colour fields at all — white ground, black print and keys,
+   greys between; red survives only as the small danger/overdue
+   signal. One solid black overview tile carries the identity. */
 html[data-theme="ichimatsu"]{
   color-scheme:light dark;
   --page:#d9d9d9; --bg:#f6f6f6; --bg2:#efefef; --groove:#f6f6f6;
@@ -1129,7 +1131,7 @@ html[data-theme="ichimatsu"]{
   --numfont:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  html[data-theme="ichimatsu"]{ /* inverted checker: black ground, white print */
+  html[data-theme="ichimatsu"]{ /* inverted: black ground, white print */
     --page:#000000; --bg:#101010; --bg2:#0a0a0a; --groove:#101010;
     --ink:#f5f5f5; --hi:#f5f5f5; --sec-ink:#f5f5f5; --muted:#a3a3a3; --faint:#666666;
     --red:#ff6a5e; --blue:#f5f5f5; --pale:#f5f5f5; --cream:#2a2a2a;
@@ -1647,7 +1649,7 @@ html[data-theme="teenage"] .themestrip button.on::after{color:var(--onblack)}
 @media(min-width:700px){
   html[data-theme="teenage"] .shell{box-shadow:0 30px 80px rgba(26,26,26,.28)}
 }
-/* 紅藍白 / 黑白格 / 淺卡其： white cards on a pale ground get a
+/* NISHIKIGOI / 黑白 / 淺卡其： white cards on a pale ground get a
    hairline; each theme keeps one signature overview tile. */
 html[data-theme="koi"][data-kind="minimal"] .fcell,
 html[data-theme="koi"][data-kind="minimal"] .fchip,
@@ -1670,39 +1672,30 @@ html[data-theme="sunaneko"][data-kind="minimal"] .backupbar{border:1px solid var
 html[data-theme="koi"][data-kind="minimal"] .sub .row .rico,
 html[data-theme="ichimatsu"][data-kind="minimal"] .sub .row .rico,
 html[data-theme="sunaneko"][data-kind="minimal"] .sub .row .rico{border:1px solid var(--line)}
-/* 紅藍白： vermilion tile + vermilion capture shadow */
-html[data-theme="koi"] .fcell.pb{background:#d23428;color:#ffffff;border-color:transparent}
+/* NISHIKIGOI： red tile, red capture key and selection ring —
+   the red frame of the reference phone, nothing deep blue. */
+html[data-theme="koi"] .fcell.pb{background:#e60012;color:#ffffff;border-color:transparent}
 html[data-theme="koi"] .fcell.pb .fk{color:#ffffff}
 html[data-theme="koi"][data-kind="minimal"] .sub .addday,
 html[data-theme="koi"][data-kind="minimal"] .sh-save{
-  box-shadow:0 12px 26px rgba(210,52,40,.28)}
-/* 黑白格： subtle checker ground, one full checker tile with
-   white label chips, one solid black tile */
-html[data-theme="ichimatsu"][data-kind="minimal"] .shell{
-  background:repeating-conic-gradient(#f6f6f6 0 25%,#efefef 0 50%) 0 0/36px 36px}
+  box-shadow:0 12px 26px rgba(230,0,18,.28)}
+html[data-theme="koi"][data-kind="minimal"] .fnav .fadd{
+  background:#e60012;color:#ffffff;
+  box-shadow:0 10px 22px rgba(230,0,18,.32)}
+html[data-theme="koi"][data-kind="minimal"] .fnav .fadd:active{background:#c4000f}
+html[data-theme="koi"][data-kind="minimal"] .themestrip button.on{
+  box-shadow:inset 0 0 0 2px #e60012}
+html[data-theme="koi"][data-kind="minimal"] .themestrip button.on::after{
+  background:#e60012}
+/* 黑白： plain white ground, one solid black tile, no pattern */
 html[data-theme="ichimatsu"] .fcell.pb{color:#ffffff;border-color:transparent}
 html[data-theme="ichimatsu"] .fcell.pb .fk{color:#ffffff}
-html[data-theme="ichimatsu"] .fcell.pc{
-  background:repeating-conic-gradient(#111111 0 25%,#ffffff 0 50%) 0 0/22px 22px;
-  border-color:transparent}
-html[data-theme="ichimatsu"] .fcell.pc .fv,
-html[data-theme="ichimatsu"] .fcell.pc .fk{
-  background:#ffffff;color:#111111;padding:1px 7px;border-radius:4px;opacity:1}
-html[data-theme="ichimatsu"] .fcell.pc .fchev{
-  background:#ffffff;color:#111111;padding:0 6px;border-radius:999px;opacity:1}
 html[data-theme="ichimatsu"][data-kind="minimal"] .sub .addday,
 html[data-theme="ichimatsu"][data-kind="minimal"] .sh-save{
   box-shadow:0 12px 26px rgba(0,0,0,.25)}
 @media (prefers-color-scheme:dark){
-  html[data-theme="ichimatsu"][data-kind="minimal"] .shell{
-    background:repeating-conic-gradient(#141414 0 25%,#0d0d0d 0 50%) 0 0/36px 36px}
   html[data-theme="ichimatsu"] .fcell.pb{color:#111111}
   html[data-theme="ichimatsu"] .fcell.pb .fk{color:#111111}
-  html[data-theme="ichimatsu"] .fcell.pc{
-    background:repeating-conic-gradient(#f5f5f5 0 25%,#111111 0 50%) 0 0/22px 22px}
-  html[data-theme="ichimatsu"] .fcell.pc .fv,
-  html[data-theme="ichimatsu"] .fcell.pc .fk{background:#111111;color:#f5f5f5}
-  html[data-theme="ichimatsu"] .fcell.pc .fchev{background:#111111;color:#f5f5f5}
 }
 /* 淺卡其： deeper khaki tile, khaki capture shadow */
 html[data-theme="sunaneko"] .fcell.pb{background:#dccdaa;border-color:transparent}
@@ -1713,7 +1706,7 @@ html[data-theme="sunaneko"][data-kind="minimal"] .sh-save{
   html[data-theme="sunaneko"] .fcell.pb{background:#4a3f2a}
 }
 @media(min-width:700px){
-  html[data-theme="koi"] .shell{box-shadow:0 30px 80px rgba(22,54,94,.3)}
+  html[data-theme="koi"] .shell{box-shadow:0 30px 80px rgba(120,60,40,.3)}
   html[data-theme="ichimatsu"] .shell{box-shadow:0 30px 80px rgba(0,0,0,.3)}
   html[data-theme="sunaneko"] .shell{box-shadow:0 30px 80px rgba(122,102,64,.3)}
 }
@@ -1833,7 +1826,7 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · v41</span>
+    <span class="demo" id="saveState">本機保存 · v42</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
@@ -2084,7 +2077,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · v41":"未能本機保存 · v41";
+  if(el)el.textContent=storageOk?"本機保存 · v42":"未能本機保存 · v42";
 }
 
 /* ---------- little objects that sit on the material ---------- */
@@ -3322,8 +3315,8 @@ var THEME_GROUPS=[
     ["take","竹","TAKE","linear-gradient(180deg,#374f3d,#1b2b20)"],
     ["infobar","紅格","INFOBAR","conic-gradient(#e60012 25%,#ffffff 0 50%,#e60012 0 75%,#ffffff 0);background-size:16px 16px"]]],
   ["minimal","極簡","MINIMAL",[
-    ["koi","紅藍白","NISHIKIGOI","linear-gradient(135deg,#ffffff 0 45%,#2456a6 45% 72%,#d23428 72% 100%)"],
-    ["ichimatsu","黑白格","ICHIMATSU","conic-gradient(#111111 25%,#ffffff 0 50%,#111111 0 75%,#ffffff 0);background-size:14px 14px"],
+    ["koi","紅米藍","NISHIKIGOI","linear-gradient(135deg,#f7ecd4 0 40%,#d5d8f2 40% 68%,#e60012 68% 100%)"],
+    ["ichimatsu","黑白","ICHIMATSU","linear-gradient(135deg,#111111 0 50%,#ffffff 50% 100%)"],
     ["sunaneko","淺卡其","SUNANEKOC","linear-gradient(135deg,#f6f2e9 0 45%,#d8c9a3 45% 75%,#7d6c46 75% 100%)"],
     ["teenage","灰黑橙","TEENAGE ENGINEERING","linear-gradient(135deg,#e9e9e5 0 55%,#1a1a1a 55% 78%,#ff5a00 78% 100%)"]]]
 ];
