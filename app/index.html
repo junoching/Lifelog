@@ -778,6 +778,7 @@ html[data-kind="minimal"] .qslot .catkeys{margin-top:10px}
 .tgrid{display:grid;gap:2px;margin-top:2px}
 .tgrid.c6{grid-template-columns:repeat(6,1fr)}
 .tgrid.c3{grid-template-columns:repeat(3,1fr)}
+.tgrid.c4{grid-template-columns:repeat(2,1fr)}
 .tgrid.c2{grid-template-columns:repeat(2,1fr)}
 .themestrip button{position:relative;min-height:74px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:3px;padding:8px 2px;
@@ -785,7 +786,8 @@ html[data-kind="minimal"] .qslot .catkeys{margin-top:10px}
 .themestrip .sw{width:34px;height:34px;border-radius:50%;flex:none;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 4px rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.4)}
 .themestrip .tn{font-size:13px;font-weight:700;color:var(--hi);text-shadow:var(--tsh)}
-.themestrip .te{font-size:9px;letter-spacing:.1em;color:var(--muted)}
+.themestrip .te{font-size:9px;letter-spacing:.1em;color:var(--muted);
+  text-align:center;line-height:1.35;padding:0 4px}
 .themestrip button.on{box-shadow:var(--bevel),inset 0 0 0 2px var(--selring)}
 .themestrip button.on::after{content:"✓";position:absolute;top:5px;right:6px;width:19px;height:19px;
   border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,var(--red) 65%,#a51f14);
@@ -1027,84 +1029,205 @@ section.sub{background:var(--sub-bg);padding:0 16px 36px}
 .sub .datakeys button.danger{grid-column:span 2;color:var(--sun2)}
 .sub .datakeys button.confirm{background:var(--red);color:#fff}
 
-/* ---------- 極簡 themes: pastel overview cards ----------
-   Same entries/layout/storage; only the language changes: lavender
-   mist ground, 2x2 pastel overview cards, white
-   floating cards with large radii, black today circle, violet
-   capture. Home is the today view (overview, pill nav, todo /
+/* ---------- 極簡 themes: four colourways, one layout ----------
+   Same entries/layout/storage; only the language changes: pastel
+   overview cards, white floating cards with large radii, pill nav,
+   capture key. Home is the today view (overview, pill nav, todo /
    expense / quick / journal); the panel wall and long-press
-   editing stay with the 擬物 material themes. Follows the system
-   light/dark setting. */
-html[data-theme="fresh"]{
+   editing stay with the 擬物 material themes. Each 極簡 theme
+   follows the system light/dark setting.
+   紅藍白 NISHIKIGOI: classic red / blue / white — white ground,
+   deep blue today, vermilion capture and selection, red Sunday /
+   blue Saturday like a printed calendar. */
+html[data-theme="koi"]{
   color-scheme:light dark;
-  --page:#dde1f2; --bg:#eef0fa; --bg2:#e5e8f7; --groove:#eef0fa;
-  --ink:#17181f; --hi:#17181f; --sec-ink:#17181f; --muted:#76798c; --faint:#a6a9bc;
-  --red:#ef7aa5; --blue:#6d5df6; --pale:#6d5df6; --cream:#f2994a;
-  --gold:#f2994a; --green:#3fae72; --lilac:#ef7aa5;
-  --pink:#ef7aa5; --yellow:#f2994a; --purple:#6d5df6; --onpurple:#ffffff;
-  --sky:#35a7d9;
-  --pastel-a:#e9e4fb; --pastel-b:#fdeadd; --pastel-c:#dcf2fb; --pastel-d:#def5e6;
-  --share-track:rgba(255,255,255,.7);
-  --blackbar:#17181f; --onblack:#ffffff;
-  --sun:#76798c; --sat:#76798c; --sun2:#17181f; --sat2:#17181f; --done-ink:#3fae72;
+  --page:#dfe6ef; --bg:#f7f8fa; --bg2:#eef1f6; --groove:#f7f8fa;
+  --ink:#1c2733; --hi:#1c2733; --sec-ink:#1c2733; --muted:#66727f; --faint:#a3adb8;
+  --red:#d23428; --blue:#2456a6; --pale:#2456a6; --cream:#dbe7f5;
+  --gold:#2456a6; --green:#2456a6; --lilac:#7fa8c9;
+  --pink:#8fb3d9; --yellow:#d23428; --purple:#d23428; --onpurple:#ffffff;
+  --sky:#2456a6;
+  --pastel-a:#dbe7f5; --pastel-b:#f9dcd8; --pastel-c:#ffffff; --pastel-d:#e8eef6;
+  --share-track:rgba(255,255,255,.65);
+  --blackbar:#16365e; --onblack:#ffffff;
+  --sun:#d23428; --sat:#2456a6; --sun2:#d23428; --sat2:#2456a6; --done-ink:#2456a6;
   --mat:#ffffff; --mat-b:#ffffff; --mat-c:#ffffff; --sec:#ffffff;
-  --bevel:none; --well:#eceef8;
-  --key:#ffffff; --key2:#eceef8; --key-off:#eceef8;
-  --key-on:#ffffff; --key-on-ink:#17181f;
-  --navkey:transparent; --navon:transparent; --nav-inbox:#17181f;
-  --input-ink:#17181f; --ph:#a6a9bc; --add-ink:#6d5df6;
-  --todaycell:#17181f; --today-ink:#fff; --selring:#6d5df6;
-  --heat0:#eceef8; --heat1:#d9d2fb; --heat2:#a99bf5; --heat3:#6d5df6;
-  --mini-ink:#17181f; --out:#c3c6d6; --overdue-ink:#d64545;
-  --line:#e3e5f0; --tsh:none; --tsh2:none;
-  --toast-bg:#17181f; --toast-ink:#f4f4f8;
-  --sub-bg:#eef0fa; --sub-card:#ffffff; --sub-well:#eceef8; --sub-seg-on:#ffffff;
-  --sub-line:#e8eaf3; --sub-accent:#6d5df6; --sub-accent-ink:#fff;
-  --fshadow:0 12px 32px rgba(88,88,160,.13);
+  --bevel:none; --well:#e8edf3;
+  --key:#ffffff; --key2:#e8edf3; --key-off:#e8edf3;
+  --key-on:#ffffff; --key-on-ink:#1c2733;
+  --navkey:transparent; --navon:transparent; --nav-inbox:#1c2733;
+  --input-ink:#1c2733; --ph:#a3adb8; --add-ink:#d23428;
+  --todaycell:#16365e; --today-ink:#ffffff; --selring:#d23428;
+  --heat0:#e8edf3; --heat1:#b9cfe8; --heat2:#5b84bd; --heat3:#2456a6;
+  --mini-ink:#1c2733; --out:#c2cbd6; --overdue-ink:#c0271b;
+  --line:#dde3ec; --tsh:none; --tsh2:none;
+  --toast-bg:#16365e; --toast-ink:#ffffff;
+  --sub-bg:#f7f8fa; --sub-card:#ffffff; --sub-well:#e8edf3; --sub-seg-on:#ffffff;
+  --sub-line:#e6ebf2; --sub-accent:#d23428; --sub-accent-ink:#ffffff;
+  --fshadow:0 12px 32px rgba(36,86,166,.13);
   --numfont:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  html[data-theme="fresh"]{
-    --page:#0b0b12; --bg:#15151f; --bg2:#12121b; --groove:#15151f;
-    --ink:#f4f4f8; --hi:#f4f4f8; --sec-ink:#f4f4f8; --muted:#a2a5b8; --faint:#6e7186;
-    --red:#f49abb; --blue:#9a8cff; --pale:#9a8cff; --cream:#f5b26b;
-    --gold:#f5b26b; --green:#5cc487; --lilac:#f49abb;
-    --pink:#f49abb; --yellow:#f5b26b; --purple:#9a8cff; --onpurple:#17181f;
-    --sky:#6fc3e8;
-    --pastel-a:#2e2850; --pastel-b:#3d2d20; --pastel-c:#1f3542; --pastel-d:#1f3a2b;
+  html[data-theme="koi"]{ /* deep navy ground, red signal */
+    --page:#0a101c; --bg:#111a29; --bg2:#0d1522; --groove:#111a29;
+    --ink:#f2f5f9; --hi:#f2f5f9; --sec-ink:#f2f5f9; --muted:#9fb0c3; --faint:#64758a;
+    --red:#f0564a; --blue:#7fa8e0; --pale:#7fa8e0; --cream:#22344d;
+    --gold:#7fa8e0; --green:#7fa8e0; --lilac:#a9c6e8;
+    --pink:#a9c6e8; --yellow:#f0564a; --purple:#c92e22; --onpurple:#ffffff;
+    --sky:#7fa8e0;
+    --pastel-a:#22344d; --pastel-b:#4a211c; --pastel-c:#1a2638; --pastel-d:#1e2c42;
     --share-track:rgba(255,255,255,.14);
-    --blackbar:#f4f4f8; --onblack:#17181f;
-    --sun:#a2a5b8; --sat:#a2a5b8; --sun2:#f4f4f8; --sat2:#f4f4f8; --done-ink:#5cc487;
-    --mat:#20202c; --mat-b:#20202c; --mat-c:#20202c; --sec:#20202c;
-    --well:#2a2a3a;
-    --key:#20202c; --key2:#2a2a3a; --key-off:#2a2a3a;
-    --key-on:#20202c; --key-on-ink:#f4f4f8;
-    --nav-inbox:#f4f4f8;
-    --input-ink:#f4f4f8; --ph:#6e7186; --add-ink:#9a8cff;
-    --todaycell:#f4f4f8; --today-ink:#17181f; --selring:#9a8cff;
-    --heat0:#2a2a3a; --heat1:#3d3663; --heat2:#6a5cc9; --heat3:#9a8cff;
-    --mini-ink:#f4f4f8; --out:#55576b; --overdue-ink:#ef8c8c;
-    --line:#2e2e40;
-    --toast-bg:#f4f4f8; --toast-ink:#17181f;
-    --sub-bg:#15151f; --sub-card:#20202c; --sub-well:#2a2a3a; --sub-seg-on:#20202c;
-    --sub-line:#2e2e40; --sub-accent:#9a8cff; --sub-accent-ink:#17181f;
+    --blackbar:#f2f5f9; --onblack:#16365e;
+    --sun:#f0564a; --sat:#7fa8e0; --sun2:#f0564a; --sat2:#7fa8e0; --done-ink:#7fa8e0;
+    --mat:#1a2638; --mat-b:#1a2638; --mat-c:#1a2638; --sec:#1a2638;
+    --well:#1e2a3d;
+    --key:#1a2638; --key2:#1e2a3d; --key-off:#1e2a3d;
+    --key-on:#1a2638; --key-on-ink:#f2f5f9;
+    --nav-inbox:#f2f5f9;
+    --input-ink:#f2f5f9; --ph:#64758a; --add-ink:#f0564a;
+    --todaycell:#f2f5f9; --today-ink:#16365e; --selring:#f0564a;
+    --heat0:#1e2a3d; --heat1:#2c4a73; --heat2:#4a74ad; --heat3:#8fb3e0;
+    --mini-ink:#f2f5f9; --out:#46586e; --overdue-ink:#ff9a8a;
+    --line:#2a3a52;
+    --toast-bg:#f2f5f9; --toast-ink:#16365e;
+    --sub-bg:#111a29; --sub-card:#1a2638; --sub-well:#223148; --sub-seg-on:#1a2638;
+    --sub-line:#2a3a52; --sub-accent:#f0564a; --sub-accent-ink:#ffffff;
     --fshadow:0 12px 32px rgba(0,0,0,.45);
   }
 }
 
-/* ---------- 工程 theme: teenage engineering colourway ----------
-   Same 極簡 layout as 清爽; the palette follows the hardware, not
-   the encoder caps: aluminium grey body, white keys, black print,
-   seams for construction. Colour is rationed to tiny signals —
-   one orange dot/ring — and red only for danger/overdue. No blue,
-   green or amber fields. */
+/* 黑白格 ICHIMATSU: black / white checker (市松模様). No colour
+   fields at all — black, white and greys; red survives only as
+   the small danger/overdue signal. The checker shows on the
+   ground and one overview tile (see character rules below). */
+html[data-theme="ichimatsu"]{
+  color-scheme:light dark;
+  --page:#d9d9d9; --bg:#f6f6f6; --bg2:#efefef; --groove:#f6f6f6;
+  --ink:#111111; --hi:#111111; --sec-ink:#111111; --muted:#6f6f6f; --faint:#a8a8a8;
+  --red:#c4000f; --blue:#111111; --pale:#111111; --cream:#ececec;
+  --gold:#555555; --green:#111111; --lilac:#8a8a8a;
+  --pink:#555555; --yellow:#8a8a8a; --purple:#111111; --onpurple:#ffffff;
+  --sky:#555555;
+  --pastel-a:#ffffff; --pastel-b:#111111; --pastel-c:#ffffff; --pastel-d:#ececec;
+  --share-track:rgba(0,0,0,.1);
+  --blackbar:#111111; --onblack:#ffffff;
+  --sun:#6f6f6f; --sat:#6f6f6f; --sun2:#111111; --sat2:#111111; --done-ink:#111111;
+  --mat:#ffffff; --mat-b:#ffffff; --mat-c:#ffffff; --sec:#ffffff;
+  --bevel:none; --well:#e9e9e9;
+  --key:#ffffff; --key2:#e9e9e9; --key-off:#e9e9e9;
+  --key-on:#ffffff; --key-on-ink:#111111;
+  --navkey:transparent; --navon:transparent; --nav-inbox:#111111;
+  --input-ink:#111111; --ph:#a8a8a8; --add-ink:#111111;
+  --todaycell:#111111; --today-ink:#ffffff; --selring:#111111;
+  --heat0:#e9e9e9; --heat1:#c9c9c9; --heat2:#777777; --heat3:#111111;
+  --mini-ink:#111111; --out:#c4c4c4; --overdue-ink:#c4000f;
+  --line:#dedede; --tsh:none; --tsh2:none;
+  --toast-bg:#111111; --toast-ink:#ffffff;
+  --sub-bg:#f6f6f6; --sub-card:#ffffff; --sub-well:#e9e9e9; --sub-seg-on:#ffffff;
+  --sub-line:#e6e6e6; --sub-accent:#111111; --sub-accent-ink:#ffffff;
+  --fshadow:0 12px 32px rgba(0,0,0,.08);
+  --numfont:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  html[data-theme="ichimatsu"]{ /* inverted checker: black ground, white print */
+    --page:#000000; --bg:#101010; --bg2:#0a0a0a; --groove:#101010;
+    --ink:#f5f5f5; --hi:#f5f5f5; --sec-ink:#f5f5f5; --muted:#a3a3a3; --faint:#666666;
+    --red:#ff6a5e; --blue:#f5f5f5; --pale:#f5f5f5; --cream:#2a2a2a;
+    --gold:#a3a3a3; --green:#f5f5f5; --lilac:#8a8a8a;
+    --pink:#8a8a8a; --yellow:#a3a3a3; --purple:#f5f5f5; --onpurple:#111111;
+    --sky:#a3a3a3;
+    --pastel-a:#1c1c1c; --pastel-b:#f5f5f5; --pastel-c:#1c1c1c; --pastel-d:#262626;
+    --share-track:rgba(255,255,255,.14);
+    --blackbar:#f5f5f5; --onblack:#111111;
+    --sun:#a3a3a3; --sat:#a3a3a3; --sun2:#f5f5f5; --sat2:#f5f5f5; --done-ink:#f5f5f5;
+    --mat:#1c1c1c; --mat-b:#1c1c1c; --mat-c:#1c1c1c; --sec:#1c1c1c;
+    --well:#2a2a2a;
+    --key:#1c1c1c; --key2:#2a2a2a; --key-off:#2a2a2a;
+    --key-on:#1c1c1c; --key-on-ink:#f5f5f5;
+    --nav-inbox:#f5f5f5;
+    --input-ink:#f5f5f5; --ph:#666666; --add-ink:#f5f5f5;
+    --todaycell:#f5f5f5; --today-ink:#111111; --selring:#f5f5f5;
+    --heat0:#2a2a2a; --heat1:#4d4d4d; --heat2:#8a8a8a; --heat3:#f5f5f5;
+    --mini-ink:#f5f5f5; --out:#4d4d4d; --overdue-ink:#ff9a8a;
+    --line:#2e2e2e;
+    --toast-bg:#f5f5f5; --toast-ink:#111111;
+    --sub-bg:#101010; --sub-card:#1c1c1c; --sub-well:#2a2a2a; --sub-seg-on:#1c1c1c;
+    --sub-line:#2e2e2e; --sub-accent:#f5f5f5; --sub-accent-ink:#111111;
+    --fshadow:0 12px 32px rgba(0,0,0,.5);
+  }
+}
+
+/* 淺卡其 SUNANEKOC: soft light khaki with white — warm sand
+   ground, white cards, khaki-brown print and capture. */
+html[data-theme="sunaneko"]{
+  color-scheme:light dark;
+  --page:#e3dac6; --bg:#f6f2e9; --bg2:#efe8da; --groove:#f6f2e9;
+  --ink:#453c2c; --hi:#453c2c; --sec-ink:#453c2c; --muted:#8a7d64; --faint:#b3a78d;
+  --red:#b5502e; --blue:#7d6c46; --pale:#7d6c46; --cream:#efe8d8;
+  --gold:#a68b4f; --green:#7d6c46; --lilac:#c2a878;
+  --pink:#c2a878; --yellow:#a68b4f; --purple:#7d6c46; --onpurple:#fffdf6;
+  --sky:#b39b5e;
+  --pastel-a:#efe8d8; --pastel-b:#e7dcc0; --pastel-c:#ffffff; --pastel-d:#f0ead9;
+  --share-track:rgba(255,255,255,.65);
+  --blackbar:#453c2c; --onblack:#fffdf6;
+  --sun:#8a7d64; --sat:#8a7d64; --sun2:#453c2c; --sat2:#453c2c; --done-ink:#7d6c46;
+  --mat:#fffdf8; --mat-b:#fffdf8; --mat-c:#fffdf8; --sec:#fffdf8;
+  --bevel:none; --well:#ece4d2;
+  --key:#fffdf8; --key2:#ece4d2; --key-off:#ece4d2;
+  --key-on:#fffdf8; --key-on-ink:#453c2c;
+  --navkey:transparent; --navon:transparent; --nav-inbox:#453c2c;
+  --input-ink:#453c2c; --ph:#b3a78d; --add-ink:#7d6c46;
+  --todaycell:#453c2c; --today-ink:#fffdf6; --selring:#a68b4f;
+  --heat0:#ece4d2; --heat1:#d8c9a3; --heat2:#b39b5e; --heat3:#7d6c46;
+  --mini-ink:#453c2c; --out:#c9bda0; --overdue-ink:#b5502e;
+  --line:#e4dac4; --tsh:none; --tsh2:none;
+  --toast-bg:#453c2c; --toast-ink:#fffdf6;
+  --sub-bg:#f6f2e9; --sub-card:#fffdf8; --sub-well:#ece4d2; --sub-seg-on:#fffdf8;
+  --sub-line:#eae1cd; --sub-accent:#7d6c46; --sub-accent-ink:#fffdf6;
+  --fshadow:0 12px 32px rgba(122,102,64,.14);
+  --numfont:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  html[data-theme="sunaneko"]{ /* deep warm brown, pale khaki print */
+    --page:#171310; --bg:#221d16; --bg2:#1c1712; --groove:#221d16;
+    --ink:#f3ecdd; --hi:#f3ecdd; --sec-ink:#f3ecdd; --muted:#b8a888; --faint:#7d715c;
+    --red:#e08a63; --blue:#cbb27e; --pale:#cbb27e; --cream:#38301f;
+    --gold:#cbb27e; --green:#cbb27e; --lilac:#d8c9a3;
+    --pink:#d8c9a3; --yellow:#cbb27e; --purple:#cbb27e; --onpurple:#2a2113;
+    --sky:#b39b5e;
+    --pastel-a:#332b1e; --pastel-b:#3d3423; --pastel-c:#2b251b; --pastel-d:#2e2820;
+    --share-track:rgba(255,255,255,.12);
+    --blackbar:#f3ecdd; --onblack:#453c2c;
+    --sun:#b8a888; --sat:#b8a888; --sun2:#f3ecdd; --sat2:#f3ecdd; --done-ink:#cbb27e;
+    --mat:#2b251b; --mat-b:#2b251b; --mat-c:#2b251b; --sec:#2b251b;
+    --well:#38301f;
+    --key:#2b251b; --key2:#38301f; --key-off:#38301f;
+    --key-on:#2b251b; --key-on-ink:#f3ecdd;
+    --nav-inbox:#f3ecdd;
+    --input-ink:#f3ecdd; --ph:#7d715c; --add-ink:#cbb27e;
+    --todaycell:#f3ecdd; --today-ink:#453c2c; --selring:#cbb27e;
+    --heat0:#38301f; --heat1:#5c4f33; --heat2:#96824f; --heat3:#d8c9a3;
+    --mini-ink:#f3ecdd; --out:#5c513e; --overdue-ink:#eda27e;
+    --line:#40372a;
+    --toast-bg:#f3ecdd; --toast-ink:#453c2c;
+    --sub-bg:#221d16; --sub-card:#2b251b; --sub-well:#38301f; --sub-seg-on:#2b251b;
+    --sub-line:#40372a; --sub-accent:#cbb27e; --sub-accent-ink:#2a2113;
+    --fshadow:0 12px 32px rgba(0,0,0,.45);
+  }
+}
+
+/* ---------- 灰黑橙 TEENAGE ENGINEERING ----------
+   Same 極簡 layout; the palette follows the hardware: aluminium
+   grey body, white keys, black print, seams for construction —
+   and orange as the main signal (capture, selection, one
+   overview tile, activity peak). Red only for danger/overdue. */
 html[data-theme="teenage"]{
   color-scheme:light dark;
   --page:#c7c7c1; --bg:#e9e9e5; --bg2:#deded8; --groove:#e9e9e5;
   --ink:#1a1a1a; --hi:#1a1a1a; --sec-ink:#1a1a1a; --muted:#6e6e68; --faint:#a3a39b;
   --red:#d92c0d; --blue:#1a1a1a; --pale:#1a1a1a; --cream:#d8d8d2;
   --gold:#8a8a84; --green:#3c3c38; --lilac:#6e6e68;
-  --pink:#8a8a84; --yellow:#ff5a00; --purple:#1a1a1a; --onpurple:#f4f4f0;
+  --pink:#8a8a84; --yellow:#ff5a00; --purple:#ff5a00; --onpurple:#1a1a1a;
   --sky:#b9b9b2;
   --pastel-a:#f7f7f4; --pastel-b:#f0f0ec; --pastel-c:#f7f7f4; --pastel-d:#f0f0ec;
   --share-track:rgba(26,26,26,.12);
@@ -1117,7 +1240,7 @@ html[data-theme="teenage"]{
   --navkey:transparent; --navon:transparent; --nav-inbox:#1a1a1a;
   --input-ink:#1a1a1a; --ph:#a3a39b; --add-ink:#1a1a1a;
   --todaycell:#1a1a1a; --today-ink:#f4f4f0; --selring:#ff5a00;
-  --heat0:#e0e0da; --heat1:#c4c4bc; --heat2:#8a8a84; --heat3:#1a1a1a;
+  --heat0:#e0e0da; --heat1:#c4c4bc; --heat2:#8a8a84; --heat3:#ff5a00;
   --mini-ink:#1a1a1a; --out:#bdbdb4; --overdue-ink:#d92c0d;
   --line:#d3d3cb; --tsh:none; --tsh2:none;
   --toast-bg:#1a1a1a; --toast-ink:#f4f4f0;
@@ -1132,7 +1255,7 @@ html[data-theme="teenage"]{
     --ink:#f2f2ec; --hi:#f2f2ec; --sec-ink:#f2f2ec; --muted:#a6a69e; --faint:#6e6e68;
     --red:#ff6a4d; --blue:#f2f2ec; --pale:#f2f2ec; --cream:#3c3c38;
     --gold:#a6a69e; --green:#9a9a92; --lilac:#a6a69e;
-    --pink:#8a8a84; --yellow:#ff6a1a; --purple:#f2f2ec; --onpurple:#1a1a1a;
+    --pink:#8a8a84; --yellow:#ff6a1a; --purple:#ff6a1a; --onpurple:#1a1a1a;
     --sky:#55554f;
     --pastel-a:#262624; --pastel-b:#20201e; --pastel-c:#262624; --pastel-d:#20201e;
     --share-track:rgba(255,255,255,.14);
@@ -1145,73 +1268,12 @@ html[data-theme="teenage"]{
     --nav-inbox:#f2f2ec;
     --input-ink:#f2f2ec; --ph:#6e6e68; --add-ink:#f2f2ec;
     --todaycell:#f2f2ec; --today-ink:#1a1a1a; --selring:#ff6a1a;
-    --heat0:#2e2e2b; --heat1:#55554f; --heat2:#a6a69e; --heat3:#f2f2ec;
+    --heat0:#2e2e2b; --heat1:#55554f; --heat2:#a6a69e; --heat3:#ff6a1a;
     --mini-ink:#f2f2ec; --out:#55554f; --overdue-ink:#ff8a70;
     --line:#33332f;
     --toast-bg:#f2f2ec; --toast-ink:#1a1a1a;
     --sub-bg:#171716; --sub-card:#232321; --sub-well:#2e2e2b; --sub-seg-on:#232321;
     --sub-line:#33332f; --sub-accent:#f2f2ec; --sub-accent-ink:#1a1a1a;
-    --fshadow:0 2px 10px rgba(0,0,0,.5);
-  }
-}
-/* ---------- INFOBAR AU theme: au red / white / black ----------
-   Same 極簡 layout; white cards on light grey, black print,
-   au red as the one signal colour (capture, selection, heat),
-   black today circle and centre key — the 格仔 L icon's palette.
-   Follows the system light/dark setting. */
-html[data-theme="au"]{
-  color-scheme:light dark;
-  --page:#dcdcdc; --bg:#f4f4f4; --bg2:#ececec; --groove:#f4f4f4;
-  --ink:#111111; --hi:#111111; --sec-ink:#111111; --muted:#6f6f6f; --faint:#a8a8a8;
-  --red:#e60012; --blue:#e60012; --pale:#e60012; --cream:#ececec;
-  --gold:#111111; --green:#111111; --lilac:#8a8a8a;
-  --pink:#8a8a8a; --yellow:#111111; --purple:#e60012; --onpurple:#ffffff;
-  --sky:#b5b5b5;
-  --pastel-a:#ffffff; --pastel-b:#ffd9d5; --pastel-c:#ffd9d5; --pastel-d:#ffffff;
-  --share-track:rgba(0,0,0,.1);
-  --blackbar:#111111; --onblack:#ffffff;
-  --sun:#6f6f6f; --sat:#6f6f6f; --sun2:#111111; --sat2:#111111; --done-ink:#6f6f6f;
-  --mat:#ffffff; --mat-b:#ffffff; --mat-c:#ffffff; --sec:#ffffff;
-  --bevel:none; --well:#e9e9e9;
-  --key:#ffffff; --key2:#e9e9e9; --key-off:#e9e9e9;
-  --key-on:#ffffff; --key-on-ink:#111111;
-  --navkey:transparent; --navon:transparent; --nav-inbox:#111111;
-  --input-ink:#111111; --ph:#a8a8a8; --add-ink:#e60012;
-  --todaycell:#111111; --today-ink:#ffffff; --selring:#e60012;
-  --heat0:#e9e9e9; --heat1:#f2b3ad; --heat2:#ef5a4d; --heat3:#e60012;
-  --mini-ink:#111111; --out:#c4c4c4; --overdue-ink:#e60012;
-  --line:#dedede; --tsh:none; --tsh2:none;
-  --toast-bg:#e60012; --toast-ink:#ffffff;
-  --sub-bg:#f4f4f4; --sub-card:#ffffff; --sub-well:#e9e9e9; --sub-seg-on:#ffffff;
-  --sub-line:#e6e6e6; --sub-accent:#e60012; --sub-accent-ink:#ffffff;
-  --fshadow:0 2px 10px rgba(0,0,0,.07);
-  --numfont:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  html[data-theme="au"]{ /* black body, white print, au red signal */
-    --page:#000000; --bg:#101010; --bg2:#0a0a0a; --groove:#101010;
-    --ink:#f5f5f5; --hi:#f5f5f5; --sec-ink:#f5f5f5; --muted:#a3a3a3; --faint:#666666;
-    --red:#ff2e1f; --blue:#ff2e1f; --pale:#ff2e1f; --cream:#2a2a2a;
-    --gold:#f5f5f5; --green:#f5f5f5; --lilac:#8a8a8a;
-    --pink:#8a8a8a; --yellow:#f5f5f5; --purple:#ff2e1f; --onpurple:#ffffff;
-    --sky:#555555;
-    --pastel-a:#1e1e1e; --pastel-b:#3d1713; --pastel-c:#3d1713; --pastel-d:#1e1e1e;
-    --share-track:rgba(255,255,255,.14);
-    --blackbar:#f5f5f5; --onblack:#111111;
-    --sun:#a3a3a3; --sat:#a3a3a3; --sun2:#f5f5f5; --sat2:#f5f5f5; --done-ink:#a3a3a3;
-    --mat:#1c1c1c; --mat-b:#1c1c1c; --mat-c:#1c1c1c; --sec:#1c1c1c;
-    --well:#2a2a2a;
-    --key:#1c1c1c; --key2:#2a2a2a; --key-off:#2a2a2a;
-    --key-on:#1c1c1c; --key-on-ink:#f5f5f5;
-    --nav-inbox:#f5f5f5;
-    --input-ink:#f5f5f5; --ph:#666666; --add-ink:#ff2e1f;
-    --todaycell:#f5f5f5; --today-ink:#111111; --selring:#ff2e1f;
-    --heat0:#2a2a2a; --heat1:#5c211b; --heat2:#b3271b; --heat3:#ff2e1f;
-    --mini-ink:#f5f5f5; --out:#4d4d4d; --overdue-ink:#ff6a5e;
-    --line:#2e2e2e;
-    --toast-bg:#ff2e1f; --toast-ink:#ffffff;
-    --sub-bg:#101010; --sub-card:#1c1c1c; --sub-well:#2a2a2a; --sub-seg-on:#1c1c1c;
-    --sub-line:#2e2e2e; --sub-accent:#ff2e1f; --sub-accent-ink:#ffffff;
     --fshadow:0 2px 10px rgba(0,0,0,.5);
   }
 }
@@ -1564,57 +1626,96 @@ html[data-kind="minimal"] input:focus-visible{outline-color:var(--purple)}
 @media(prefers-reduced-motion:reduce){
   html[data-kind="minimal"] .fcell{transition:none}
 }
-/* 工程： black keys, machined seams, grey data bars; the only
-   colour left is the small orange expense dot / today ring and
-   danger red — no encoder-colour fields. */
+/* 灰黑橙： machined seams, grey data bars, orange capture /
+   selection / overview tile; danger red stays functional. */
 html[data-theme="teenage"] .sub .addday,
-html[data-theme="teenage"] .sh-save{box-shadow:0 12px 26px rgba(26,26,26,.18)}
+html[data-theme="teenage"] .sh-save{box-shadow:0 12px 26px rgba(255,90,0,.3)}
+html[data-theme="teenage"] .fcell.pb{background:var(--yellow);color:#1a1a1a;border-color:transparent}
+html[data-theme="teenage"] .fcell.pb .fk{color:#1a1a1a}
 html[data-theme="teenage"] .fcell,
 html[data-theme="teenage"] .fchip,
 html[data-theme="teenage"] .sub .cat,
 html[data-theme="teenage"] .sub .count,
 html[data-theme="teenage"] .sub .budget .meta span{border:1px solid var(--line)}
 html[data-theme="teenage"] .sub .cat:nth-child(n) .share i{background:var(--muted)}
-html[data-theme="teenage"] .sub .day.sel .dn{background:#d8d8d2;color:#1a1a1a}
 html[data-theme="teenage"] .age.old,
 html[data-theme="teenage"] .rk-del,
 html[data-theme="teenage"] .sub .datakeys button.danger{color:var(--red)!important}
 html[data-theme="teenage"] .sub .budgetbar i.over,
 html[data-theme="teenage"] .sub .datakeys button.confirm{background:var(--red)}
 html[data-theme="teenage"] .themestrip button.on::after{color:var(--onblack)}
-@media (prefers-color-scheme:dark){
-  html[data-theme="teenage"] .sub .day.sel .dn{background:#3c3c38;color:#f2f2ec}
-}
 @media(min-width:700px){
   html[data-theme="teenage"] .shell{box-shadow:0 30px 80px rgba(26,26,26,.28)}
 }
-/* INFOBAR AU: checker cards get a hairline, red keys cast red,
-   danger is the same au red (not the generic minimal red). */
-html[data-theme="au"][data-kind="minimal"] .fcell,
-html[data-theme="au"][data-kind="minimal"] .fchip,
-html[data-theme="au"][data-kind="minimal"] .sub .cat,
-html[data-theme="au"][data-kind="minimal"] .sub .count,
-html[data-theme="au"][data-kind="minimal"] .sub .budget .meta span,
-html[data-theme="au"][data-kind="minimal"] .backupbar{border:1px solid var(--line)}
-html[data-theme="au"][data-kind="minimal"] .sub .row .rico{border:1px solid var(--line)}
-html[data-theme="au"] .fcell.pb{background:#e60012;color:#ffffff;border-color:transparent}
-html[data-theme="au"] .fcell.pb .fk{color:#ffffff}
-html[data-theme="au"][data-kind="minimal"] .faddbtn,
-html[data-theme="au"][data-kind="minimal"] .sub .addday,
-html[data-theme="au"][data-kind="minimal"] .sh-save{
-  box-shadow:0 12px 26px rgba(230,0,18,.28)}
-html[data-theme="au"][data-kind="minimal"] .age.old,
-html[data-theme="au"][data-kind="minimal"] .rk-del,
-html[data-theme="au"][data-kind="minimal"] .sh-delete,
-html[data-theme="au"][data-kind="minimal"] .sub .datakeys button.danger,
-html[data-theme="au"][data-kind="minimal"] .sub .backup-status.warn,
-html[data-theme="au"][data-kind="minimal"] .budget .meta b.over,
-html[data-theme="au"][data-kind="minimal"] .setrow.danger .set-name{color:var(--red)!important}
-html[data-theme="au"][data-kind="minimal"] .sub .budgetbar i.over,
-html[data-theme="au"][data-kind="minimal"] .sub .datakeys button.confirm,
-html[data-theme="au"][data-kind="minimal"] .setrow.confirm{background:var(--red)}
+/* 紅藍白 / 黑白格 / 淺卡其： white cards on a pale ground get a
+   hairline; each theme keeps one signature overview tile. */
+html[data-theme="koi"][data-kind="minimal"] .fcell,
+html[data-theme="koi"][data-kind="minimal"] .fchip,
+html[data-theme="koi"][data-kind="minimal"] .sub .cat,
+html[data-theme="koi"][data-kind="minimal"] .sub .count,
+html[data-theme="koi"][data-kind="minimal"] .sub .budget .meta span,
+html[data-theme="koi"][data-kind="minimal"] .backupbar,
+html[data-theme="ichimatsu"][data-kind="minimal"] .fcell,
+html[data-theme="ichimatsu"][data-kind="minimal"] .fchip,
+html[data-theme="ichimatsu"][data-kind="minimal"] .sub .cat,
+html[data-theme="ichimatsu"][data-kind="minimal"] .sub .count,
+html[data-theme="ichimatsu"][data-kind="minimal"] .sub .budget .meta span,
+html[data-theme="ichimatsu"][data-kind="minimal"] .backupbar,
+html[data-theme="sunaneko"][data-kind="minimal"] .fcell,
+html[data-theme="sunaneko"][data-kind="minimal"] .fchip,
+html[data-theme="sunaneko"][data-kind="minimal"] .sub .cat,
+html[data-theme="sunaneko"][data-kind="minimal"] .sub .count,
+html[data-theme="sunaneko"][data-kind="minimal"] .sub .budget .meta span,
+html[data-theme="sunaneko"][data-kind="minimal"] .backupbar{border:1px solid var(--line)}
+html[data-theme="koi"][data-kind="minimal"] .sub .row .rico,
+html[data-theme="ichimatsu"][data-kind="minimal"] .sub .row .rico,
+html[data-theme="sunaneko"][data-kind="minimal"] .sub .row .rico{border:1px solid var(--line)}
+/* 紅藍白： vermilion tile + vermilion capture shadow */
+html[data-theme="koi"] .fcell.pb{background:#d23428;color:#ffffff;border-color:transparent}
+html[data-theme="koi"] .fcell.pb .fk{color:#ffffff}
+html[data-theme="koi"][data-kind="minimal"] .sub .addday,
+html[data-theme="koi"][data-kind="minimal"] .sh-save{
+  box-shadow:0 12px 26px rgba(210,52,40,.28)}
+/* 黑白格： subtle checker ground, one full checker tile with
+   white label chips, one solid black tile */
+html[data-theme="ichimatsu"][data-kind="minimal"] .shell{
+  background:repeating-conic-gradient(#f6f6f6 0 25%,#efefef 0 50%) 0 0/36px 36px}
+html[data-theme="ichimatsu"] .fcell.pb{color:#ffffff;border-color:transparent}
+html[data-theme="ichimatsu"] .fcell.pb .fk{color:#ffffff}
+html[data-theme="ichimatsu"] .fcell.pc{
+  background:repeating-conic-gradient(#111111 0 25%,#ffffff 0 50%) 0 0/22px 22px;
+  border-color:transparent}
+html[data-theme="ichimatsu"] .fcell.pc .fv,
+html[data-theme="ichimatsu"] .fcell.pc .fk{
+  background:#ffffff;color:#111111;padding:1px 7px;border-radius:4px;opacity:1}
+html[data-theme="ichimatsu"] .fcell.pc .fchev{
+  background:#ffffff;color:#111111;padding:0 6px;border-radius:999px;opacity:1}
+html[data-theme="ichimatsu"][data-kind="minimal"] .sub .addday,
+html[data-theme="ichimatsu"][data-kind="minimal"] .sh-save{
+  box-shadow:0 12px 26px rgba(0,0,0,.25)}
+@media (prefers-color-scheme:dark){
+  html[data-theme="ichimatsu"][data-kind="minimal"] .shell{
+    background:repeating-conic-gradient(#141414 0 25%,#0d0d0d 0 50%) 0 0/36px 36px}
+  html[data-theme="ichimatsu"] .fcell.pb{color:#111111}
+  html[data-theme="ichimatsu"] .fcell.pb .fk{color:#111111}
+  html[data-theme="ichimatsu"] .fcell.pc{
+    background:repeating-conic-gradient(#f5f5f5 0 25%,#111111 0 50%) 0 0/22px 22px}
+  html[data-theme="ichimatsu"] .fcell.pc .fv,
+  html[data-theme="ichimatsu"] .fcell.pc .fk{background:#111111;color:#f5f5f5}
+  html[data-theme="ichimatsu"] .fcell.pc .fchev{background:#111111;color:#f5f5f5}
+}
+/* 淺卡其： deeper khaki tile, khaki capture shadow */
+html[data-theme="sunaneko"] .fcell.pb{background:#dccdaa;border-color:transparent}
+html[data-theme="sunaneko"][data-kind="minimal"] .sub .addday,
+html[data-theme="sunaneko"][data-kind="minimal"] .sh-save{
+  box-shadow:0 12px 26px rgba(125,108,70,.3)}
+@media (prefers-color-scheme:dark){
+  html[data-theme="sunaneko"] .fcell.pb{background:#4a3f2a}
+}
 @media(min-width:700px){
-  html[data-theme="au"] .shell{box-shadow:0 30px 80px rgba(0,0,0,.3)}
+  html[data-theme="koi"] .shell{box-shadow:0 30px 80px rgba(22,54,94,.3)}
+  html[data-theme="ichimatsu"] .shell{box-shadow:0 30px 80px rgba(0,0,0,.3)}
+  html[data-theme="sunaneko"] .shell{box-shadow:0 30px 80px rgba(122,102,64,.3)}
 }
 
 /* ---------- record editing / delete undo / backup / budget ----------
@@ -1732,7 +1833,7 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · v40</span>
+    <span class="demo" id="saveState">本機保存 · v41</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
@@ -1983,7 +2084,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · v40":"未能本機保存 · v40";
+  if(el)el.textContent=storageOk?"本機保存 · v41":"未能本機保存 · v41";
 }
 
 /* ---------- little objects that sit on the material ---------- */
@@ -3221,14 +3322,23 @@ var THEME_GROUPS=[
     ["take","竹","TAKE","linear-gradient(180deg,#374f3d,#1b2b20)"],
     ["infobar","紅格","INFOBAR","conic-gradient(#e60012 25%,#ffffff 0 50%,#e60012 0 75%,#ffffff 0);background-size:16px 16px"]]],
   ["minimal","極簡","MINIMAL",[
-    ["fresh","清爽","FRESH","linear-gradient(135deg,#e9e4fb 0 50%,#fdeadd 50% 100%)"],
-    ["teenage","工程","TEENAGE","linear-gradient(135deg,#e9e9e5 0 60%,#ffffff 60% 84%,#1a1a1a 84% 95%,#ff5a00 95% 100%)"],
-    ["au","紅白","INFOBAR","linear-gradient(135deg,#ffffff 0 55%,#e60012 55% 80%,#111111 80% 100%)"]]]
+    ["koi","紅藍白","NISHIKIGOI","linear-gradient(135deg,#ffffff 0 45%,#2456a6 45% 72%,#d23428 72% 100%)"],
+    ["ichimatsu","黑白格","ICHIMATSU","conic-gradient(#111111 25%,#ffffff 0 50%,#111111 0 75%,#ffffff 0);background-size:14px 14px"],
+    ["sunaneko","淺卡其","SUNANEKOC","linear-gradient(135deg,#f6f2e9 0 45%,#d8c9a3 45% 75%,#7d6c46 75% 100%)"],
+    ["teenage","灰黑橙","TEENAGE ENGINEERING","linear-gradient(135deg,#e9e9e5 0 55%,#1a1a1a 55% 78%,#ff5a00 78% 100%)"]]]
 ];
 var THEMES=[];
 THEME_GROUPS.forEach(function(g){g[3].forEach(function(t){THEMES.push(t)})});
-function isMinimal(){return theme==="fresh"||theme==="teenage"||theme==="au"}
-var theme=(SAVED&&THEMES.map(function(t){return t[0]}).indexOf(SAVED.theme)!==-1)?SAVED.theme:"sumi";
+function isMinimal(){return theme==="koi"||theme==="ichimatsu"||
+  theme==="sunaneko"||theme==="teenage"}
+/* retired 極簡 themes land on their nearest successor, so a saved
+   清爽 / 紅白 choice (or an old backup) never falls back to 墨 */
+var THEME_ALIASES={fresh:"sunaneko",au:"ichimatsu"};
+function cleanTheme(t){
+  t=THEME_ALIASES[t]||t;
+  return THEMES.map(function(x){return x[0]}).indexOf(t)!==-1?t:null;
+}
+var theme=(SAVED&&cleanTheme(SAVED.theme))||"sumi";
 function applyTheme(){
   document.documentElement.setAttribute("data-theme",theme);
   document.documentElement.setAttribute("data-kind",isMinimal()?"minimal":"skeuo");
@@ -3771,9 +3881,8 @@ $("#importFile").addEventListener("change",function(ev){
       if(!list)throw new Error("bad backup");
       entries=list;
       seq=entries.reduce(function(a,e){return Math.max(a,e.id)},0);
-      if(THEMES.map(function(t){return t[0]}).indexOf(data.theme)!==-1){
-        theme=data.theme;applyTheme();renderThemes();
-      }
+      var impTheme=cleanTheme(data.theme);
+      if(impTheme){theme=impTheme;applyTheme();renderThemes()}
       if(typeof data.sndOn==="boolean")sndOn=data.sndOn;
       var impLayout=cleanLayout(data.layout);
       if(impLayout)layout=impLayout.layout;
