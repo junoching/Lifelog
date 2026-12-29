@@ -345,7 +345,10 @@ button.panel:active .pin{transform:scale(.94)}
 
 /* clock panel */
 .clockpanel .pin{align-items:center;justify-content:center;gap:2px;padding:16px 12px 8px}
-.clockpanel .place{font-size:13px;color:var(--muted);letter-spacing:.06em}
+.clockpanel .place{font-size:13px;color:var(--muted);letter-spacing:.06em;
+  display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+.clockpanel .place .wx-temp{font-size:15px;font-weight:700;color:var(--hi)}
+.clockpanel .place svg.obj{filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
 .clockpanel .digital{font-size:44px;font-weight:700;line-height:1.05;letter-spacing:.005em;text-indent:.005em;
   color:var(--hi);text-shadow:var(--tsh2)}
 .clockpanel .dmeta{font-size:13px;font-weight:700;letter-spacing:.01em}
@@ -396,6 +399,8 @@ button.panel:active .pin{transform:scale(.94)}
 .wtodo.done .box{background:radial-gradient(circle at 35% 30%,#93cf9a,var(--green) 65%,#38663d);
   box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45)}
 .wtodo .t{flex:1}
+.wtodo .rep{flex:none;font-size:12px;font-weight:700;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:2px 8px}
 .overdue-line{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
   padding:12px 14px;background:var(--mat-c);box-shadow:var(--bevel);margin-top:var(--seam);
   font-size:14px;color:var(--overdue-ink)}
@@ -696,6 +701,7 @@ html[data-kind="minimal"] .qslot .catkeys{margin-top:10px}
   border-radius:14px 14px 0 0;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .sheet.on{transform:translateY(0)}
+#sheet{max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sheet .grip{width:44px;height:5px;border-radius:3px;background:var(--well);margin:10px auto 2px;
   box-shadow:inset 0 1px 3px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.15)}
 .sheet .sh-head{display:flex;align-items:center;padding:10px 16px 12px}
@@ -719,16 +725,20 @@ html[data-kind="minimal"] .qslot .catkeys{margin-top:10px}
   font-size:17px;min-height:58px;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;
   box-shadow:inset 0 2px 7px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.1)}
 .sheet input::placeholder{color:var(--ph)}
-.catkeys,.whenkeys{display:grid;gap:2px;padding:0 2px}
+.catkeys,.whenkeys,.repeatkeys{display:grid;gap:2px;padding:0 2px}
 .catkeys{grid-template-columns:repeat(4,1fr)}
 .whenkeys{grid-template-columns:repeat(3,1fr)}
-.catkeys button,.whenkeys button{min-height:52px;color:var(--muted);
+.repeatkeys{grid-template-columns:repeat(4,1fr)}
+.catkeys button,.whenkeys button,.repeatkeys button{min-height:52px;color:var(--muted);
   font-size:14.5px;font-weight:700;letter-spacing:.1em;
   background:var(--key-off);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.5)}
-.catkeys button.on,.whenkeys button.on{color:var(--key-on-ink);
+.catkeys button.on,.whenkeys button.on,.repeatkeys button.on{color:var(--key-on-ink);
   background:var(--key-on);
   box-shadow:inset 0 2px 7px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.18)}
+.repeatlab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  padding:12px 14px 7px;font-size:13.5px;font-weight:700;letter-spacing:.14em;color:var(--hi)}
+.repeatlab span{font-size:11.5px;font-weight:500;letter-spacing:.02em;color:var(--muted)}
 .sh-actions{display:grid;grid-template-columns:1fr 2fr;gap:2px;padding:2px}
 .sh-actions button{min-height:60px;font-size:16px;font-weight:700;letter-spacing:.2em}
 .sh-cancel{color:var(--muted);background:var(--key-off);
@@ -1424,13 +1434,17 @@ html[data-kind="minimal"] .sheet input[type="text"],
 html[data-kind="minimal"] .sheet input#sheetAmount,
 html[data-kind="minimal"] .sheet input[type="date"]{background:var(--bg);
   border:1.5px solid var(--line);border-radius:14px;min-height:52px;box-shadow:none}
-html[data-kind="minimal"] .catkeys,html[data-kind="minimal"] .whenkeys{
+html[data-kind="minimal"] .catkeys,html[data-kind="minimal"] .whenkeys,
+html[data-kind="minimal"] .repeatkeys{
   display:flex;flex-wrap:wrap;gap:8px;padding:0;margin-top:14px}
-html[data-kind="minimal"] .catkeys button,html[data-kind="minimal"] .whenkeys button{
+html[data-kind="minimal"] .catkeys button,html[data-kind="minimal"] .whenkeys button,
+html[data-kind="minimal"] .repeatkeys button{
   border:1.5px solid var(--line);background:var(--sub-card);border-radius:999px;
   padding:0 16px;min-height:44px;box-shadow:none;letter-spacing:.04em}
-html[data-kind="minimal"] .catkeys button.on,html[data-kind="minimal"] .whenkeys button.on{
+html[data-kind="minimal"] .catkeys button.on,html[data-kind="minimal"] .whenkeys button.on,
+html[data-kind="minimal"] .repeatkeys button.on{
   background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none}
+html[data-kind="minimal"] .repeatlab{padding:16px 2px 8px;letter-spacing:.04em;color:var(--ink)}
 html[data-kind="minimal"] .sh-actions{display:flex;flex-direction:column-reverse;
   gap:4px;padding:0;margin-top:20px}
 html[data-kind="minimal"] .sh-save{min-height:56px;border-radius:16px;background:var(--blue);
@@ -1476,6 +1490,19 @@ html[data-kind="minimal"] .fcell:active{transform:scale(.98)}
 html[data-kind="minimal"] .fv{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
 html[data-kind="minimal"] .fk{font-size:13.5px;font-weight:600;color:var(--ink);opacity:.72}
 .fchev{position:absolute;right:16px;bottom:10px;font-size:19px;font-weight:700;opacity:.5}
+html[data-kind="minimal"] .fweather{display:flex;align-items:center;gap:14px;width:100%;
+  text-align:left;background:var(--pastel-a);color:var(--ink);
+  border:1px solid var(--line);border-radius:22px;padding:14px 18px;margin-bottom:12px}
+html[data-kind="minimal"] .fweather:active{transform:scale(.99)}
+.fweather .fw-main{flex:1;min-width:0}
+.fweather .fw-k{font-size:13px;font-weight:600;opacity:.72}
+.fweather .fw-v{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.fweather .fw-v small{font-size:16px;font-weight:700;margin-left:6px}
+.fweather .fw-s{font-size:13px;font-weight:600;opacity:.72;margin-top:1px}
+.fweather .fw-days{display:flex;gap:14px;flex:none;text-align:center}
+.fweather .fw-days span{display:flex;flex-direction:column;gap:1px;font-size:12px;font-weight:600;opacity:.85}
+.fweather .fw-days b{font-size:13.5px}
+@media(max-width:420px){.fweather .fw-days{gap:9px}.fweather .fw-v{font-size:26px}}
 /* theme picker */
 html[data-kind="minimal"] .themestrip{margin:16px 20px 0;border-radius:24px}
 html[data-kind="minimal"] .themestrip button{border-radius:16px}
@@ -1849,7 +1876,7 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · v43</span>
+    <span class="demo" id="saveState">本機保存 · v44</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
@@ -2002,6 +2029,13 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
   <div class="whenkeys" id="whenKeys" style="margin-top:2px">
     <button data-w="today">今日</button><button data-w="tmr">明日</button><button data-w="inbox">未排期</button>
   </div>
+  <div id="repeatWrap">
+    <div class="repeatlab">重複<span>到期自動生成下一筆；刪除一筆只跳過該次，改為不重複才停止</span></div>
+    <div class="repeatkeys" id="repeatKeys">
+      <button data-r="none">不重複</button><button data-r="daily">每日</button>
+      <button data-r="weekly">每週</button><button data-r="monthly">每月</button>
+    </div>
+  </div>
   <div class="field"><input type="date" id="sheetDate"></div>
   <div class="sh-actions">
     <button class="sh-cancel" id="sheetCancel">取消</button>
@@ -2072,13 +2106,24 @@ function cleanEntries(list){
     var e=list[i];
     if(!e||["todo","expense","journal"].indexOf(e.type)===-1||
        typeof e.title!=="string")return null;
-    out.push({id:+e.id||i+1,type:e.type,title:e.title,
+    var rec={id:+e.id||i+1,type:e.type,title:e.title,
       date:(typeof e.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(e.date))?e.date:null,
       done:!!e.done,amount:+e.amount||0,
       cat:typeof e.cat==="string"?e.cat:"",
       added:+e.added||0,
       addedDate:(typeof e.addedDate==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(e.addedDate))?e.addedDate:null,
-      demo:!!e.demo});
+      demo:!!e.demo};
+    /* repeat fields are optional: saves/backups from before this
+       feature simply have none and load unchanged */
+    if(rec.date&&(rec.type==="todo"||rec.type==="expense")&&
+       ["daily","weekly","monthly"].indexOf(e.repeat)!==-1){
+      rec.repeat=e.repeat;
+      rec.repeatId=(typeof e.repeatId==="string"&&e.repeatId)
+        ?e.repeatId.slice(0,64):"r"+rec.id;
+      rec.repeatAnchor=(typeof e.repeatAnchor==="string"&&
+        /^\d{4}-\d{2}-\d{2}$/.test(e.repeatAnchor))?e.repeatAnchor:rec.date;
+    }
+    out.push(rec);
   }
   return out;
 }
@@ -2092,7 +2137,8 @@ function saveState(){
       lastBackupAt:(typeof lastBackupAt!=="undefined"?lastBackupAt:undefined),
       lastChangeAt:(typeof lastChangeAt!=="undefined"?lastChangeAt:undefined),
       backupSnoozeUntil:(typeof backupSnoozeUntil!=="undefined"?backupSnoozeUntil:undefined),
-      quick:(typeof QUICK!=="undefined"?QUICK:undefined)}));
+      quick:(typeof QUICK!=="undefined"?QUICK:undefined),
+      repeatSkips:(typeof repeatSkips!=="undefined"?repeatSkips:undefined)}));
     if(!storageOk){storageOk=true;syncSaveLabel()}
   }catch(err){
     if(storageOk){storageOk=false;syncSaveLabel()}
@@ -2100,7 +2146,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · v43":"未能本機保存 · v43";
+  if(el)el.textContent=storageOk?"本機保存 · v44":"未能本機保存 · v44";
 }
 
 /* ---------- little objects that sit on the material ---------- */
@@ -2158,6 +2204,32 @@ function ico(name,size){
     '<path d="M32 5v7M32 52v7M5 32h7M52 32h7M13 13l5 5M46 46l5 5M51 13l-5 5M18 46l-5 5"/></g>'+
     '<circle cx="32" cy="32" r="14" fill="#f2b90d"/>'+
     '<ellipse cx="27" cy="26" rx="5" ry="3.2" fill="#fff" opacity=".55"/>'+e;
+  case "cloud":return s+
+    '<path d="M18 48a10 10 0 01-1-19.9A14 14 0 0144 22a11 11 0 015 20.6A9.5 9.5 0 0146 48z" fill="#eef2f5"/>'+
+    '<ellipse cx="27" cy="29" rx="8" ry="4.5" fill="#fff" opacity=".8"/>'+e;
+  case "cloudsun":return s+
+    '<g stroke="#e8b13a" stroke-width="3.6" stroke-linecap="round">'+
+    '<path d="M22 4v5M6 20h5M11 9l3.5 3.5M33 9l-3.5 3.5"/></g>'+
+    '<circle cx="22" cy="20" r="9" fill="#f2b90d"/>'+
+    '<path d="M20 54a9 9 0 01-.8-17.9A12.5 12.5 0 0144 30a10 10 0 014.5 18.7A8.5 8.5 0 0146 54z" fill="#eef2f5"/>'+e;
+  case "moon":return s+
+    '<path d="M44 8a24 24 0 102 40A19 19 0 0144 8z" fill="#f2cf6b"/>'+
+    '<circle cx="48" cy="16" r="2.6" fill="#f2cf6b"/><circle cx="54" cy="28" r="1.8" fill="#f2cf6b"/>'+e;
+  case "rain":return s+
+    '<path d="M18 42a10 10 0 01-1-19.9A14 14 0 0144 16a11 11 0 015 20.6A9.5 9.5 0 0146 42z" fill="#dfe8ee"/>'+
+    '<g stroke="#4a90c4" stroke-width="4" stroke-linecap="round">'+
+    '<path d="M22 48l-2.5 7M34 48l-2.5 7M46 48l-2.5 7"/></g>'+e;
+  case "storm":return s+
+    '<path d="M18 40a10 10 0 01-1-19.9A14 14 0 0144 14a11 11 0 015 20.6A9.5 9.5 0 0146 40z" fill="#c9d4dc"/>'+
+    '<path d="M35 38L24 54h8l-3 8 13-17h-8.5z" fill="#f2b90d"/>'+e;
+  case "fog":return s+
+    '<path d="M18 36a10 10 0 01-1-19.9A14 14 0 0144 10a11 11 0 015 20.6A9.5 9.5 0 0146 36z" fill="#e4e9ec"/>'+
+    '<g stroke="#9aa6ad" stroke-width="4" stroke-linecap="round">'+
+    '<path d="M14 45h36M19 54h26"/></g>'+e;
+  case "snow":return s+
+    '<path d="M18 40a10 10 0 01-1-19.9A14 14 0 0144 14a11 11 0 015 20.6A9.5 9.5 0 0146 40z" fill="#eef2f5"/>'+
+    '<g fill="#a9c6de"><circle cx="22" cy="50" r="3"/><circle cx="34" cy="55" r="3"/>'+
+    '<circle cx="46" cy="50" r="3"/></g>'+e;
   case "coffee":return s+
     '<path d="M24 8c-3 4 3 6 0 10M36 8c-3 4 3 6 0 10" fill="none" stroke="#a8a59c" stroke-width="3" stroke-linecap="round"/>'+
     '<path d="M13 24h34l-3.5 24a5 5 0 01-5 4.5h-17a5 5 0 01-5-4.5z" fill="#f7f4ec"/>'+
@@ -2236,8 +2308,15 @@ function analogClock(size){
     '<line id="sHand" x1="32" y1="38" x2="32" y2="9" stroke="#e23a2e" stroke-width="1.3"/>'+
     '<circle cx="32" cy="32" r="3" fill="#e23a2e"/></svg>';
 }
+var lastDayKey=null;
 function tickClock(){
   var now=new Date(),h=$("#hHand"),m=$("#mHand"),sec=$("#sHand"),d=$("#digital");
+  var dk=key(now);
+  if(lastDayKey&&dk!==lastDayKey&&typeof renderAll==="function"){
+    renderAll(); /* new day: due repeats materialise */
+    if(typeof fetchWeather==="function")fetchWeather(true);
+  }
+  lastDayKey=dk;
   if(h){
     var ha=(now.getHours()%12+now.getMinutes()/60)*30;
     var ma=(now.getMinutes()+now.getSeconds()/60)*6;
@@ -2342,7 +2421,7 @@ function panelBell(pid,vel){
 /* every other control keeps its own tone too, keyed by what it is;
    navigation sounds match the panel that leads to the same place */
 var GO_NOTE={home:0,todo:1,expense:2,add:3,journal:4,cal:4,inbox:5,
-  stats:5,search:0,quick0:1,quick1:2,quick2:3};
+  stats:5,search:0,quick0:1,quick1:2,quick2:3,weather:2};
 function buttonNote(b){
   var panel=b.closest("#wall .panel");
   if(panel){
@@ -2359,7 +2438,7 @@ function buttonNote(b){
   if(b.hasAttribute("data-fadd"))return PANEL_NOTE.plus;
   if(b.hasAttribute("data-toggle"))return PANEL_NOTE.todo;
   if(b.hasAttribute("data-edit"))return PANEL_NOTE.plus;
-  var attrs=["data-fquick","data-theme","data-c","data-w","data-f",
+  var attrs=["data-fquick","data-theme","data-c","data-w","data-r","data-f",
     "data-qpreset","data-qcat","data-qico"];
   for(var j=0;j<attrs.length;j++){
     var v=b.getAttribute(attrs[j]);
@@ -2442,6 +2521,13 @@ function cleanTime(v){
   return n>0&&isFinite(n)?n:0;
 }
 var BUDGET=cleanBudget(SAVED&&SAVED.budget)||3000;
+function cleanRepeatSkips(list){
+  if(!Array.isArray(list))return [];
+  return list.filter(function(x){
+    return typeof x==="string"&&x.length<96&&x.indexOf("|")>0;
+  }).slice(0,500);
+}
+var repeatSkips=cleanRepeatSkips(SAVED&&SAVED.repeatSkips);
 var lastBackupAt=cleanTime(SAVED&&SAVED.lastBackupAt);
 var lastChangeAt=cleanTime(SAVED&&SAVED.lastChangeAt);
 var backupSnoozeUntil=cleanTime(SAVED&&SAVED.backupSnoozeUntil);
@@ -2477,7 +2563,7 @@ var view="home", listMode=!!(SAVED&&SAVED.listMode);
 var calCursor=new Date();calCursor.setDate(1);
 var selDay=key(new Date());
 var searchQ="",searchFilter="all";
-var sheetType="todo",sheetCat="餐飲",sheetWhen="today",editingId=null;
+var sheetType="todo",sheetCat="餐飲",sheetWhen="today",sheetRepeat="none",editingId=null;
 
 function byDate(k){return entries.filter(function(e){return e.date===k})}
 function inboxItems(){return entries.filter(function(e){return e.date===null})}
@@ -2488,6 +2574,139 @@ function monthList(y,m){return entries.filter(function(e){
 function openToday(){return byDate(key(new Date())).filter(function(e){return e.type==="todo"&&!e.done})}
 function overdue(){var t=key(new Date());
   return entries.filter(function(e){return e.type==="todo"&&!e.done&&e.date&&e.date<t})}
+
+/* ---------- repeating todos / expenses ----------
+   Each occurrence is an ordinary record carrying repeat /
+   repeatId / repeatAnchor (all optional, so old saves and
+   backups load as-is). ensureRepeats() materialises the next
+   occurrence from the latest one in each series:
+   - todo: when the latest is done or its date has arrived,
+     the next is scheduled (missed past occurrences are not
+     back-filled one by one; it jumps to the next due date);
+   - expense: only once the next date has arrived, so future
+     spending never inflates this month's budget early, and
+     every missed month is back-filled for the ledger.
+   Deleting one occurrence records a skip for that date, so it
+   is never recreated; setting 不重複 stops the series. */
+var REPEAT_LABEL={daily:"每日",weekly:"每週",monthly:"每月"};
+function nextRepeatDate(freq,fromKey,anchorKey){
+  var d=parseKey(fromKey);
+  if(freq==="daily")return key(addDays(d,1));
+  if(freq==="weekly")return key(addDays(d,7));
+  var anchorDay=parseKey(anchorKey||fromKey).getDate();
+  var y=d.getFullYear(),m=d.getMonth()+1;
+  if(m>11){m=0;y++}
+  var last=new Date(y,m+1,0).getDate();
+  return key(new Date(y,m,Math.min(anchorDay,last)));
+}
+function ensureRepeats(){
+  var today=key(new Date()),changed=false,guard=0,series={};
+  entries.forEach(function(e){
+    if(e.repeat&&e.repeatId&&e.date&&e.type!=="journal")
+      (series[e.repeatId]=series[e.repeatId]||[]).push(e);
+  });
+  Object.keys(series).forEach(function(rid){
+    var list=series[rid].slice().sort(function(a,b){
+      return a.date<b.date?-1:a.date>b.date?1:a.id-b.id});
+    var latest=list[list.length-1];
+    while(latest&&guard++<2000){
+      var due=latest.type==="expense"
+        ?latest.date<=today:(latest.done||latest.date<=today);
+      if(!due)break;
+      var anchor=latest.repeatAnchor||latest.date;
+      var nd=nextRepeatDate(latest.repeat,latest.date,anchor),steps=0;
+      while(steps++<2000&&(repeatSkips.indexOf(rid+"|"+nd)!==-1||
+            (latest.type==="todo"&&nd<today)))
+        nd=nextRepeatDate(latest.repeat,nd,anchor);
+      if(latest.type==="expense"&&nd>today)break;
+      if(list.some(function(e){return e.date===nd}))break; /* dedupe */
+      var ne={id:++seq,type:latest.type,title:latest.title,date:nd,
+        done:false,amount:latest.amount,cat:latest.cat,added:0,
+        repeat:latest.repeat,repeatId:rid,repeatAnchor:anchor,demo:false};
+      entries.push(ne);list.push(ne);latest=ne;changed=true;
+    }
+  });
+  if(changed)markChanged();
+  return changed;
+}
+
+/* ---------- Hong Kong weather (Open-Meteo, no key, no location) ----------
+   Fixed Hong Kong coordinates; failure only dims this line,
+   everything else keeps working. In-memory only, refreshed
+   when stale (>30 min), on return to the tab, and at midnight. */
+var WX={state:"loading",temp:null,cond:"",icon:"cloud",hi:null,lo:null,
+  rain:null,days:[],at:0,loading:false};
+function wxCode(code,isDay){
+  if(code===0)return[isDay?"晴天":"晴朗","sun"];
+  if(code===1)return["大致晴朗",isDay?"cloudsun":"moon"];
+  if(code===2)return["多雲","cloudsun"];
+  if(code===3)return["陰天","cloud"];
+  if(code===45||code===48)return["有霧","fog"];
+  if(code>=51&&code<=57)return["毛毛雨","rain"];
+  if(code>=61&&code<=67)return[code>=65?"大雨":"有雨","rain"];
+  if(code>=71&&code<=77)return["下雪","snow"];
+  if(code>=80&&code<=82)return["驟雨","rain"];
+  if(code===85||code===86)return["雪驟","snow"];
+  if(code>=95)return["雷暴","storm"];
+  return["天氣","cloud"];
+}
+function wxLabel(){
+  if(WX.state==="ok")return WX.temp+"° "+WX.cond;
+  return WX.state==="error"?"天氣暫時未能載入":"天氣載入中";
+}
+function wxDetail(){
+  if(WX.state!=="ok")return "香港天氣暫時未能載入，點按再試";
+  var parts=["今日"+WX.cond+" "+WX.temp+"°（高 "+WX.hi+"° · 低 "+WX.lo+"°"+
+    (WX.rain!=null?" · 降雨 "+WX.rain+"%":"")+"）"];
+  WX.days.slice(0,3).forEach(function(d){
+    parts.push(d.label+d.cond+" "+d.lo+"–"+d.hi+"°")});
+  return parts.join(" · ");
+}
+function fetchWeather(force){
+  if(WX.loading)return;
+  if(!force&&WX.state==="ok"&&Date.now()-WX.at<30*60000)return;
+  WX.loading=true;
+  var url="https://api.open-meteo.com/v1/forecast?latitude=22.3193&longitude=114.1694"+
+    "&current=temperature_2m,weather_code,is_day"+
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"+
+    "&timezone=Asia%2FHong_Kong&forecast_days=4";
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},8000):null;
+  fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+    if(!r.ok)throw new Error("weather "+r.status);
+    return r.json();
+  }).then(function(data){
+    var cur=data&&data.current,daily=data&&data.daily;
+    if(!cur||typeof cur.temperature_2m!=="number"||!daily||
+       !Array.isArray(daily.time)||!daily.time.length)
+      throw new Error("weather shape");
+    var c=wxCode(cur.weather_code,cur.is_day);
+    WX.state="ok";WX.temp=Math.round(cur.temperature_2m);
+    WX.cond=c[0];WX.icon=c[0]==="晴朗"?"moon":c[1];
+    WX.hi=Math.round(daily.temperature_2m_max[0]);
+    WX.lo=Math.round(daily.temperature_2m_min[0]);
+    WX.rain=daily.precipitation_probability_max&&
+      daily.precipitation_probability_max[0]!=null
+      ?Math.round(daily.precipitation_probability_max[0]):null;
+    WX.days=daily.time.slice(1).map(function(k,i){
+      var dc=wxCode(daily.weather_code[i+1],1);
+      return{label:i===0?"明日":"星期"+WD[parseKey(k).getDay()],
+        cond:dc[0],icon:dc[1],
+        hi:Math.round(daily.temperature_2m_max[i+1]),
+        lo:Math.round(daily.temperature_2m_min[i+1])};
+    });
+    WX.at=Date.now();
+  }).catch(function(){
+    if(WX.state!=="ok")WX.state="error"; /* keep stale reading if any */
+  }).then(function(){
+    WX.loading=false;
+    if(timer)clearTimeout(timer);
+    if(view==="home"){
+      renderHome();
+      if(typeof theme!=="undefined"&&isMinimal())renderFresh();
+    }
+  });
+}
 
 var toastTimer=null;
 function toast(msg,action){
@@ -2516,9 +2735,15 @@ function deleteEntry(id){
   if(idx===-1)return;
   var gone=entries[idx],epoch=undoEpoch;
   entries.splice(idx,1);
+  /* a deleted repeat occurrence is skipped for good, never
+     recreated by ensureRepeats; undo lifts the skip again */
+  var skipKey=(gone.repeat&&gone.repeatId&&gone.date)
+    ?gone.repeatId+"|"+gone.date:null;
+  if(skipKey&&repeatSkips.indexOf(skipKey)===-1)repeatSkips.push(skipKey);
   markChanged();renderAll();
   toast("已刪除："+gone.title,{label:"復原",fn:function(){
     if(epoch!==undoEpoch)return;
+    if(skipKey)repeatSkips=repeatSkips.filter(function(x){return x!==skipKey});
     entries.splice(Math.min(idx,entries.length),0,gone);
     markChanged();renderAll();toast("已復原："+gone.title);
   }});
@@ -2653,12 +2878,15 @@ function renderHome(){
      where it sits and how big it is (long-press editing changes both) */
   var defs={
     clock:function(){return P("clockpanel",
-      '<span class="place">香港</span>'+analogClock(76)+
+      '<span class="place">香港'+(WX.state==="ok"
+        ?ico(WX.icon,22)+'<span class="wx-temp num">'+WX.temp+"°</span> "+WX.cond+
+         ' <span class="num">高 '+WX.hi+"° · 低 "+WX.lo+"°</span>"
+        :" · "+wxLabel())+"</span>"+analogClock(76)+
       '<span class="digital num" id="digital">'+pad(now.getHours())+":"+pad(now.getMinutes())+"</span>"+
       '<span class="dmeta num">'+(now.getMonth()+1)+"月"+now.getDate()+
       '日 <span class="'+wdCls+'">星期'+WD[now.getDay()]+"</span></span>"+
       '<span class="dsub">待辦 <b>'+open.length+"</b> 項 · 已完成 <b>"+doneN+"</b> 項</span>",
-      "","clock")},
+      "weather","clock")},
     todo:function(){return icoPanel("todo","待辦",
       open.length?open.length+" 項未完成":"全部完成","cal",
       open.length?{n:open.length}:"","","todo")},
@@ -2709,7 +2937,9 @@ function renderHome(){
       return '<div class="wtodo'+(e.done?" done":"")+'">'+
         '<button class="box" data-toggle="'+e.id+'" aria-label="'+(e.done?"重開":"完成")+'：'+esc(e.title)+'">'+
         (e.done?"✓":"")+'</button><button class="t" data-edit="'+e.id+'" aria-label="編輯：'+esc(e.title)+'">'+
-        '<span class="rm-text">'+esc(e.title)+'</span><span class="rm-chev" aria-hidden="true">›</span></button></div>';
+        '<span class="rm-text">'+esc(e.title)+"</span>"+
+        (e.repeat?'<span class="rep">'+REPEAT_LABEL[e.repeat]+"重複</span>":"")+
+        '<span class="rm-chev" aria-hidden="true">›</span></button></div>';
     }).join(""):'<div class="wtodo">今日沒有待辦</div>')+"</div>";
   if(od.length){
     html+='<button class="overdue-line" data-go="cal">'+ico("bell",30)+
@@ -2735,6 +2965,10 @@ function renderHome(){
         if(jr)openEditSheet(jr.id);else openSheet("journal");
       }
       else if(a==="add"){openSheet()}
+      else if(a==="weather"){
+        if(WX.state!=="ok"){fetchWeather(true);toast("正在載入香港天氣")}
+        else toast(wxDetail());
+      }
       else go(a);
     };
   });
@@ -2751,7 +2985,8 @@ function renderHome(){
   });
 
   var genre=[
-    ["home","今日","sun","待辦 "+open.length+" 項 · 支出 "+money(expToday),open.length],
+    ["home","今日","sun","待辦 "+open.length+" 項 · 支出 "+money(expToday)+
+      " · 香港 "+wxLabel(),open.length],
     ["add","記一筆","plus","新增紀錄",null],
     ["cal","月曆","calendar",(now.getMonth()+1)+"月"+now.getDate()+"日 · 星期"+WD[now.getDay()],null],
     ["inbox","Inbox","mail","未排期事項",inboxItems().length],
@@ -2786,6 +3021,7 @@ function setListMode(on,stay){
 var TYPEICO={todo:"todo",expense:"coin",journal:"memo",inbox:"mail"};
 function rowHTML(e,sub){
   var subText=e.type==="expense"?(sub||e.cat):sub;
+  if(e.repeat)subText=(subText?subText+" · ":"")+REPEAT_LABEL[e.repeat]+"重複";
   var main='<button class="grow rowmain" data-edit="'+e.id+'" aria-label="編輯：'+esc(e.title)+'">'+
     '<span class="rm-text"><span class="t" style="display:block">'+esc(e.title)+"</span>"+
     (subText?'<span class="s" style="display:block">'+esc(subText)+"</span>":"")+"</span>"+
@@ -3029,15 +3265,20 @@ function syncSheet(){
     b.classList.toggle("on",b.getAttribute("data-c")===sheetCat)});
   Array.prototype.forEach.call(document.querySelectorAll("#whenKeys button"),function(b){
     b.classList.toggle("on",b.getAttribute("data-w")===sheetWhen)});
+  Array.prototype.forEach.call(document.querySelectorAll("#repeatKeys button"),function(b){
+    b.classList.toggle("on",b.getAttribute("data-r")===sheetRepeat)});
   var isExp=sheetType==="expense";
   $("#amtField").classList.toggle("hidden",!isExp);
   $("#catKeys").classList.toggle("hidden",!isExp);
   $("#whenKeys").classList.toggle("hidden",sheetType==="journal");
+  /* repeating needs a date: no repeat for journal / unscheduled */
+  $("#repeatWrap").classList.toggle("hidden",
+    sheetType==="journal"||sheetWhen==="inbox");
   $("#sheetTitle").placeholder=
     sheetType==="todo"?"要做甚麼？":sheetType==="expense"?"支出項目，例如：午餐":"寫下今日的一句話";
 }
 function openSheet(type,dateKey,preset){
-  editingId=null;
+  editingId=null;sheetRepeat="none";
   $("#sheetHead").textContent="記一筆";
   $("#sheetSave").textContent="儲存";
   $("#sheetDelete").classList.add("hidden");
@@ -3069,6 +3310,7 @@ function openEditSheet(id){
   if(!e)return;
   editingId=id;
   sheetType=e.type;
+  sheetRepeat=e.repeat||"none";
   sheetCat=QCATS.indexOf(e.cat)!==-1?e.cat:"餐飲";
   $("#sheetHead").textContent="編輯紀錄";
   $("#sheetSave").textContent="儲存修改";
@@ -3104,14 +3346,30 @@ function saveSheet(){
     amount=Math.max(0,parseFloat($("#sheetAmount").value)||0);
     if(!amount){toast("輸入支出金額");$("#sheetAmount").focus();return}
   }
+  var rep=(sheetType==="journal"||!date)?"none":sheetRepeat;
   if(editingId!==null){
     var cur=entries.filter(function(x){return x.id===editingId})[0];
     if(!cur){closeSheet();renderAll();return}
+    var oldDate=cur.date,oldRepeat=cur.repeat,oldRid=cur.repeatId;
     cur.type=sheetType;cur.title=title;cur.date=date;
     cur.amount=amount;
     cur.cat=sheetType==="expense"?sheetCat:"";
     if(sheetType!=="todo")cur.done=false;
     if(!date&&!cur.addedDate)cur.addedDate=key(new Date());
+    if(rep==="none"){
+      /* stop the series from this occurrence on; records stay */
+      if(oldRid)entries.forEach(function(x){
+        if(x.repeatId===oldRid&&x.date&&oldDate&&x.date>=oldDate){
+          delete x.repeat;delete x.repeatId;delete x.repeatAnchor}});
+      delete cur.repeat;delete cur.repeatId;delete cur.repeatAnchor;
+    }else{
+      var rid=oldRid||("r"+Date.now().toString(36)+cur.id);
+      var anchor=(oldRepeat===rep&&cur.repeatAnchor)?cur.repeatAnchor:date;
+      if(oldRid)entries.forEach(function(x){
+        if(x.repeatId===oldRid&&x.date&&oldDate&&x.date>=oldDate){
+          x.repeat=rep;x.repeatAnchor=anchor}});
+      cur.repeat=rep;cur.repeatId=rid;cur.repeatAnchor=anchor;
+    }
     cur.demo=false; /* edited demo record is the user's own now */
     markChanged();closeSheet();renderAll();
     toast("已更新："+title);
@@ -3120,6 +3378,10 @@ function saveSheet(){
   var off=date?Math.round((parseKey(date)-parseKey(key(new Date())))/86400000):null;
   var e=mk(sheetType,title,off);
   if(sheetType==="expense"){e.amount=amount;e.cat=sheetCat}
+  if(rep!=="none"){
+    e.repeat=rep;e.repeatAnchor=date;
+    e.repeatId="r"+Date.now().toString(36)+e.id;
+  }
   entries.push(e);
   markChanged();closeSheet();renderAll();
   toast(sheetType==="todo"?(date?"已加入待辦："+title:"已放入 Inbox："+title)
@@ -3234,6 +3496,20 @@ function renderFresh(){
   }
   $("#freshStrip").innerHTML=
     '<div class="fhead"><h2>概覽</h2><span>星期'+WD[now.getDay()]+"</span></div>"+
+    '<button class="fweather" data-fweather aria-label="香港天氣：'+esc(wxLabel())+'">'+
+    ico(WX.icon,52)+
+    '<span class="fw-main"><span class="fw-k" style="display:block">香港天氣</span>'+
+    (WX.state==="ok"
+      ?'<span class="fw-v num" style="display:block">'+WX.temp+"°<small>"+WX.cond+"</small></span>"+
+       '<span class="fw-s" style="display:block">高 '+WX.hi+"° · 低 "+WX.lo+"°"+
+       (WX.rain!=null?" · 降雨機率 "+WX.rain+"%":"")+"</span>"
+      :'<span class="fw-v" style="display:block;font-size:19px;padding:6px 0">'+
+       wxLabel()+"</span>")+"</span>"+
+    (WX.state==="ok"&&WX.days.length
+      ?'<span class="fw-days">'+WX.days.slice(0,3).map(function(d){
+          return "<span>"+d.label+"<b class=\"num\">"+d.lo+"–"+d.hi+"°</b>"+d.cond+"</span>"
+        }).join("")+"</span>":"")+
+    "</button>"+
     '<div class="fgrid">'+
     cell("pa","cal","今日待辦",open.length,"今日待辦 "+open.length+" 項，開啟月曆")+
     cell("pb","stats","今日支出",money(sumExp(today)),"今日支出 "+money(sumExp(today))+"，開啟統計")+
@@ -3268,6 +3544,11 @@ function renderFresh(){
     sec("今日日記",jr.length+" 篇")+
     card(jr.map(function(e){return rowHTML(e,"")}),"今日未寫日記，按「+」寫一句。");
   bindRows($("#freshHome"));
+  var fw=document.querySelector("#freshStrip [data-fweather]");
+  if(fw)fw.onclick=function(){
+    if(WX.state!=="ok"){fetchWeather(true);toast("正在載入香港天氣")}
+    else{fetchWeather();toast(wxDetail())}
+  };
   Array.prototype.forEach.call(document.querySelectorAll("#freshStrip [data-fcell]"),function(b){
     b.onclick=function(){
       var act=b.getAttribute("data-fcell");
@@ -3294,6 +3575,7 @@ function renderFresh(){
 
 /* ---------- wire up ---------- */
 function renderAll(){
+  ensureRepeats();
   if(isMinimal()&&typeof editMode!=="undefined"&&editMode){
     editMode=false;document.body.classList.remove("editing");
     $("#editBar").classList.add("hidden");
@@ -3481,6 +3763,8 @@ Array.prototype.forEach.call(document.querySelectorAll("#whenKeys button"),funct
     if(sheetWhen==="tmr")$("#sheetDate").value=key(addDays(new Date(),1));
     syncSheet();
   }});
+Array.prototype.forEach.call(document.querySelectorAll("#repeatKeys button"),function(b){
+  b.onclick=function(){sheetRepeat=b.getAttribute("data-r");syncSheet()}});
 $("#sheetDate").addEventListener("change",function(){
   if(sheetWhen==="inbox")sheetWhen="today";syncSheet()});
 $("#sheetSave").onclick=saveSheet;
@@ -3869,11 +4153,13 @@ function endResize(){
 
 /* ---------- backup: export / import / clear demo ---------- */
 function exportBackup(){
+  ensureRepeats();
   lastBackupAt=Date.now();
   backupSnoozeUntil=0;
   var data={version:1,exportedAt:new Date(lastBackupAt).toISOString(),
     entries:entries,seq:seq,theme:theme,sndOn:sndOn,listMode:listMode,
     layout:layout,panelSize:panelSize,quick:QUICK,budget:BUDGET,
+    repeatSkips:repeatSkips,
     lastBackupAt:lastBackupAt,lastChangeAt:lastChangeAt};
   var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   var a=document.createElement("a");
@@ -3896,6 +4182,7 @@ $("#importFile").addEventListener("change",function(ev){
       var list=cleanEntries(data.entries);
       if(!list)throw new Error("bad backup");
       entries=list;
+      repeatSkips=cleanRepeatSkips(data.repeatSkips);
       seq=entries.reduce(function(a,e){return Math.max(a,e.id)},0);
       var impTheme=cleanTheme(data.theme);
       if(impTheme){theme=impTheme;applyTheme();renderThemes()}
@@ -3958,6 +4245,11 @@ syncSaveLabel();
 
 renderAll();
 go("home");
+fetchWeather();
+setInterval(function(){fetchWeather()},30*60000);
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible"){renderAll();fetchWeather()}
+});
 </script>
 </body>
 </html>
