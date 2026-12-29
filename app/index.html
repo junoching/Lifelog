@@ -1869,6 +1869,186 @@ html[data-kind="minimal"] #genre .g-n{background:var(--blue);color:var(--onblack
   box-shadow:none}
 html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
 @media(prefers-reduced-motion:reduce){.switch,.switch i{transition:none}}
+
+/* ---------- desktop / iPad two-column home ----------
+   Width, not device, decides: below 900px the phone layout is
+   untouched (single column, rail hidden). At 900px and up the
+   home view becomes two columns — today on the left (panel wall
+   or 極簡 today list), overview + a rail on the right carrying
+   the month calendar, Inbox and weather/stats summary, so the
+   whole day is visible without changing pages. Sub views stay
+   centred at a readable width instead of stretching. */
+.home-main{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
+.desk-rail{display:none}
+@media(min-width:900px){
+  .shell{max-width:1080px}
+  html[data-kind="minimal"] .shell{max-width:1080px;overflow:clip}
+  html[data-kind] #view-home.on{display:grid;align-items:start;align-content:start;
+    grid-template-columns:minmax(0,1fr) 372px;
+    grid-template-rows:auto 1fr;
+    grid-template-areas:"main strip" "main rail"}
+  .home-main{grid-area:main;align-self:stretch;container-type:inline-size}
+  #freshStrip{grid-area:strip;min-width:0}
+  .desk-rail{grid-area:rail;display:flex;flex-direction:column;gap:var(--seam);
+    align-self:start;position:sticky;top:12px;
+    max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;
+    scrollbar-width:thin}
+  html:not([data-kind="minimal"]) .desk-rail{margin-top:var(--seam)}
+  /* wall cells stay square at whatever width the left column gets */
+  .wall{grid-auto-rows:calc((100cqw - 9px)/4)}
+  #wall .wall:last-child{grid-auto-rows:minmax(calc((100cqw - 9px)/4),1fr)}
+  /* sub views: centred, never stretched across the desktop */
+  section.sub{width:100%;max-width:760px;margin-left:auto;margin-right:auto}
+  #view-cal.sub{max-width:700px}
+  .sheet{max-width:600px}
+  /* 極簡 overview sits in the rail column: weather days wrap under */
+  html[data-kind="minimal"] .desk-rail{gap:16px;padding:16px 20px 44px 20px;top:0;
+    max-height:100dvh}
+  html[data-kind="minimal"] .fweather{flex-wrap:wrap}
+  html[data-kind="minimal"] .fweather .fw-days{width:100%;
+    justify-content:space-between;padding-top:2px}
+  html[data-kind="minimal"] .topbar .date{font-size:34px}
+}
+@media(min-width:1280px){
+  .shell,html[data-kind="minimal"] .shell{max-width:1140px}
+  html[data-kind] #view-home.on{grid-template-columns:minmax(0,1fr) 392px}
+}
+
+/* rail cards: compartments on the material / white cards in 極簡 */
+.rail-card{background:var(--mat);box-shadow:var(--bevel);color:var(--ink)}
+.rail-head{display:flex;align-items:center;gap:8px;padding:11px 14px;
+  background:var(--sec);box-shadow:var(--bevel);color:var(--sec-ink)}
+.rail-title{font-size:15.5px;font-weight:700;letter-spacing:.18em;text-indent:.02em;
+  text-shadow:var(--tsh);margin-right:auto}
+.rail-title .num{letter-spacing:.01em}
+.rail-act{flex:none;min-height:36px;padding:0 14px;border-radius:999px;
+  background:var(--key);color:var(--ink);font-size:13px;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 4px rgba(0,0,0,.4)}
+.rail-act:active{filter:brightness(1.2)}
+.rail-nav{flex:none;width:36px;height:36px;border-radius:50%;display:grid;
+  place-items:center;font-size:19px;line-height:1;
+  background:var(--key);color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 4px rgba(0,0,0,.4)}
+.rail-nav:active{filter:brightness(1.2)}
+html[data-kind="minimal"] .rail-card{background:var(--sub-card);border-radius:24px;
+  box-shadow:var(--fshadow)}
+html[data-kind="minimal"] .rail-head{background:none;box-shadow:none;color:var(--ink);
+  padding:18px 20px 4px}
+html[data-kind="minimal"] .rail-title{font-size:19px;font-weight:800;letter-spacing:-.01em;
+  text-shadow:none}
+html[data-kind="minimal"] .rail-act,html[data-kind="minimal"] .rail-nav{
+  background:var(--well);color:var(--ink);box-shadow:none}
+html[data-kind="minimal"] .rail-act:active,
+html[data-kind="minimal"] .rail-nav:active{filter:none;opacity:.7}
+
+/* rail calendar */
+.rcal{padding:8px 12px 4px}
+.rcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.rcal .wd{background:none;box-shadow:none;padding:6px 0 4px}
+.rcal-day{height:46px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;color:var(--ink);font-size:15px;font-weight:600;
+  border-radius:10px}
+.rcal-day .dn{display:grid;place-items:center;min-width:30px;height:30px;
+  border-radius:50%;padding:0 3px}
+.rcal-day.sun{color:var(--sun2)}.rcal-day.sat{color:var(--sat2)}
+.rcal-day.out{color:var(--out)}
+.rcal-day.today .dn{background:var(--todaycell);color:var(--today-ink);font-weight:700}
+.rcal-day.sel .dn{box-shadow:inset 0 0 0 2px var(--selring)}
+.rcal-day.today.sel .dn{box-shadow:0 0 0 2px var(--mat),0 0 0 3.5px var(--selring)}
+.rcal-day .dots{height:6px}
+.rcal-day .dots i{width:6px;height:6px;box-shadow:none}
+.rail-sel{border-top:1px solid var(--line);margin-top:6px;padding:6px 0 8px}
+.rail-sel-lab{padding:6px 16px 2px;font-size:13px;font-weight:700;color:var(--muted);
+  letter-spacing:.06em}
+.rail-item{width:100%;display:flex;align-items:center;gap:10px;text-align:left;
+  padding:8px 16px;min-height:44px;color:var(--ink)}
+.rail-item .t{flex:1;min-width:0;font-size:14.5px;font-weight:500;line-height:1.4;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rail-item.done .t{text-decoration:line-through;color:var(--faint)}
+.rail-item .meta{flex:none;font-size:13px;font-weight:700;color:var(--muted)}
+.rail-dot{flex:none;width:9px;height:9px;border-radius:50%}
+.rail-empty{padding:10px 16px 12px;font-size:14px;color:var(--muted)}
+.rail-add{width:calc(100% - 24px);margin:4px 12px 12px;min-height:46px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:14.5px;font-weight:700;letter-spacing:.06em;color:var(--add-ink);
+  background:var(--key2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.5)}
+.rail-add:active{filter:brightness(1.25)}
+html[data-kind="minimal"] .rail-add{background:var(--purple);color:var(--onpurple);
+  border-radius:999px;box-shadow:none;letter-spacing:.02em}
+html[data-kind="minimal"] .rail-add:active{filter:none;opacity:.85}
+html[data-kind="minimal"] .rail-sel{border-top-color:var(--sub-line)}
+
+/* rail inbox */
+.rail-inbox{padding:4px 0 10px}
+.rail-inbox-item{padding:8px 16px 10px}
+.rail-inbox-item+.rail-inbox-item{border-top:1px solid var(--line)}
+html[data-kind="minimal"] .rail-inbox-item+.rail-inbox-item{border-top-color:var(--sub-line)}
+.rail-inbox-top{width:100%;display:flex;align-items:baseline;gap:10px;text-align:left;
+  color:var(--ink);padding:2px 0 8px;min-height:32px}
+.rail-inbox-top .t{flex:1;min-width:0;font-size:14.5px;font-weight:600;line-height:1.4;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rail-inbox-top .age{padding-right:0}
+.rail-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.rail-keys button{min-height:40px;font-size:13.5px;font-weight:700;letter-spacing:.04em;
+  background:var(--key2);color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.5)}
+.rail-keys button:active{filter:brightness(1.25)}
+html[data-kind="minimal"] .rail-keys{gap:8px}
+html[data-kind="minimal"] .rail-keys button{background:var(--well);border-radius:999px;
+  box-shadow:none}
+html[data-kind="minimal"] .rail-keys button:active{filter:none;opacity:.7}
+html[data-kind="minimal"] .rk-today{color:var(--ink)!important}
+html[data-kind="minimal"] .rk-tmr{color:var(--blue)!important}
+html[data-kind="minimal"] .rk-done{color:var(--green)!important}
+
+/* rail weather + stats summary */
+.rail-wx{width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+  padding:12px 16px 6px;color:var(--ink)}
+.rail-wx .fw-main{flex:1;min-width:0}
+.rail-wx .fw-k{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.rail-wx .fw-v{font-size:27px;font-weight:800;line-height:1.15}
+.rail-wx .fw-v small{font-size:15px;font-weight:700;margin-left:6px}
+.rail-wx .fw-s{font-size:12.5px;font-weight:600;color:var(--muted)}
+.rail-wx .fw-days{display:flex;gap:12px;flex:none;text-align:center}
+.rail-wx .fw-days span{display:flex;flex-direction:column;gap:1px;font-size:11.5px;
+  font-weight:600;color:var(--muted)}
+.rail-wx .fw-days b{font-size:12.5px;color:var(--ink)}
+.rail-stat{display:flex;align-items:baseline;gap:10px;padding:8px 16px}
+.rail-stat .k{flex:1;font-size:13.5px;font-weight:600;color:var(--muted)}
+.rail-stat .v{font-size:17px;font-weight:800;color:var(--hi)}
+.rail-stat .v small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.rail-card .budgetbar{margin:2px 16px 14px}
+html[data-kind="minimal"] .rail-card .budgetbar i{background:var(--purple)}
+html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
+.rail-sum{padding-bottom:6px}
+
+/* mouse hover: subtle lift/brighten, touch layouts unchanged */
+@media(hover:hover) and (pointer:fine){
+  button.panel:hover{filter:brightness(1.07)}
+  .genre button:hover{filter:brightness(1.12)}
+  .row:hover,.wtodo:hover,.overdue-line:hover{filter:brightness(1.06)}
+  .day:hover,.rcal-day:hover{background:var(--well)}
+  .rail-item:hover,.rail-inbox-top:hover .t{text-decoration:underline;
+    text-underline-offset:3px}
+  .rail-act:hover,.rail-nav:hover,.rail-keys button:hover,.rail-add:hover{
+    filter:brightness(1.15)}
+  .sndkey:hover,.backkey:hover,.navkey:hover{filter:brightness(1.12)}
+  html[data-kind="minimal"] .row:hover,html[data-kind="minimal"] .wtodo:hover{
+    filter:none}
+  html[data-kind="minimal"] .fcell:hover{transform:translateY(-2px)}
+  html[data-kind="minimal"] .fchip:hover,
+  html[data-kind="minimal"] .fnav button:hover{background:var(--sub-well)}
+  html[data-kind="minimal"] .fnav .fadd:hover{background:var(--blackbar);opacity:.88}
+  html[data-kind="minimal"] .rail-act:hover,
+  html[data-kind="minimal"] .rail-nav:hover,
+  html[data-kind="minimal"] .rail-keys button:hover,
+  html[data-kind="minimal"] .rail-add:hover{filter:none;opacity:.82}
+  html[data-kind="minimal"] .rcal-day:hover{background:var(--well)}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-kind="minimal"] .fcell:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -1876,14 +2056,14 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · v44</span>
+    <span class="demo" id="saveState">本機保存 · v45</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
-  <div id="freshStrip"></div>
-
   <main>
     <section class="view" id="view-home">
+      <div id="freshStrip"></div>
+      <div class="home-main">
       <div id="backupBar"></div>
       <div class="editbar hidden" id="editBar">
         <div class="einfo">
@@ -1895,6 +2075,8 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
       <div id="wall"></div>
       <div class="genre" id="genre"></div>
       <div class="sub" id="freshHome"></div>
+      </div>
+      <aside class="desk-rail" id="deskRail" aria-label="月曆、Inbox 與摘要"></aside>
     </section>
 
     <section class="view sub" id="view-cal">
@@ -2146,7 +2328,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · v44":"未能本機保存 · v44";
+  if(el)el.textContent=storageOk?"本機保存 · v45":"未能本機保存 · v45";
 }
 
 /* ---------- little objects that sit on the material ---------- */
@@ -2703,6 +2885,7 @@ function fetchWeather(force){
     if(timer)clearTimeout(timer);
     if(view==="home"){
       renderHome();
+      if(typeof renderDeskRail==="function")renderDeskRail();
       if(typeof theme!=="undefined"&&isMinimal())renderFresh();
     }
   });
@@ -2812,7 +2995,7 @@ function go(v){
     $("#editBar").classList.add("hidden");
   }
   view=v;
-  if(v==="home"){wallPopped=false;renderHome()}
+  if(v==="home"){wallPopped=false;renderHome();renderDeskRail()}
   if(v==="settings")renderSettings();
   else{
     var sec=$("#view-"+v);
@@ -3573,6 +3756,139 @@ function renderFresh(){
   });
 }
 
+/* ---------- desktop rail: calendar + Inbox + summary ----------
+   Rendered always, shown only at >=900px (CSS). Same entries and
+   shared calCursor/selDay as the calendar page, so selecting a
+   day or scheduling from the rail is the same state everywhere;
+   nothing extra is stored. */
+function renderDeskRail(){
+  var el=$("#deskRail");
+  if(!el)return;
+  var now=new Date(),today=byDate(key(now));
+  var y=calCursor.getFullYear(),m=calCursor.getMonth();
+  var first=new Date(y,m,1),start=addDays(first,-first.getDay());
+  var cal=WD.map(function(w,i){
+    return '<div class="wd'+(i===0?" sun":i===6?" sat":"")+'">'+w+"</div>"}).join("");
+  for(var i=0;i<42;i++){
+    var d=addDays(start,i),k=key(d),types={};
+    byDate(k).forEach(function(e){types[e.type]=1});
+    var dots=["todo","expense","journal"].filter(function(t){return types[t]})
+      .map(function(t){return '<i class="dt-'+t+'"></i>'}).join("");
+    cal+='<button class="rcal-day num'+(d.getMonth()!==m?" out":"")+
+      (d.getDay()===0?" sun":d.getDay()===6?" sat":"")+
+      (k===key(now)?" today":"")+(k===selDay?" sel":"")+
+      '" data-rail-day="'+k+'" aria-label="'+fmtDay(k)+'"><span class="dn">'+
+      d.getDate()+'</span><span class="dots">'+dots+"</span></button>";
+  }
+  var order={todo:0,expense:1,journal:2};
+  var selList=byDate(selDay).slice()
+    .sort(function(a,b){return order[a.type]-order[b.type]});
+  var selHTML=selList.length?selList.slice(0,5).map(function(e){
+      return '<button class="rail-item'+(e.done?" done":"")+'" data-rail-edit="'+e.id+
+        '" aria-label="編輯：'+esc(e.title)+'"><span class="rail-dot dt-'+e.type+
+        '"></span><span class="t">'+esc(e.title)+"</span>"+
+        (e.type==="expense"?'<span class="meta num">'+money(e.amount)+"</span>"
+          :e.done?'<span class="meta">已完成</span>':"")+"</button>";
+    }).join("")+(selList.length>5
+      ?'<div class="rail-empty">另有 '+(selList.length-5)+' 筆，開啟月曆查看</div>':"")
+    :'<div class="rail-empty">這一天還沒有紀錄。</div>';
+  var inbox=inboxItems();
+  var inboxHTML=inbox.length?inbox.slice(0,6).map(function(e){
+      return '<div class="rail-inbox-item">'+
+        '<button class="rail-inbox-top" data-rail-edit="'+e.id+
+        '" aria-label="編輯：'+esc(e.title)+'"><span class="t">'+esc(e.title)+
+        '</span><span class="age'+(ageDays(e)>=5?" old":"")+'">'+
+        (ageDays(e)===0?"今日加入":ageDays(e)+" 日前")+"</span></button>"+
+        '<div class="rail-keys">'+
+        '<button class="rk-today" data-rail-sched="0" data-id="'+e.id+'">排今日</button>'+
+        '<button class="rk-tmr" data-rail-sched="1" data-id="'+e.id+'">排明日</button>'+
+        '<button class="rk-done" data-rail-done="'+e.id+'">完成</button>'+
+        "</div></div>";
+    }).join("")+(inbox.length>6
+      ?'<div class="rail-empty">另有 '+(inbox.length-6)+' 項，開啟 Inbox 查看</div>':"")
+    :'<div class="rail-empty">Inbox 已清空。想到甚麼，先記在這裡。</div>';
+  var monthExp=sumExp(monthList(now.getFullYear(),now.getMonth()));
+  var pct=Math.min(100,Math.round(monthExp/BUDGET*100));
+  var wxHTML=isMinimal()?""
+    :'<button class="rail-wx" data-rail-wx aria-label="香港天氣：'+esc(wxLabel())+'">'+
+      ico(WX.icon,46)+'<span class="fw-main"><span class="fw-k" style="display:block">香港天氣</span>'+
+      (WX.state==="ok"
+        ?'<span class="fw-v num" style="display:block">'+WX.temp+"°<small>"+WX.cond+"</small></span>"+
+         '<span class="fw-s" style="display:block">高 '+WX.hi+"° · 低 "+WX.lo+"°"+
+         (WX.rain!=null?" · 降雨機率 "+WX.rain+"%":"")+"</span>"
+        :'<span class="fw-v" style="display:block;font-size:17px;padding:4px 0">'+
+         wxLabel()+"</span>")+"</span>"+
+      (WX.state==="ok"&&WX.days.length
+        ?'<span class="fw-days">'+WX.days.slice(0,3).map(function(dd){
+            return "<span>"+dd.label+'<b class="num">'+dd.lo+"–"+dd.hi+"°</b>"+
+              dd.cond+"</span>"}).join("")+"</span>":"")+
+      "</button>";
+  el.innerHTML=
+    '<div class="rail-card"><div class="rail-head">'+
+    '<span class="rail-title">月曆 <span class="num">'+y+"年"+(m+1)+"月</span></span>"+
+    '<button class="rail-nav" data-rail-prev aria-label="上一個月">‹</button>'+
+    '<button class="rail-nav" data-rail-next aria-label="下一個月">›</button>'+
+    '<button class="rail-act" data-rail-go="cal">開啟</button></div>'+
+    '<div class="rcal"><div class="rcal-grid">'+cal+"</div></div>"+
+    '<div class="rail-sel"><div class="rail-sel-lab">'+fmtDay(selDay)+"</div>"+
+    selHTML+
+    '<button class="rail-add" data-rail-addday>＋ 在這一天記一筆</button>'+
+    "</div></div>"+
+    '<div class="rail-card"><div class="rail-head">'+
+    '<span class="rail-title">Inbox <span class="num">'+inbox.length+"</span></span>"+
+    '<button class="rail-act" data-rail-go="inbox">開啟</button></div>'+
+    '<div class="rail-inbox">'+inboxHTML+"</div></div>"+
+    '<div class="rail-card rail-sum"><div class="rail-head">'+
+    '<span class="rail-title">'+(isMinimal()?"統計摘要":"天氣與統計")+"</span>"+
+    '<button class="rail-act" data-rail-go="stats">統計</button></div>'+
+    wxHTML+
+    '<div class="rail-stat"><span class="k">今日支出</span>'+
+    '<span class="v num">'+money(sumExp(today))+"</span></div>"+
+    '<div class="rail-stat"><span class="k">今日待辦未完成</span>'+
+    '<span class="v num">'+openToday().length+"<small> 項</small></span></div>"+
+    '<div class="rail-stat"><span class="k">本月支出 · 已用 '+pct+"%</span>"+
+    '<span class="v num">'+money(monthExp)+"<small> / "+money(BUDGET)+"</small></span></div>"+
+    '<div class="budgetbar"><i class="'+(pct>=100?"over":"")+
+    '" style="width:'+pct+'%"></i></div>'+
+    "</div>";
+  Array.prototype.forEach.call(el.querySelectorAll("[data-rail-go]"),function(b){
+    b.onclick=function(){go(b.getAttribute("data-rail-go"))};
+  });
+  el.querySelector("[data-rail-prev]").onclick=function(){
+    calCursor.setMonth(calCursor.getMonth()-1);renderCal();renderDeskRail()};
+  el.querySelector("[data-rail-next]").onclick=function(){
+    calCursor.setMonth(calCursor.getMonth()+1);renderCal();renderDeskRail()};
+  Array.prototype.forEach.call(el.querySelectorAll("[data-rail-day]"),function(b){
+    b.onclick=function(){
+      selDay=b.getAttribute("data-rail-day");renderCal();renderDeskRail()};
+  });
+  Array.prototype.forEach.call(el.querySelectorAll("[data-rail-edit]"),function(b){
+    b.onclick=function(){openEditSheet(+b.getAttribute("data-rail-edit"))};
+  });
+  el.querySelector("[data-rail-addday]").onclick=function(){
+    openSheet("todo",selDay)};
+  Array.prototype.forEach.call(el.querySelectorAll("[data-rail-sched]"),function(b){
+    b.onclick=function(){
+      var e=entries.filter(function(x){return x.id===+b.getAttribute("data-id")})[0];
+      var off=+b.getAttribute("data-rail-sched");
+      e.date=key(addDays(new Date(),off));
+      markChanged();renderAll();toast("已排到"+(off===0?"今日":"明日")+"："+e.title);
+    };
+  });
+  Array.prototype.forEach.call(el.querySelectorAll("[data-rail-done]"),function(b){
+    b.onclick=function(){
+      var e=entries.filter(function(x){return x.id===+b.getAttribute("data-rail-done")})[0];
+      e.done=true;e.date=key(new Date());
+      markChanged();renderAll();toast("已完成："+e.title);
+    };
+  });
+  var wx=el.querySelector("[data-rail-wx]");
+  if(wx)wx.onclick=function(){
+    if(WX.state!=="ok"){fetchWeather(true);toast("正在載入香港天氣")}
+    else toast(wxDetail());
+  };
+}
+
 /* ---------- wire up ---------- */
 function renderAll(){
   ensureRepeats();
@@ -3588,6 +3904,7 @@ function renderAll(){
   else
     $("#topDate").textContent=(now.getMonth()+1)+"月"+now.getDate()+"日";
   renderHome();renderCal();renderInbox();renderSearch();renderStats();
+  renderDeskRail();
   if(isMinimal())renderFresh();
   renderBackupBar();renderBackupStatus();renderSettings();
   if(typeof syncClearDemo==="function")syncClearDemo();
