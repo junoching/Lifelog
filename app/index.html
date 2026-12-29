@@ -1883,40 +1883,76 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
 @media(min-width:900px){
   .shell{max-width:1080px}
   html[data-kind="minimal"] .shell{max-width:1080px;overflow:clip}
+  /* balanced columns (55/45) with the same --seam groove between
+     them as between every panel, so all seams read one width */
   html[data-kind] #view-home.on{display:grid;align-items:start;align-content:start;
-    grid-template-columns:minmax(0,1fr) 372px;
-    grid-template-rows:auto 1fr;
+    grid-template-columns:minmax(0,11fr) minmax(0,9fr);
+    grid-template-rows:auto 1fr;column-gap:var(--seam);
     grid-template-areas:"main strip" "main rail"}
   .home-main{grid-area:main;align-self:stretch;container-type:inline-size}
   #freshStrip{grid-area:strip;min-width:0}
+  /* rail stretches to the full column height (last card absorbs
+     any difference) instead of ending in a black hole */
   .desk-rail{grid-area:rail;display:flex;flex-direction:column;gap:var(--seam);
-    align-self:start;position:sticky;top:12px;
-    max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;
-    scrollbar-width:thin}
+    align-self:stretch;min-height:0}
+  .desk-rail>.rail-card:last-child{flex:1}
   html:not([data-kind="minimal"]) .desk-rail{margin-top:var(--seam)}
-  /* wall cells stay square at whatever width the left column gets */
-  .wall{grid-auto-rows:calc((100cqw - 9px)/4)}
-  #wall .wall:last-child{grid-auto-rows:minmax(calc((100cqw - 9px)/4),1fr)}
+  /* panel rows capped: cells stay near-square at column width but
+     never balloon; if the rail is taller, the extra height is
+     shared across walls (proportional to their row count) rather
+     than dumped into the last row */
+  .wall{flex:1 1 auto;
+    grid-auto-rows:minmax(min(calc((100cqw - var(--seam)*3)/4),140px),1fr)}
+  .wall[data-wall="0"]{flex-grow:2}
+  .wall[data-wall="2"]{flex-grow:.85}
+  #wall .wall:last-child{flex:1 1 auto;
+    grid-auto-rows:minmax(min(calc((100cqw - var(--seam)*3)/4),140px),1fr)}
+  /* the rail already carries the month calendar, so the left
+     column's duplicate calendar panel + its section bar hide on
+     desktop (統計/搜尋/預算 in that wall stay, reflowing to one
+     row); edit mode brings everything back for dragging */
+  body:not(.editing) .panel[data-pid="cal"],
+  body:not(.editing) .secbar.cal-sec{display:none}
+  body:not(.editing) .wall:not(:has(> .panel:not([data-pid="cal"]))){
+    display:none}
+  /* quick-expense wall: three slots, three equal columns (the
+     phone layout's wide middle slot only exists to fill 4 cols) */
+  body:not(.editing) .wall[data-wall="2"]:has(> .panel:nth-child(3):last-child){
+    grid-template-columns:repeat(3,1fr);
+    grid-auto-rows:minmax(118px,1fr)}
+  body:not(.editing) .wall[data-wall="2"]:has(> .panel:nth-child(3):last-child)
+    > .panel{grid-column:span 1;grid-row:span 1}
+  body:not(.editing) .wall[data-wall="2"] .icowrap svg.obj{
+    width:48px;height:48px}
+  /* panel contents scale up a step to fill the capped cells */
+  .icopanel .icowrap svg.obj{width:62px;height:62px}
+  .icopanel .lab{font-size:14.5px}
+  .icopanel .sub{font-size:12.5px}
+  .clockpanel .pin>svg.obj{width:92px;height:92px}
+  .clockpanel .digital{font-size:54px}
+  .clockpanel .place{font-size:14px}
+  .clockpanel .dmeta{font-size:14.5px}
+  .widepanel .pin>svg.obj{width:54px;height:54px}
+  .widepanel .wtext{font-size:15.5px}
+  .wtodo{min-height:54px;font-size:15.5px}
   /* sub views: centred, never stretched across the desktop */
   section.sub{width:100%;max-width:760px;margin-left:auto;margin-right:auto}
   #view-cal.sub{max-width:700px}
   .sheet{max-width:600px}
   /* 極簡 overview sits in the rail column: weather days wrap under */
-  html[data-kind="minimal"] .desk-rail{gap:16px;padding:16px 20px 44px 20px;top:0;
-    max-height:100dvh}
+  html[data-kind="minimal"] .desk-rail{gap:16px;padding:16px 20px 44px 20px}
   html[data-kind="minimal"] .fweather{flex-wrap:wrap}
   html[data-kind="minimal"] .fweather .fw-days{width:100%;
     justify-content:space-between;padding-top:2px}
   html[data-kind="minimal"] .topbar .date{font-size:34px}
 }
 @media(min-width:1280px){
-  .shell,html[data-kind="minimal"] .shell{max-width:1140px}
-  html[data-kind] #view-home.on{grid-template-columns:minmax(0,1fr) 392px}
+  .shell,html[data-kind="minimal"] .shell{max-width:1120px}
 }
 
 /* rail cards: compartments on the material / white cards in 極簡 */
 .rail-card{background:var(--mat);box-shadow:var(--bevel);color:var(--ink)}
-.rail-head{display:flex;align-items:center;gap:8px;padding:11px 14px;
+.rail-head{display:flex;align-items:center;gap:8px;padding:9px 14px;
   background:var(--sec);box-shadow:var(--bevel);color:var(--sec-ink)}
 .rail-title{font-size:15.5px;font-weight:700;letter-spacing:.18em;text-indent:.02em;
   text-shadow:var(--tsh);margin-right:auto}
@@ -1945,7 +1981,7 @@ html[data-kind="minimal"] .rail-nav:active{filter:none;opacity:.7}
 .rcal{padding:8px 12px 4px}
 .rcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
 .rcal .wd{background:none;box-shadow:none;padding:6px 0 4px}
-.rcal-day{height:46px;display:flex;flex-direction:column;align-items:center;
+.rcal-day{height:42px;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:3px;color:var(--ink);font-size:15px;font-weight:600;
   border-radius:10px}
 .rcal-day .dn{display:grid;place-items:center;min-width:30px;height:30px;
@@ -1981,7 +2017,7 @@ html[data-kind="minimal"] .rail-sel{border-top-color:var(--sub-line)}
 
 /* rail inbox */
 .rail-inbox{padding:4px 0 10px}
-.rail-inbox-item{padding:8px 16px 10px}
+.rail-inbox-item{padding:6px 16px 8px}
 .rail-inbox-item+.rail-inbox-item{border-top:1px solid var(--line)}
 html[data-kind="minimal"] .rail-inbox-item+.rail-inbox-item{border-top-color:var(--sub-line)}
 .rail-inbox-top{width:100%;display:flex;align-items:baseline;gap:10px;text-align:left;
@@ -1990,7 +2026,7 @@ html[data-kind="minimal"] .rail-inbox-item+.rail-inbox-item{border-top-color:var
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rail-inbox-top .age{padding-right:0}
 .rail-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.rail-keys button{min-height:40px;font-size:13.5px;font-weight:700;letter-spacing:.04em;
+.rail-keys button{min-height:38px;font-size:13.5px;font-weight:700;letter-spacing:.04em;
   background:var(--key2);color:var(--ink);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.5)}
 .rail-keys button:active{filter:brightness(1.25)}
@@ -2056,7 +2092,7 @@ html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · v45</span>
+    <span class="demo" id="saveState">本機保存 · v46</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
@@ -2328,7 +2364,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · v45":"未能本機保存 · v45";
+  if(el)el.textContent=storageOk?"本機保存 · v46":"未能本機保存 · v46";
 }
 
 /* ---------- little objects that sit on the material ---------- */
@@ -3009,8 +3045,8 @@ function go(v){
 }
 
 /* ---------- home: compartments on one material ---------- */
-function secbar(t,count,red){
-  return '<div class="secbar"><span class="t">'+t+"</span>"+
+function secbar(t,count,red,cls){
+  return '<div class="secbar'+(cls?" "+cls:"")+'"><span class="t">'+t+"</span>"+
     (count!==undefined?'<span class="cnt num'+(red?" red":"")+'">'+count+"</span>":"")+"</div>";
 }
 function miniCal(){
@@ -3131,7 +3167,7 @@ function renderHome(){
   html+=wallHTML(1);
   html+=secbar("快速記支出");
   html+=wallHTML(2);
-  html+=secbar("月曆");
+  html+=secbar("月曆",undefined,false,"cal-sec");
   html+=wallHTML(3);
 
   $("#wall").innerHTML=html;
@@ -3783,17 +3819,17 @@ function renderDeskRail(){
   var order={todo:0,expense:1,journal:2};
   var selList=byDate(selDay).slice()
     .sort(function(a,b){return order[a.type]-order[b.type]});
-  var selHTML=selList.length?selList.slice(0,5).map(function(e){
+  var selHTML=selList.length?selList.slice(0,3).map(function(e){
       return '<button class="rail-item'+(e.done?" done":"")+'" data-rail-edit="'+e.id+
         '" aria-label="編輯：'+esc(e.title)+'"><span class="rail-dot dt-'+e.type+
         '"></span><span class="t">'+esc(e.title)+"</span>"+
         (e.type==="expense"?'<span class="meta num">'+money(e.amount)+"</span>"
           :e.done?'<span class="meta">已完成</span>':"")+"</button>";
-    }).join("")+(selList.length>5
-      ?'<div class="rail-empty">另有 '+(selList.length-5)+' 筆，開啟月曆查看</div>':"")
+    }).join("")+(selList.length>3
+      ?'<div class="rail-empty">另有 '+(selList.length-3)+' 筆，開啟月曆查看</div>':"")
     :'<div class="rail-empty">這一天還沒有紀錄。</div>';
   var inbox=inboxItems();
-  var inboxHTML=inbox.length?inbox.slice(0,6).map(function(e){
+  var inboxHTML=inbox.length?inbox.slice(0,4).map(function(e){
       return '<div class="rail-inbox-item">'+
         '<button class="rail-inbox-top" data-rail-edit="'+e.id+
         '" aria-label="編輯：'+esc(e.title)+'"><span class="t">'+esc(e.title)+
@@ -3804,8 +3840,8 @@ function renderDeskRail(){
         '<button class="rk-tmr" data-rail-sched="1" data-id="'+e.id+'">排明日</button>'+
         '<button class="rk-done" data-rail-done="'+e.id+'">完成</button>'+
         "</div></div>";
-    }).join("")+(inbox.length>6
-      ?'<div class="rail-empty">另有 '+(inbox.length-6)+' 項，開啟 Inbox 查看</div>':"")
+    }).join("")+(inbox.length>4
+      ?'<div class="rail-empty">另有 '+(inbox.length-4)+' 項，開啟 Inbox 查看</div>':"")
     :'<div class="rail-empty">Inbox 已清空。想到甚麼，先記在這裡。</div>';
   var monthExp=sumExp(monthList(now.getFullYear(),now.getMonth()));
   var pct=Math.min(100,Math.round(monthExp/BUDGET*100));
