@@ -811,12 +811,52 @@ html[data-kind="minimal"] .qslot .catkeys{margin-top:10px}
 .editbar .et{font-size:16px;font-weight:700;letter-spacing:.2em;color:var(--sec-ink);
   text-shadow:var(--tsh)}
 .editbar .eh{font-size:11.5px;color:var(--sec-ink);opacity:.78;margin-top:1px}
-.editbar button{flex:none;min-height:44px;padding:0 18px;font-size:14.5px;font-weight:700;
-  letter-spacing:.16em;text-indent:.16em;
+.editbar{display:grid;grid-template-columns:1fr 1fr 1fr}
+.editbar .einfo{grid-column:1/-1}
+.editbar button{flex:none;min-height:44px;padding:0 14px;font-size:14.5px;font-weight:700;
+  letter-spacing:.08em;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 4px rgba(0,0,0,.5)}
 .editbar button:active{filter:brightness(1.2)}
+#editAddPanel,#editAddBar{background:var(--key);color:var(--ink)}
 #editDone{background:linear-gradient(180deg,#f0564a,var(--red) 55%,#b3251a);color:#fff}
-body.editing .secbar,body.editing .todopanel,body.editing .overdue-line{opacity:.45}
+body.editing .todopanel,body.editing .overdue-line{opacity:.45}
+/* section bars join edit mode: tap to rename, drag to move,
+   the red key on the left deletes the bar (not what sits under it) */
+body.editing #wall .secbar{touch-action:none;cursor:grab;
+  animation:wiggle .3s ease-in-out infinite alternate}
+body.editing #wall .secbar.placeholder{animation:none;background:var(--well);
+  outline:2px dashed var(--faint);outline-offset:-7px;box-shadow:none;
+  transition:background .22s ease,outline-color .22s ease}
+body.editing #wall .secbar.placeholder.landing{background:transparent;
+  outline-color:transparent}
+.secbar.placeholder .t,.secbar.placeholder .cnt,.secbar.placeholder .edelbar{opacity:0}
+.edelbar{position:absolute;left:9px;top:50%;transform:translateY(-50%);z-index:3;
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font-size:15px;font-weight:700;line-height:1;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#ff8a7a,var(--red) 65%,#a51f14);
+  box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.edelbar:active{filter:brightness(1.2)}
+/* panel remove key, iOS-jiggle style (a span: panels are buttons) */
+.edel{position:absolute;top:7px;right:7px;z-index:4;
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font-size:15px;font-weight:700;line-height:1;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#ff8a7a,var(--red) 65%,#a51f14);
+  box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.panel.placeholder .edel{opacity:0}
+/* panel library sheet */
+.libgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px}
+.libgrid button{min-height:64px;display:flex;align-items:center;gap:11px;
+  padding:8px 14px;text-align:left;color:var(--ink);
+  background:var(--key-off);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.5)}
+.libgrid button:active{filter:brightness(1.25)}
+.libgrid .lt{flex:1;min-width:0;font-size:15px;font-weight:700}
+.libgrid .ladd{flex:none;font-size:13px;font-weight:700;color:var(--add-ink)}
+.libempty{padding:26px 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+html[data-kind="minimal"] .libgrid{gap:10px;padding:0}
+html[data-kind="minimal"] .libgrid button{border-radius:16px;background:var(--well);
+  box-shadow:none}
+html[data-kind="minimal"] .libgrid button:active{filter:none;opacity:.7}
 body.editing .wall{min-height:calc((100vw - 9px)/4)}
 @media(min-width:560px){body.editing .wall{min-height:calc((560px - 9px)/4)}}
 body.editing .wall .panel{touch-action:none;cursor:grab;
@@ -869,7 +909,7 @@ body.editing .wall .panel.placeholder.landing{background:transparent;outline-col
 .calpanel[data-size="4x2"] .panelhead .pt{font-size:24px}
 @media(prefers-reduced-motion:reduce){
   .panel{animation:none}
-  body.editing .wall .panel{animation:none}
+  body.editing .wall .panel,body.editing #wall .secbar{animation:none}
   .sheet,.toast,.panel .pin{transition:none}
   .view.enter>*,.view.enter #statsBody>*{animation:none}
 }
@@ -2092,7 +2132,7 @@ html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · v46</span>
+    <span class="demo" id="saveState">本機保存 · v47</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
@@ -2104,8 +2144,10 @@ html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
       <div class="editbar hidden" id="editBar">
         <div class="einfo">
           <div class="et">編輯版面</div>
-          <div class="eh">拖動搬位 · 拉右下角改大小 · 點按快速格改內容</div>
+          <div class="eh">拖動 panel／標題列搬位 · 點按標題列改名 · 紅色 × 拎走 · 拉右下角改大小</div>
         </div>
+        <button id="editAddPanel">＋ Panel</button>
+        <button id="editAddBar">＋ 標題列</button>
         <button id="editDone">完成</button>
       </div>
       <div id="wall"></div>
@@ -2206,12 +2248,12 @@ html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
       <div class="setgroup skeuo-only">
         <button class="setrow" id="editLayoutRow">
           <span class="set-t"><span class="set-name">編輯版面</span>
-          <span class="set-sub">拖動搬位、拉右下角改大小；長按主頁 panel 亦可</span></span>
+          <span class="set-sub">拖動搬位、改標題列、增刪 panel；長按主頁 panel 亦可</span></span>
           <span class="rm-chev" aria-hidden="true">›</span>
         </button>
         <button class="setrow danger" id="resetLayoutRow">
           <span class="set-t"><span class="set-name" id="resetLayoutName">還原預設版面</span>
-          <span class="set-sub">panel 位置與大小回復原狀</span></span>
+          <span class="set-sub">panel、標題列與大小回復原狀</span></span>
         </button>
       </div>
       <div class="seclabel">資料</div>
@@ -2286,6 +2328,24 @@ html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
     <button class="sh-save" id="quickSave">儲存</button>
   </div>
 </div>
+<div class="sheet" id="barSheet" role="dialog" aria-label="標題列">
+  <div class="grip"></div>
+  <div class="sh-head"><h2 id="barSheetHead">新增標題列</h2><button class="sh-x" id="barX" aria-label="關閉">✕</button></div>
+  <div class="field"><input type="text" id="barTitle" placeholder="標題，例如：工作" maxlength="24" autocomplete="off"></div>
+  <div class="sh-actions">
+    <button class="sh-cancel" id="barCancel">取消</button>
+    <button class="sh-save" id="barSave">加入主頁</button>
+  </div>
+  <button class="sh-delete hidden" id="barDelete">刪除這條標題列</button>
+</div>
+<div class="sheet" id="panelSheet" role="dialog" aria-label="Panel 庫">
+  <div class="grip"></div>
+  <div class="sh-head"><h2>Panel 庫</h2><button class="sh-x" id="panelX" aria-label="關閉">✕</button></div>
+  <div id="panelLib"></div>
+  <div class="sh-actions" style="grid-template-columns:1fr">
+    <button class="sh-cancel" id="panelCancel">關閉</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
@@ -2346,11 +2406,12 @@ function cleanEntries(list){
   return out;
 }
 function saveState(){
-  if(typeof layout==="undefined"||typeof theme==="undefined")return;
+  if(typeof homeBlocks==="undefined"||typeof theme==="undefined")return;
   try{
     localStorage.setItem(STORE_KEY,JSON.stringify({
       version:1,entries:entries,seq:seq,theme:theme,sndOn:sndOn,
-      listMode:listMode,layout:layout,panelSize:panelSize,
+      listMode:listMode,layout:derivedLayout(),homeBlocks:homeBlocks,
+      panelSize:panelSize,
       budget:(typeof BUDGET!=="undefined"?BUDGET:undefined),
       lastBackupAt:(typeof lastBackupAt!=="undefined"?lastBackupAt:undefined),
       lastChangeAt:(typeof lastChangeAt!=="undefined"?lastChangeAt:undefined),
@@ -2364,7 +2425,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · v46":"未能本機保存 · v46";
+  if(el)el.textContent=storageOk?"本機保存 · v47":"未能本機保存 · v47";
 }
 
 /* ---------- little objects that sit on the material ---------- */
@@ -3027,7 +3088,7 @@ var wallPopped=false;
 function go(v){
   if(typeof dropping!=="undefined"&&dropping)finishDrop();
   if(typeof editMode!=="undefined"&&editMode){
-    editMode=false;document.body.classList.remove("editing");
+    editMode=false;document.body.classList.remove("editing");if(typeof homeBlocks!=="undefined"&&homeBlocks){normalizeBlocks();saveState()}
     $("#editBar").classList.add("hidden");
   }
   view=v;
@@ -3080,7 +3141,9 @@ function renderHome(){
     var tag=act?"button":"div";
     var size=panelSize[pid]||"1x1";
     var handles=editMode
-      ?'<span class="esz num">'+size.replace("x","×")+'</span><span class="eresize"></span>':"";
+      ?'<span class="esz num">'+size.replace("x","×")+'</span>'+
+       '<span class="edel" data-delpanel="'+pid+'" role="button" aria-label="拎走這個 panel">×</span>'+
+       '<span class="eresize"></span>':"";
     return "<"+tag+" class=\"panel "+cls+" "+(SIZE_CLS[size]||"")+"\" style=\"--i:"+(i++)+"\""+
       " data-pid=\""+pid+"\" data-size=\""+size+"\""+
       (act?" data-go=\""+act+"\"":"")+"><span class=\"pin\">"+inner+"</span>"+handles+"</"+tag+">";
@@ -3141,34 +3204,50 @@ function renderHome(){
     defs["quick"+qi]=function(){return icoPanel(q.icon,esc(q.name),
       "通常 <b>"+money(q.amount)+"</b>","quick"+qi,"",qi%2?"b":"","quick"+qi)};
   });
-  function wallHTML(g){
-    var inner=layout[g].map(function(pid){return defs[pid]()}).join("");
-    if(!inner&&editMode)inner='<div class="wallempty">拖到這裡</div>';
-    return '<div class="wall'+(wallPopped?" noanim":"")+'" data-wall="'+g+'">'+inner+"</div>";
+  function wallHTML(block){
+    var inner=block.panels.map(function(pid){return defs[pid]()}).join("");
+    if(!inner&&!editMode)return "";
+    if(!inner)inner='<div class="wallempty">拖到這裡</div>';
+    return '<div class="wall'+(wallPopped?" noanim":"")+'" data-wall="'+
+      (typeof block.wid==="number"?block.wid:"")+'">'+inner+"</div>";
   }
-  var html="";
-  html+=secbar("今日");
-  html+=wallHTML(0);
-  html+=secbar("今日待辦",open.length);
+  function barHTML(block){
+    /* the calendar bar hides on desktop only while the calendar
+       panel it headed is still on the wall (the rail carries it) */
+    var cls=block.id==="b-cal"&&homePanels().indexOf("cal")!==-1?" cal-sec":"";
+    return '<div class="secbar'+cls+'" data-bar="'+esc(block.id)+'">'+
+      (editMode?'<button class="edelbar" data-delbar="'+esc(block.id)+
+        '" aria-label="刪除標題列：'+esc(block.title)+'">×</button>':"")+
+      '<span class="t">'+esc(block.title)+"</span>"+
+      (block.id==="b-todo"
+        ?'<span class="cnt num">'+open.length+"</span>":"")+"</div>";
+  }
   var todoList=today.filter(function(e){return e.type==="todo"});
-  html+='<div class="todopanel">'+
-    (todoList.length?todoList.map(function(e){
-      return '<div class="wtodo'+(e.done?" done":"")+'">'+
-        '<button class="box" data-toggle="'+e.id+'" aria-label="'+(e.done?"重開":"完成")+'：'+esc(e.title)+'">'+
-        (e.done?"✓":"")+'</button><button class="t" data-edit="'+e.id+'" aria-label="編輯：'+esc(e.title)+'">'+
-        '<span class="rm-text">'+esc(e.title)+"</span>"+
-        (e.repeat?'<span class="rep">'+REPEAT_LABEL[e.repeat]+"重複</span>":"")+
-        '<span class="rm-chev" aria-hidden="true">›</span></button></div>';
-    }).join(""):'<div class="wtodo">今日沒有待辦</div>')+"</div>";
-  if(od.length){
-    html+='<button class="overdue-line" data-go="cal">'+ico("bell",30)+
-      "<span>逾期未完成 <b>"+od.length+" 項</b>："+esc(od[0].title)+"</span></button>";
+  function todosHTML(){
+    var h='<div class="todopanel" data-block="todos">'+
+      (todoList.length?todoList.map(function(e){
+        return '<div class="wtodo'+(e.done?" done":"")+'">'+
+          '<button class="box" data-toggle="'+e.id+'" aria-label="'+(e.done?"重開":"完成")+'：'+esc(e.title)+'">'+
+          (e.done?"✓":"")+'</button><button class="t" data-edit="'+e.id+'" aria-label="編輯：'+esc(e.title)+'">'+
+          '<span class="rm-text">'+esc(e.title)+"</span>"+
+          (e.repeat?'<span class="rep">'+REPEAT_LABEL[e.repeat]+"重複</span>":"")+
+          '<span class="rm-chev" aria-hidden="true">›</span></button></div>';
+      }).join(""):'<div class="wtodo">今日沒有待辦</div>')+"</div>";
+    if(od.length){
+      h+='<button class="overdue-line" data-block="overdue" data-go="cal">'+ico("bell",30)+
+        "<span>逾期未完成 <b>"+od.length+" 項</b>："+esc(od[0].title)+"</span></button>";
+    }
+    return h;
   }
-  html+=wallHTML(1);
-  html+=secbar("快速記支出");
-  html+=wallHTML(2);
-  html+=secbar("月曆",undefined,false,"cal-sec");
-  html+=wallHTML(3);
+  /* the home screen is a sequence of blocks: section bars, panel
+     walls and the today-todo list, in whatever order edit mode
+     left them */
+  var html=homeBlocks.map(function(block){
+    if(block.t==="bar")return barHTML(block);
+    if(block.t==="wall")return wallHTML(block);
+    if(block.t==="todos")return todosHTML();
+    return "";
+  }).join("");
 
   $("#wall").innerHTML=html;
   tickClock();
@@ -3232,7 +3311,7 @@ function renderHome(){
   assignJelly();
 }
 function setListMode(on,stay){
-  if(editMode){editMode=false;document.body.classList.remove("editing");
+  if(editMode){editMode=false;document.body.classList.remove("editing");if(typeof homeBlocks!=="undefined"&&homeBlocks){normalizeBlocks();saveState()}
     $("#editBar").classList.add("hidden")}
   listMode=on;saveState();renderHome();if(!stay)window.scrollTo(0,0)}
 
@@ -3551,6 +3630,8 @@ function closeSheet(){
   $("#scrim").classList.remove("on");$("#sheet").classList.remove("on");
   $("#quickSheet").classList.remove("on");
   $("#budgetSheet").classList.remove("on");
+  $("#barSheet").classList.remove("on");
+  $("#panelSheet").classList.remove("on");
   editingId=null;
 }
 function saveSheet(){
@@ -3929,7 +4010,7 @@ function renderDeskRail(){
 function renderAll(){
   ensureRepeats();
   if(isMinimal()&&typeof editMode!=="undefined"&&editMode){
-    editMode=false;document.body.classList.remove("editing");
+    editMode=false;document.body.classList.remove("editing");if(typeof homeBlocks!=="undefined"&&homeBlocks){normalizeBlocks();saveState()}
     $("#editBar").classList.add("hidden");
   }
   saveState();
@@ -4071,7 +4152,7 @@ $("#resetLayoutRow").onclick=function(){
   }
   disarmReset();
   if(typeof dropping!=="undefined"&&dropping)finishDrop();
-  layout=JSON.parse(JSON.stringify(DEFAULT_LAYOUT));
+  homeBlocks=defaultBlocks();
   panelSize=JSON.parse(JSON.stringify(DEFAULT_SIZE));
   saveState();renderHome();toast("已還原預設版面");
 };
@@ -4177,11 +4258,13 @@ function assignJelly(){
 })();
 
 /* ---------- long-press panel editing ----------
-   Long-press a compartment to enter edit mode:
-   drag panels between walls to move them, drag the bottom-right
-   corner to resize (snaps to the sizes that panel supports;
-   a plain tap on the corner cycles sizes). Layout is saved
-   locally with the entries. */
+   Long-press a compartment to enter edit mode, like iida HOME:
+   drag panels between walls, drag section bars anywhere, tap a
+   bar to rename it, red × removes a panel or a bar, ＋ Panel /
+   ＋ 標題列 add them back. Drag the bottom-right corner to resize
+   (a plain tap on the corner cycles sizes). The home screen is a
+   sequence of blocks — bars, panel walls, the today-todo list —
+   saved locally with the entries and carried in backups. */
 var SIZE_CLS={"1x1":"","2x1":"s2x1","1x2":"s1x2","2x2":"s2x2","4x1":"s4x1","4x2":"s4x2"};
 /* 記一筆 (plus) sits in the 今日 wall where Inbox used to be; the
    quick wall is just the three slots, the middle one wide so the
@@ -4195,6 +4278,17 @@ var DEFAULT_LAYOUT=[
 var DEFAULT_SIZE={clock:"2x2",todo:"1x1",expense:"1x1",journal:"1x1",
   journalWide:"2x1",tomorrow:"2x1",quick0:"1x1",quick1:"2x1",quick2:"1x1",plus:"1x1",
   cal:"2x2",stats:"1x1",search:"1x1",budget:"2x1"};
+var PANEL_IDS=DEFAULT_LAYOUT.reduce(function(a,g){return a.concat(g)},[]);
+function defaultBlocks(walls){
+  walls=walls||DEFAULT_LAYOUT;
+  function wall(i){return {t:"wall",wid:i,panels:(walls[i]||[]).slice()}}
+  return [
+    {t:"bar",id:"b-today",title:"今日"},wall(0),
+    {t:"bar",id:"b-todo",title:"今日待辦"},{t:"todos"},wall(1),
+    {t:"bar",id:"b-quick",title:"快速記支出"},wall(2),
+    {t:"bar",id:"b-cal",title:"月曆"},wall(3)
+  ];
+}
 /* layouts saved before the Inbox panel was removed carry both
    "inbox" and "plus": plus takes the Inbox slot, its old slot goes */
 function cleanLayout(list){
@@ -4209,25 +4303,193 @@ function cleanLayout(list){
       .map(function(pid){return pid==="inbox"?"plus":pid});
   })};
 }
-function migrateSizes(src){
+function migrateSizes(src,walls){
   if(src&&allowedSizes("plus").indexOf(src.inbox)!==-1)panelSize.plus=src.inbox;
-  var q=layout[2];
+  var q=walls[2];
   if(q.length===3&&q.indexOf("quick0")!==-1&&q.indexOf("quick1")!==-1&&
      q.indexOf("quick2")!==-1&&panelSize.quick0==="1x1"&&
      panelSize.quick1==="1x1"&&panelSize.quick2==="1x1")
     panelSize.quick1="2x1";
 }
-var layout=JSON.parse(JSON.stringify(DEFAULT_LAYOUT));
+/* a saved block sequence may hold any subset of panels (removed
+   ones live in the library) and any bars; unknown or duplicated
+   pieces drop out, and the two things that must never vanish —
+   the 記一筆 entry and the today-todo list — are put back */
+function cleanBlocks(list){
+  if(!Array.isArray(list)||!list.length)return null;
+  var out=[],seen={},barIds={},hasTodos=false,barN=0;
+  for(var i=0;i<list.length&&out.length<60;i++){
+    var b=list[i];
+    if(!b||typeof b!=="object")continue;
+    if(b.t==="bar"){
+      var title=typeof b.title==="string"?b.title.trim().slice(0,24):"";
+      if(!title||barN>=20)continue;
+      var id=(typeof b.id==="string"&&b.id&&!barIds[b.id])
+        ?b.id.slice(0,40):"b-x"+i;
+      barIds[id]=true;barN++;
+      out.push({t:"bar",id:id,title:title});
+    }else if(b.t==="wall"&&Array.isArray(b.panels)){
+      var panels=[];
+      b.panels.forEach(function(pid){
+        if(PANEL_IDS.indexOf(pid)!==-1&&!seen[pid]){
+          seen[pid]=true;panels.push(pid)}
+      });
+      var w={t:"wall",panels:panels};
+      if(typeof b.wid==="number"&&b.wid>=0&&b.wid<=3)w.wid=b.wid;
+      out.push(w);
+    }else if(b.t==="todos"&&!hasTodos){
+      hasTodos=true;out.push({t:"todos"});
+    }
+  }
+  if(!out.length)return null;
+  if(!hasTodos){
+    var at=out.findIndex(function(b){return b.t==="bar"&&b.id==="b-todo"});
+    if(at===-1)at=out.findIndex(function(b){return b.t==="wall"});
+    out.splice(at===-1?out.length:at+1,0,{t:"todos"});
+  }
+  if(!seen.plus){
+    var lastWall=null;
+    out.forEach(function(b){if(b.t==="wall")lastWall=b});
+    if(lastWall)lastWall.panels.push("plus");
+    else out.push({t:"wall",panels:["plus"]});
+  }
+  return out;
+}
+function homePanels(){
+  var out=[];
+  homeBlocks.forEach(function(b){
+    if(b.t==="wall")out=out.concat(b.panels)});
+  return out;
+}
+/* the old four-wall shape, kept in saves/backups so an older
+   version opening them still finds the panels where they sit */
+function derivedLayout(){
+  var walls=homeBlocks.filter(function(b){return b.t==="wall"})
+    .map(function(b){return b.panels.slice()});
+  while(walls.length<4)walls.push([]);
+  return walls;
+}
+function findBar(id){
+  return homeBlocks.filter(function(b){return b.t==="bar"&&b.id===id})[0];
+}
+/* walls sitting directly against each other are one wall: a bar
+   dragged through a wall splits it, and if the bar moves on (or
+   is deleted) the fragments merge back instead of leaving the
+   packing changed behind it */
+function mergeWalls(blocks){
+  var out=[];
+  blocks.forEach(function(b){
+    var prev=out[out.length-1];
+    if(b.t==="wall"&&prev&&prev.t==="wall")
+      prev.panels=prev.panels.concat(b.panels);
+    else out.push(b);
+  });
+  return out;
+}
+/* empty walls are drop targets while editing; on the way out
+   they go, so the wall never accumulates invisible sections */
+function normalizeBlocks(){
+  homeBlocks=mergeWalls(homeBlocks).filter(function(b){
+    return b.t!=="wall"||b.panels.length});
+  if(!homeBlocks.some(function(b){return b.t==="wall"}))
+    homeBlocks.push({t:"wall",panels:[]});
+}
+function panelMeta(pid){
+  var meta={clock:["sun","時鐘"],todo:["todo","待辦"],
+    expense:["coin","今日支出"],plus:["plus","記一筆"],
+    journal:["memo","日記"],journalWide:["memo","今日日記"],
+    tomorrow:["calendar","明日"],cal:["calendar","月曆"],
+    stats:["stats","統計"],search:["search","搜尋"],
+    budget:["wallet","本月預算"]};
+  if(pid.indexOf("quick")===0){
+    var q=QUICK[+pid.slice(5)];
+    return [q.icon,"快掣 · "+q.name];
+  }
+  return meta[pid]||["box",pid];
+}
+function blocksSnapshot(){return JSON.stringify(homeBlocks)}
+function restoreBlocks(snap){
+  homeBlocks=cleanBlocks(JSON.parse(snap))||defaultBlocks();
+  saveState();renderHome();
+}
+function removePanel(pid){
+  if(pid==="plus"){
+    toast("記一筆係主頁入口，要留低；其他 panel 可以拎走");
+    return;
+  }
+  var snap=blocksSnapshot(),name=panelMeta(pid)[1];
+  homeBlocks.forEach(function(b){
+    if(b.t==="wall")b.panels=b.panels.filter(function(x){return x!==pid})});
+  saveState();renderHome();vibrate(10);
+  toast("已拎走 panel："+name,{label:"復原",fn:function(){
+    restoreBlocks(snap);toast("已復原："+name)}});
+}
+function removeBar(id){
+  var bar=findBar(id);
+  if(!bar)return;
+  var snap=blocksSnapshot(),title=bar.title;
+  homeBlocks=homeBlocks.filter(function(b){
+    return !(b.t==="bar"&&b.id===id)});
+  saveState();renderHome();vibrate(10);
+  toast("已刪除標題列："+title,{label:"復原",fn:function(){
+    restoreBlocks(snap);toast("已復原標題列："+title)}});
+}
+function addPanel(pid){
+  if(homePanels().indexOf(pid)!==-1)return;
+  var lastWall=null;
+  homeBlocks.forEach(function(b){if(b.t==="wall")lastWall=b});
+  if(!lastWall){lastWall={t:"wall",panels:[]};homeBlocks.push(lastWall)}
+  lastWall.panels.push(pid);
+  saveState();renderHome();
+  var el=document.querySelector('#wall .panel[data-pid="'+pid+'"]');
+  if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
+  toast("已加入 panel："+panelMeta(pid)[1]+"，拖動搬去想要位置");
+}
+function addBar(title){
+  var id="b-"+Date.now().toString(36)+
+    Math.floor(Math.random()*1296).toString(36);
+  homeBlocks.push({t:"bar",id:id,title:title});
+  homeBlocks.push({t:"wall",panels:[]});
+  saveState();renderHome();
+  var el=document.querySelector('#wall .secbar[data-bar="'+id+'"]');
+  if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
+  toast("已新增標題列："+title+"，拖動搬去想要位置");
+}
+/* read the block sequence back from the wall DOM after a drag:
+   bars, walls and the todo list in the order they now sit */
+function readBlocksFromDOM(){
+  var out=[];
+  Array.prototype.forEach.call($("#wall").children,function(el){
+    if(el.classList.contains("secbar")){
+      var bar=findBar(el.getAttribute("data-bar"));
+      if(bar)out.push({t:"bar",id:bar.id,title:bar.title});
+    }else if(el.classList.contains("wall")){
+      var w={t:"wall",panels:Array.prototype.map.call(
+        el.querySelectorAll(":scope > .panel"),
+        function(p){return p.getAttribute("data-pid")})};
+      var wid=el.getAttribute("data-wall");
+      if(wid!==""&&wid!==null)w.wid=+wid;
+      out.push(w);
+    }else if(el.getAttribute("data-block")==="todos"){
+      out.push({t:"todos"});
+    }
+  });
+  return cleanBlocks(mergeWalls(out))||homeBlocks;
+}
+var homeBlocks=defaultBlocks();
 var panelSize=JSON.parse(JSON.stringify(DEFAULT_SIZE));
+var savedBlocks=SAVED?cleanBlocks(SAVED.homeBlocks):null;
 var savedLayout=SAVED?cleanLayout(SAVED.layout):null;
-if(savedLayout)layout=savedLayout.layout;
+if(savedBlocks)homeBlocks=savedBlocks;
+else if(savedLayout)homeBlocks=defaultBlocks(savedLayout.layout);
 if(SAVED&&SAVED.panelSize){
   Object.keys(panelSize).forEach(function(pid){
     if(allowedSizes(pid).indexOf(SAVED.panelSize[pid])!==-1)
       panelSize[pid]=SAVED.panelSize[pid];
   });
 }
-if(savedLayout&&savedLayout.migrated)migrateSizes(SAVED.panelSize);
+if(!savedBlocks&&savedLayout&&savedLayout.migrated)
+  migrateSizes(SAVED.panelSize,savedLayout.layout);
 var editMode=false;
 function allowedSizes(pid){
   if(pid==="clock")return["2x1","2x2","4x2"];
@@ -4238,28 +4500,107 @@ function allowedSizes(pid){
 }
 function setEdit(on){
   if(dropping)finishDrop();
+  if(!on)normalizeBlocks();
   editMode=on;
   document.body.classList.toggle("editing",on);
   $("#editBar").classList.toggle("hidden",!on);
   renderHome();
+  if(!on)saveState();
 }
-$("#editDone").onclick=function(){saveState();setEdit(false);toast("版面已更新")};
+$("#editDone").onclick=function(){setEdit(false);toast("版面已更新")};
+
+/* ---------- section bar + panel library sheets ---------- */
+var barEditId=null; /* null = adding a new bar */
+function openBarSheet(id){
+  barEditId=id||null;
+  var bar=id?findBar(id):null;
+  $("#barSheetHead").textContent=bar?"標題列":"新增標題列";
+  $("#barSave").textContent=bar?"儲存標題":"加入主頁";
+  $("#barDelete").classList.toggle("hidden",!bar);
+  $("#barTitle").value=bar?bar.title:"";
+  $("#scrim").classList.add("on");$("#barSheet").classList.add("on");
+  setTimeout(function(){
+    var el=$("#barTitle");el.focus();el.select();
+  },420);
+}
+function saveBarSheet(){
+  var title=$("#barTitle").value.trim().slice(0,24);
+  if(!title){toast("先打標題");$("#barTitle").focus();return}
+  closeSheet();
+  if(barEditId){
+    var bar=findBar(barEditId);
+    if(bar){bar.title=title;saveState();renderHome();
+      toast("標題列已改為："+title)}
+  }else addBar(title);
+  barEditId=null;
+}
+$("#editAddBar").onclick=function(){openBarSheet(null)};
+$("#barSave").onclick=saveBarSheet;
+$("#barCancel").onclick=closeSheet;
+$("#barX").onclick=closeSheet;
+$("#barTitle").addEventListener("keydown",function(e){
+  if(e.key==="Enter")saveBarSheet()});
+$("#barDelete").onclick=function(){
+  var id=barEditId;barEditId=null;closeSheet();
+  if(id)removeBar(id);
+};
+function openPanelLib(){
+  var present=homePanels();
+  var missing=PANEL_IDS.filter(function(pid){
+    return present.indexOf(pid)===-1});
+  $("#panelLib").innerHTML=missing.length
+    ?'<div class="libgrid">'+missing.map(function(pid){
+        var m=panelMeta(pid);
+        return '<button data-addpanel="'+pid+'">'+ico(m[0],40)+
+          '<span class="lt">'+esc(m[1])+'</span>'+
+          '<span class="ladd">＋ 加入</span></button>';
+      }).join("")+"</div>"
+    :'<div class="libempty">全部 panel 都喺主頁。<br>喺編輯版面撳 panel 右上角嘅 × 拎走，之後可以喺度加返。</div>';
+  Array.prototype.forEach.call(
+    document.querySelectorAll("#panelLib [data-addpanel]"),function(b){
+      b.onclick=function(){
+        closeSheet();addPanel(b.getAttribute("data-addpanel"))};
+    });
+  $("#scrim").classList.add("on");$("#panelSheet").classList.add("on");
+}
+$("#editAddPanel").onclick=openPanelLib;
+$("#panelCancel").onclick=closeSheet;
+$("#panelX").onclick=closeSheet;
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&editMode)setEdit(false);
 });
 $("#wall").addEventListener("contextmenu",function(e){
-  if(e.target.closest(".panel"))e.preventDefault();
+  if(e.target.closest(".panel")||e.target.closest(".secbar"))
+    e.preventDefault();
+});
+/* red × keys: remove a panel / a bar (undo lives in the toast) */
+$("#wall").addEventListener("click",function(e){
+  if(!editMode)return;
+  var dp=e.target.closest("[data-delpanel]");
+  if(dp){removePanel(dp.getAttribute("data-delpanel"));return}
+  var db=e.target.closest("[data-delbar]");
+  if(db)removeBar(db.getAttribute("data-delbar"));
 });
 
-var lp=null,drag=null,rsz=null,dropping=null;
+var lp=null,drag=null,bdrag=null,rsz=null,dropping=null;
 var reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 function vibrate(ms){if(navigator.vibrate)navigator.vibrate(ms)}
 $("#wall").addEventListener("pointerdown",function(e){
   if(dropping){finishDrop();return}
   if(listMode||view!=="home"||isMinimal())return;
+  if(editMode&&(e.target.closest("[data-delpanel]")||
+     e.target.closest("[data-delbar]")))return; /* the click removes */
   var panel=e.target.closest(".panel");
-  if(!panel)return;
+  var bar=e.target.closest("#wall .secbar");
   if(editMode){
+    if(bar){
+      e.preventDefault();
+      bdrag={bar:bar,id:bar.getAttribute("data-bar"),
+        x0:e.clientX,y0:e.clientY,active:false,clone:null,dx:0,dy:0,
+        lx:e.clientX,ly:e.clientY,raf:0};
+      return;
+    }
+    if(!panel)return;
     e.preventDefault();
     if(e.target.closest(".eresize"))startResize(e,panel);
     else{
@@ -4269,8 +4610,8 @@ $("#wall").addEventListener("pointerdown",function(e){
         ringing:{},lastRing:{},lastAnyRing:0,speed:0,lt:0};
       panelBell(drag.pid,.65); /* picking the panel up rings its bell */
     }
-  }else{
-    var pid=panel.getAttribute("data-pid");
+  }else if(panel||bar){
+    var pid=panel?panel.getAttribute("data-pid"):"plus";
     lp={x:e.clientX,y:e.clientY,timer:setTimeout(function(){
       lp=null;setEdit(true);vibrate(14);panelBell(pid,.6);
     },480)};
@@ -4281,11 +4622,13 @@ window.addEventListener("pointermove",function(e){
     clearTimeout(lp.timer);lp=null;
   }
   if(drag)moveDrag(e);
+  if(bdrag)moveBarDrag(e);
   if(rsz)moveResize(e);
 },{passive:true});
 function endPointer(){
   if(lp){clearTimeout(lp.timer);lp=null}
   if(drag)endDrag();
+  if(bdrag)endBarDrag();
   if(rsz)endResize();
 }
 window.addEventListener("pointerup",endPointer);
@@ -4321,12 +4664,17 @@ function moveDrag(e){
   ringOverlaps();
 }
 function autoScroll(){
-  if(!drag||!drag.active)return;
+  var d=drag&&drag.active?drag:(bdrag&&bdrag.active?bdrag:null);
+  if(!d)return;
   var dy=0;
-  if(drag.ly<96)dy=-11;
-  else if(drag.ly>window.innerHeight-120)dy=11;
-  if(dy){window.scrollBy(0,dy);updateDrop(drag.lx,drag.ly);ringOverlaps()}
-  drag.raf=requestAnimationFrame(autoScroll);
+  if(d.ly<96)dy=-11;
+  else if(d.ly>window.innerHeight-120)dy=11;
+  if(dy){
+    window.scrollBy(0,dy);
+    if(d===drag){updateDrop(d.lx,d.ly);ringOverlaps()}
+    else updateBarDrop(d.lx,d.ly);
+  }
+  d.raf=requestAnimationFrame(autoScroll);
 }
 /* FLIP: panels displaced by a layout change slide to their new slot
    (slight spring overshoot) instead of jumping. Re-targeting mid-slide
@@ -4413,12 +4761,7 @@ function endDrag(){
     if(d.pid.indexOf("quick")===0)openQuickEditor(+d.pid.slice(5));
     return;
   }
-  layout=[0,1,2,3].map(function(g){
-    var wall=document.querySelector('#wall .wall[data-wall="'+g+'"]');
-    return Array.prototype.map.call(
-      wall.querySelectorAll(":scope > .panel"),
-      function(el){return el.getAttribute("data-pid")});
-  });
+  homeBlocks=readBlocksFromDOM();
   saveState();
   if(reducedMotion.matches||!d.clone.animate){
     d.clone.remove();renderHome();panelBell(d.pid,1);return;
@@ -4452,9 +4795,124 @@ function finishDrop(){
   if(!dropping)return;
   var d=dropping;dropping=null;
   if(d.fallback)clearTimeout(d.fallback);
-  if(d.bellTimer){clearTimeout(d.bellTimer);panelBell(d.pid,1)}
+  if(d.bellTimer){clearTimeout(d.bellTimer);if(d.pid)panelBell(d.pid,1)}
   if(d.clone)d.clone.remove();
   renderHome();
+}
+
+/* drag a section bar anywhere: between blocks, or into a wall
+   between panel rows (the wall splits around it). A plain tap
+   opens the rename sheet instead. */
+function moveBarDrag(e){
+  bdrag.lx=e.clientX;bdrag.ly=e.clientY;
+  if(!bdrag.active){
+    if(Math.hypot(e.clientX-bdrag.x0,e.clientY-bdrag.y0)<9)return;
+    var r=bdrag.bar.getBoundingClientRect();
+    bdrag.dx=e.clientX-r.left;bdrag.dy=e.clientY-r.top;
+    var clone=bdrag.bar.cloneNode(true);
+    clone.classList.add("dragclone");
+    clone.style.width=r.width+"px";clone.style.height=r.height+"px";
+    clone.style.left=r.left+"px";clone.style.top=r.top+"px";
+    document.body.appendChild(clone);
+    bdrag.clone=clone;bdrag.active=true;
+    bdrag.bar.classList.add("placeholder");
+    vibrate(8);
+    bdrag.raf=requestAnimationFrame(autoScroll);
+  }
+  bdrag.clone.style.left=(e.clientX-bdrag.dx)+"px";
+  bdrag.clone.style.top=(e.clientY-bdrag.dy)+"px";
+  updateBarDrop(e.clientX,e.clientY);
+}
+function placeBar(ref){
+  /* ref = the #wall child the bar should sit before (null = end) */
+  var bar=bdrag.bar,wall=$("#wall");
+  if(bar.nextSibling===ref)return;
+  flipPanels(function(){wall.insertBefore(bar,ref)});
+}
+function updateBarDrop(x,y){
+  var el=document.elementFromPoint(x,y);
+  if(!el||!el.closest("#wall"))return;
+  var bar=bdrag.bar;
+  var overBar=el.closest("#wall .secbar");
+  if(overBar===bar)return;
+  var wall=el.closest("#wall .wall");
+  if(wall){
+    var panels=Array.prototype.slice.call(
+      wall.querySelectorAll(":scope > .panel"));
+    if(!panels.length){
+      var wr=wall.getBoundingClientRect();
+      placeBar(y<wr.top+wr.height/2?wall:wall.nextSibling);
+      return;
+    }
+    /* insertion lines: above the first row, between rows, below
+       the last; the nearest line to the finger wins */
+    var tops=[];
+    panels.forEach(function(pn){
+      var t=pn.getBoundingClientRect().top;
+      if(!tops.some(function(u){return Math.abs(u-t)<4}))tops.push(t);
+    });
+    tops.sort(function(a,b){return a-b});
+    var wallRect=wall.getBoundingClientRect();
+    var lines=tops.concat([wallRect.bottom]);
+    var best=0,bestDist=1e9;
+    lines.forEach(function(line,i){
+      var d=Math.abs(y-line);
+      if(d<bestDist){bestDist=d;best=i}
+    });
+    if(best===0){placeBar(wall);return}
+    if(best===lines.length-1){placeBar(wall.nextSibling);return}
+    var splitAt=panels.findIndex(function(pn){
+      return Math.abs(pn.getBoundingClientRect().top-tops[best])<4});
+    if(splitAt<=0){placeBar(wall);return}
+    /* already sitting exactly at this split: leave it */
+    if(bar.nextSibling===wall&&splitAt===0)return;
+    if(bar.previousSibling===wall&&splitAt===panels.length)return;
+    flipPanels(function(){
+      var frag=document.createElement("div");
+      frag.className="wall noanim";
+      frag.setAttribute("data-wall","");
+      panels.slice(splitAt).forEach(function(pn){frag.appendChild(pn)});
+      wall.parentNode.insertBefore(frag,wall.nextSibling);
+      wall.parentNode.insertBefore(bar,frag);
+    });
+    return;
+  }
+  var block=el.closest("#wall > *");
+  if(!block||block===bar)return;
+  if(block.getAttribute("data-block")==="overdue")
+    block=$("#wall .todopanel")||block;
+  var r=block.getBoundingClientRect();
+  var after=y>r.top+r.height/2;
+  if(block.getAttribute("data-block")==="todos"&&after){
+    var od=$('#wall [data-block="overdue"]');
+    placeBar(od?od.nextSibling:block.nextSibling);
+  }else placeBar(after?block.nextSibling:block);
+}
+function endBarDrag(){
+  var d=bdrag;bdrag=null;
+  if(d.raf)cancelAnimationFrame(d.raf);
+  if(!d.active){openBarSheet(d.id);return} /* tap = rename */
+  homeBlocks=readBlocksFromDOM();
+  saveState();
+  if(reducedMotion.matches||!d.clone.animate){
+    d.clone.remove();renderHome();vibrate(6);return;
+  }
+  var target=d.bar.getBoundingClientRect();
+  var cr=d.clone.getBoundingClientRect();
+  var dx=target.left-cr.left,dy=target.top-cr.top;
+  var dur=Math.max(240,Math.min(400,220+Math.hypot(dx,dy)*0.35));
+  d.bar.classList.add("landing");
+  dropping=d;
+  var at="translate("+dx+"px,"+dy+"px) ";
+  var anim=d.clone.animate([
+    {transform:"translate(0px,0px) scale(1.03) rotate(.6deg)",offset:0},
+    {transform:at+"scale(1) rotate(0deg)",offset:.62},
+    {transform:at+"scale(.985) rotate(0deg)",offset:.8},
+    {transform:at+"scale(1) rotate(0deg)",offset:1}
+  ],{duration:dur,easing:"cubic-bezier(.22,1,.36,1)",fill:"forwards"});
+  d.fallback=setTimeout(finishDrop,dur+120);
+  anim.onfinish=finishDrop;
+  vibrate(6);
 }
 
 /* drag the corner to resize; tap it to cycle sizes */
@@ -4511,7 +4969,8 @@ function exportBackup(){
   backupSnoozeUntil=0;
   var data={version:1,exportedAt:new Date(lastBackupAt).toISOString(),
     entries:entries,seq:seq,theme:theme,sndOn:sndOn,listMode:listMode,
-    layout:layout,panelSize:panelSize,quick:QUICK,budget:BUDGET,
+    layout:derivedLayout(),homeBlocks:homeBlocks,
+    panelSize:panelSize,quick:QUICK,budget:BUDGET,
     repeatSkips:repeatSkips,
     lastBackupAt:lastBackupAt,lastChangeAt:lastChangeAt};
   var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
@@ -4540,13 +4999,16 @@ $("#importFile").addEventListener("change",function(ev){
       var impTheme=cleanTheme(data.theme);
       if(impTheme){theme=impTheme;applyTheme();renderThemes()}
       if(typeof data.sndOn==="boolean")sndOn=data.sndOn;
-      var impLayout=cleanLayout(data.layout);
-      if(impLayout)layout=impLayout.layout;
+      var impBlocks=cleanBlocks(data.homeBlocks);
+      var impLayout=impBlocks?null:cleanLayout(data.layout);
+      if(impBlocks)homeBlocks=impBlocks;
+      else if(impLayout)homeBlocks=defaultBlocks(impLayout.layout);
       if(data.panelSize)Object.keys(panelSize).forEach(function(pid){
         if(allowedSizes(pid).indexOf(data.panelSize[pid])!==-1)
           panelSize[pid]=data.panelSize[pid];
       });
-      if(impLayout&&impLayout.migrated)migrateSizes(data.panelSize);
+      if(impLayout&&impLayout.migrated)
+        migrateSizes(data.panelSize,impLayout.layout);
       listMode=!!data.listMode;
       var impQuick=cleanQuick(data.quick);
       if(impQuick)QUICK=impQuick;
