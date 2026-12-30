@@ -11,104 +11,142 @@
 <link rel="icon" type="image/png" href="dashboard-icon.png">
 <title>屋企儀表板</title>
 <style>
-  /* v2: 拆走 Tailwind CDN，全部手寫 CSS — 舊 iPad 零依賴、斷網都唔會冧版 */
+  /* v8: iida panel 牆風（跟 LifeLog 主頁同一套語言）— panel 貼牆、3px 凹槽 seam、置中 section bar；
+     全部手寫 CSS、零依賴，避開舊 Safari 唔支援嘅 :has/container/dvh。功能同 JS 同 v7 一模一樣。 */
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
-    background: #000; color: #fff; overflow: hidden;
+    background: #111; color: #fff; overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
-    display: flex; flex-direction: column; padding: 16px;
+    display: flex; flex-direction: column;
   }
-  header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #262626; margin-bottom: 16px; flex: none; }
-  header .brand { font-size: 20px; font-weight: 900; letter-spacing: 4px; margin: 0; }
-  header .brand .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #34d399; margin-right: 10px; vertical-align: middle; }
-  .btn { background: #111; color: #d4d4d8; border: 1px solid #3f3f46; border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 700; cursor: pointer; }
-  .btn.solid { background: #f4f4f5; color: #000; border-color: #f4f4f5; }
-  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 5fr 7fr; gap: 16px; }
-  .col { display: grid; gap: 16px; min-height: 0; }
+  /* 頂 section bar：置中標題，掣放右邊 */
+  header {
+    flex: none; position: relative; display: flex; align-items: center; justify-content: center;
+    min-height: 54px; padding: 8px 14px;
+    background: linear-gradient(180deg, #2b2b2e, #1b1b1d);
+    border-bottom: 3px solid #000; box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  header .brand { font-size: 19px; font-weight: 900; letter-spacing: 6px; margin: 0; }
+  header .brand .dot { display: inline-block; width: 10px; height: 10px; background: #e03131; margin-right: 12px; vertical-align: middle; }
+  header .ver { position: absolute; left: 14px; font-size: 12px; font-weight: 700; color: #8e8e93; letter-spacing: 1px; }
+  header .tools { position: absolute; right: 14px; }
+  .btn { background: #2c2c2e; color: #e5e5ea; border: 1px solid #48484a; border-radius: 4px; padding: 8px 14px; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.10); }
+  .btn:active { background: #3a3a3c; }
+  .btn.solid { background: #f2f2f7; color: #000; border-color: #f2f2f7; }
+  /* panel 牆：格貼格，靠 3px 黑 seam 分隔，唔再係浮起嘅圓角卡 */
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 5fr 7fr; gap: 3px; background: #000; }
+  .col { display: grid; gap: 3px; min-height: 0; background: #000; }
   .col.left { grid-template-rows: 1.05fr 0.95fr; }
   .col.right { grid-template-rows: 0.95fr 1.05fr; }
-  .tile { background: #0a0a0a; border: 1px solid #262626; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-  .tile-label { font-size: 15px; font-weight: 600; letter-spacing: .5px; color: #a1a1aa; display: flex; justify-content: space-between; }
+  .tile {
+    display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 0 22px 20px;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, rgba(0,0,0,0) 1px 3px),
+      linear-gradient(180deg, #232325, #171718);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 -1px 0 rgba(0,0,0,.6);
+  }
+  /* 每格頂嘅 section bar：標題置中，右邊細字／掣 */
+  .tile-label {
+    position: relative; flex: none; display: flex; align-items: center; justify-content: center;
+    min-height: 44px; margin: 0 -22px 6px; padding: 6px 14px;
+    background: linear-gradient(180deg, #2e2e30, #202022);
+    border-bottom: 3px solid #000; box-shadow: inset 0 1px 0 rgba(255,255,255,.09);
+    font-size: 15px; font-weight: 800; letter-spacing: 3px; color: #e5e5ea;
+  }
+  .tile-label .side { position: absolute; right: 14px; letter-spacing: 0; font-weight: 700; color: #aeaeb2; font-size: 13px; display: flex; align-items: center; }
+  .tile-label .badge {
+    position: absolute; right: 14px; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px;
+    background: #0a84ff; color: #fff; font-size: 14px; font-weight: 900; letter-spacing: 0;
+    display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+  }
   /* 時鐘 */
   #clockTime { font-size: clamp(60px, 11.5vw, 128px); font-weight: 900; letter-spacing: -2px; line-height: 1; text-align: center; margin: auto 0; font-variant-numeric: tabular-nums; }
-  #clockDate { font-size: 20px; font-weight: 700; color: #d4d4d8; text-align: center; }
-  #expiryLine { display: none; margin-top: 14px; border-top: 1px solid #262626; padding-top: 12px; font-size: 16px; font-weight: 800; color: #fbbf24; cursor: pointer; }
-  #expiryLine.expired { color: #f87171; }
+  #clockDate { font-size: 20px; font-weight: 700; color: #d1d1d6; text-align: center; }
+  #expiryLine { display: none; margin-top: 14px; border-top: 3px solid #000; box-shadow: inset 0 1px 0 rgba(255,255,255,.07); padding-top: 12px; font-size: 16px; font-weight: 800; color: #ffd60a; cursor: pointer; }
+  #expiryLine.expired { color: #ff453a; }
   /* 天氣 */
   .weather-main { display: flex; align-items: baseline; margin: auto 0; }
   #weatherTemp { font-size: clamp(52px, 9vw, 96px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
-  .weather-unit { font-size: 20px; font-weight: 700; color: #a1a1aa; margin-left: 8px; }
-  #weatherDesc { font-size: 20px; font-weight: 800; color: #e4e4e7; margin-left: auto; text-align: right; }
-  .weather-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 1px solid #262626; padding-top: 14px; }
-  .weather-sub .k { font-size: 13px; font-weight: 700; color: #9c9ca5; }
+  .weather-unit { font-size: 20px; font-weight: 700; color: #aeaeb2; margin-left: 8px; }
+  #weatherDesc { font-size: 20px; font-weight: 800; color: #e5e5ea; margin-left: auto; text-align: right; }
+  .weather-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #000; margin: 0 -22px -20px; }
+  .weather-sub > div { background: linear-gradient(180deg, #202022, #19191a); padding: 12px 22px 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .weather-sub .k { font-size: 13px; font-weight: 700; color: #98989f; }
   .weather-sub .v { font-size: 20px; font-weight: 900; margin-top: 2px; }
-  #weatherWarning.warn { color: #f87171; }
+  #weatherWarning.warn { color: #ff453a; }
   /* ETA */
-  .eta-row { display: flex; align-items: center; padding: 9px 2px; border-bottom: 1px solid #1c1c1e; }
+  .eta-row { display: flex; align-items: center; padding: 9px 2px; border-bottom: 1px solid rgba(255,255,255,.08); }
   .eta-row:last-child { border-bottom: none; }
   .eta-route { font-size: 32px; font-weight: 900; width: 132px; flex: none; font-variant-numeric: tabular-nums; }
-  .eta-route small { display: block; font-size: 13px; font-weight: 700; color: #9c9ca5; letter-spacing: .5px; }
+  .eta-route small { display: block; font-size: 13px; font-weight: 700; color: #98989f; letter-spacing: .5px; }
   .eta-stop { flex: 1; min-width: 0; }
   .eta-stop .name { font-size: 20px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .eta-stop .dest { font-size: 14px; font-weight: 600; color: #a1a1aa; margin-top: 2px; }
+  .eta-stop .dest { font-size: 14px; font-weight: 600; color: #aeaeb2; margin-top: 2px; }
   .eta-mins { text-align: right; }
   .eta-mins .big { font-size: 40px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
-  .eta-mins .big small { font-size: 16px; font-weight: 700; color: #a1a1aa; }
-  .eta-mins .next { font-size: 13px; font-weight: 600; color: #9c9ca5; margin-top: 4px; }
-  .eta-mins.soon .big { color: #fbbf24; }
-  .eta-empty { color: #52525b; font-size: 20px; font-weight: 700; text-align: center; margin: auto; }
+  .eta-mins .big small { font-size: 16px; font-weight: 700; color: #aeaeb2; }
+  .eta-mins .next { font-size: 13px; font-weight: 600; color: #98989f; margin-top: 4px; }
+  .eta-mins.soon .big { color: #ffd60a; }
+  .eta-empty { color: #636366; font-size: 20px; font-weight: 700; text-align: center; margin: auto; }
   /* 屋企提示 */
-  .note-item { display: flex; align-items: center; padding: 13px 2px; border-bottom: 1px solid #1c1c1e; font-size: 24px; font-weight: 700; }
+  .note-item { display: flex; align-items: center; padding: 13px 2px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 24px; font-weight: 700; }
   .note-item:last-child { border-bottom: none; }
-  .note-item input { width: 28px; height: 28px; margin-right: 14px; accent-color: #f4f4f5; flex: none; }
-  .note-item.done span { color: #52525b; text-decoration: line-through; }
-  .note-item .when { margin-left: auto; font-size: 15px; color: #9c9ca5; font-weight: 600; flex: none; padding-left: 10px; }
+  .note-item input { width: 28px; height: 28px; margin-right: 14px; accent-color: #f2f2f7; flex: none; }
+  .note-item.done span { color: #636366; text-decoration: line-through; }
+  .note-item .when { margin-left: auto; font-size: 15px; color: #98989f; font-weight: 600; flex: none; padding-left: 10px; }
   #notesList { display: flex; flex-direction: column; flex: 1; }
   #notesList.few { justify-content: space-evenly; }
   #notesList.few .note-item { font-size: 30px; padding-top: 18px; padding-bottom: 18px; border-bottom: none; }
   #notesList.few .note-item input { width: 34px; height: 34px; }
-  /* 彈窗 */
-  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 60; align-items: center; justify-content: center; padding: 24px; }
+  /* 彈窗：跟 panel 一樣直角 */
+  .modal { display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0,0,0,0.88); z-index: 60; align-items: center; justify-content: center; padding: 24px; }
   .modal.open { display: flex; }
-  .modal-box { background: #0a0a0a; border: 1px solid #3f3f46; border-radius: 16px; padding: 24px; width: 100%; max-width: 560px; max-height: 86%; display: flex; flex-direction: column; overflow-y: auto; }
+  .modal-box { background: linear-gradient(180deg, #232325, #171718); border: 3px solid #000; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); padding: 24px; width: 100%; max-width: 560px; max-height: 86%; display: flex; flex-direction: column; overflow-y: auto; }
   .modal-box h3 { font-size: 21px; font-weight: 900; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
-  .modal-box h3 button { background: none; border: none; color: #a1a1aa; font-size: 28px; cursor: pointer; }
-  .modal-form { display: flex; gap: 10px; margin-bottom: 14px; }
-  .modal-form input[type="text"], .modal-form input[type="date"] { flex: 1; background: #000; border: 1px solid #3f3f46; border-radius: 10px; padding: 11px 13px; color: #fff; font-size: 16px; font-weight: 700; min-width: 0; }
-  .modal-form select { flex: 1; background: #000; border: 1px solid #3f3f46; border-radius: 10px; padding: 11px 13px; color: #fff; font-size: 16px; font-weight: 700; min-width: 0; }
+  .modal-box h3 button { background: none; border: none; color: #aeaeb2; font-size: 28px; cursor: pointer; }
+  .modal-form { display: flex; margin-bottom: 14px; }
+  .modal-form > * + * { margin-left: 10px; }
+  .modal-form input[type="text"], .modal-form input[type="date"] { flex: 1; background: #000; border: 1px solid #48484a; border-radius: 4px; padding: 11px 13px; color: #fff; font-size: 16px; font-weight: 700; min-width: 0; }
+  .modal-form select { flex: 1; background: #000; border: 1px solid #48484a; border-radius: 4px; padding: 11px 13px; color: #fff; font-size: 16px; font-weight: 700; min-width: 0; }
   .modal-form select:disabled { opacity: 0.45; }
-  /* v4：巴士方向／車站改㩒得清單（舊 iPad 原生 select 開唔到） */
-  .pick-label { font-size: 13px; font-weight: 700; letter-spacing: .5px; color: #9c9ca5; margin-bottom: 8px; }
+  .pick-label { font-size: 13px; font-weight: 700; letter-spacing: .5px; color: #98989f; margin-bottom: 8px; }
   .pick-list { margin-bottom: 14px; }
   .pick-list.scroll { max-height: 190px; overflow-y: auto; }
-  .pick-row { background: #111; border: 1px solid #262626; border-radius: 10px; padding: 13px 14px; margin-bottom: 8px; font-size: 17px; font-weight: 700; cursor: pointer; }
-  .pick-row.sel { background: #f4f4f5; color: #000; border-color: #f4f4f5; }
-  .pick-row .sub { display: block; font-size: 13px; font-weight: 600; color: #a1a1aa; margin-top: 2px; }
-  .pick-row.sel .sub { color: #3f3f46; }
-  .pick-row.hint { color: #52525b; cursor: default; }
-  .seg { display: flex; gap: 10px; margin-bottom: 14px; }
+  .pick-row { background: #2c2c2e; border: 1px solid #3a3a3c; border-radius: 4px; padding: 13px 14px; margin-bottom: 8px; font-size: 17px; font-weight: 700; cursor: pointer; }
+  .pick-row.sel { background: #f2f2f7; color: #000; border-color: #f2f2f7; }
+  .pick-row .sub { display: block; font-size: 13px; font-weight: 600; color: #aeaeb2; margin-top: 2px; }
+  .pick-row.sel .sub { color: #48484a; }
+  .pick-row.hint { color: #636366; cursor: default; }
+  .seg { display: flex; margin-bottom: 14px; }
+  .seg > * + * { margin-left: 10px; }
   .seg .btn { flex: 1; padding: 10px; }
   .modal-list { overflow-y: auto; min-height: 0; }
-  .modal-list .row { display: flex; align-items: center; justify-content: space-between; background: #111; border: 1px solid #262626; border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; font-size: 16px; font-weight: 700; }
-  .modal-list .row .sub { font-size: 13px; color: #fbbf24; font-weight: 700; margin-top: 2px; }
-  .del { background: none; border: 1px solid #3f3f46; color: #f87171; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 800; cursor: pointer; flex: none; margin-left: 10px; }
+  .modal-list .row { display: flex; align-items: center; justify-content: space-between; background: #2c2c2e; border: 1px solid #3a3a3c; border-radius: 4px; padding: 12px 14px; margin-bottom: 8px; font-size: 16px; font-weight: 700; }
+  .modal-list .row .sub { font-size: 13px; color: #ffd60a; font-weight: 700; margin-top: 2px; }
+  .del { background: none; border: 1px solid #48484a; color: #ff453a; border-radius: 4px; padding: 6px 12px; font-size: 13px; font-weight: 800; cursor: pointer; flex: none; margin-left: 10px; }
   /* 夜間 */
-  #nightOverlay { display: none; position: fixed; inset: 0; background: #000; z-index: 50; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+  #nightOverlay { display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #000; z-index: 50; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
   #nightOverlay.on { display: flex; }
-  #nightClock { font-size: 130px; font-weight: 900; color: #3f3f46; line-height: 1; font-variant-numeric: tabular-nums; }
-  #nightDate { font-size: 20px; font-weight: 700; color: #27272a; margin-top: 14px; }
+  #nightClock { font-size: 130px; font-weight: 900; color: #3a3a3c; line-height: 1; font-variant-numeric: tabular-nums; }
+  #nightDate { font-size: 20px; font-weight: 700; color: #2c2c2e; margin-top: 14px; }
   @media (max-width: 700px) {
     .eta-mins .big { font-size: 34px; }
+  }
+  /* 直向（iPad 打直放）：兩欄變一欄，四格直排 */
+  @media (orientation: portrait) {
+    main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
   }
 </style>
 </head>
 <body>
 
 <header>
+  <span class="ver">v8 · iida</span>
   <h1 class="brand"><span class="dot"></span>屋企</h1>
-  <div>
+  <div class="tools">
     <button class="btn" id="nightToggleBtn" onclick="toggleNightAuto()">夜間：自動</button>
     <button class="btn solid" onclick="requestFullscreenApp()">全螢幕</button>
   </div>
@@ -117,14 +155,14 @@
 <main>
   <div class="col left">
     <section class="tile">
-      <div class="tile-label"><span>時間</span><span id="liveSeconds">00</span></div>
+      <div class="tile-label"><span>時間</span><span class="badge" id="liveSeconds">00</span></div>
       <div id="clockTime">00:00</div>
       <div id="clockDate">—</div>
       <div id="expiryLine" onclick="openInventoryModal()"></div>
     </section>
 
     <section class="tile">
-      <div class="tile-label"><span>天氣</span><span id="weatherUpdated"></span></div>
+      <div class="tile-label"><span>天氣</span><span class="side" id="weatherUpdated"></span></div>
       <div class="weather-main">
         <div id="weatherTemp">--°</div><div class="weather-unit">°C</div>
         <div id="weatherDesc">載入中</div>
@@ -138,12 +176,12 @@
 
   <div class="col right">
     <section class="tile">
-      <div class="tile-label"><span>交通</span><span><span style="margin-right:10px; font-size:13px; color:#9c9ca5;">每 30 秒更新</span><button class="btn" style="padding:4px 12px; font-size:13px;" onclick="openRoutesModal()">設定路線</button></span></div>
+      <div class="tile-label"><span>交通</span><span class="side"><span style="margin-right:10px;">每 30 秒更新</span><button class="btn" style="padding:4px 12px; font-size:13px;" onclick="openRoutesModal()">設定路線</button></span></div>
       <div id="etaList" style="margin: auto 0;"></div>
     </section>
 
     <section class="tile">
-      <div class="tile-label"><span>屋企提示</span><button class="btn" style="padding:4px 12px; font-size:13px;" onclick="openNotesModal()">＋ 新增</button></div>
+      <div class="tile-label"><span>屋企提示</span><span class="side"><button class="btn" style="padding:4px 12px; font-size:13px;" onclick="openNotesModal()">＋ 新增</button></span></div>
       <div id="notesList" style="margin-top: 6px; overflow-y: auto; min-height: 0;"></div>
     </section>
   </div>
