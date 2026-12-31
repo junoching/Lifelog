@@ -2227,8 +2227,10 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
 @media(prefers-reduced-motion:reduce){.switch,.switch i{transition:none}}
 
 /* ---------- desktop / iPad two-column home ----------
-   Width, not device, decides: below 900px the phone layout is
-   untouched (single column, rail hidden). At 900px and up the
+   Width, not device, decides: below 640px the phone layout is
+   untouched (single column, rail hidden); 640-899px is the
+   compact 50/50 tier further down (foldable / iPad portrait).
+   At 900px and up the
    home view becomes two columns — today on the left (panel wall
    or 極簡 today list), overview + a rail on the right carrying
    the month calendar, Inbox and weather/stats summary, so the
@@ -2415,6 +2417,149 @@ html[data-kind="minimal"] .rail-card .budgetbar i{background:var(--purple)}
 html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
 .rail-sum{padding-bottom:6px}
 
+/* ---------- compact two-column home: 640–899px ----------
+   The middle tier, sized for a foldable opened up (iPhone Duo
+   inner screen portrait is 669px, fold dead centre) and iPad
+   portrait. Same two columns as desktop — today left, overview
+   + rail right — but split exactly 50/50 with only the --seam
+   groove between them, so the seam lands on the fold and no
+   panel or card ever crosses it. The shell runs full-bleed
+   (no centred cap, no floating-card margin) so the halves stay
+   as wide as the screen allows, and type / panel density step
+   down one notch from desktop so a ~333px column does not feel
+   squeezed. Below 640px the phone layout is untouched; at
+   900px and up the 55/45 desktop tier above takes over. */
+@media(min-width:640px) and (max-width:899px){
+  .shell{max-width:none}
+  html[data-kind="minimal"] .shell{max-width:none;margin:0;border-radius:0;
+    box-shadow:none;overflow:clip;
+    min-height:calc(100dvh - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html[data-kind] #view-home.on{display:grid;align-items:start;align-content:start;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto 1fr;column-gap:var(--seam);
+    grid-template-areas:"main strip" "main rail"}
+  .home-main{grid-area:main;align-self:stretch;container-type:inline-size}
+  #freshStrip{grid-area:strip;min-width:0}
+  .desk-rail{grid-area:rail;display:flex;flex-direction:column;gap:var(--seam);
+    align-self:stretch;min-height:0}
+  .desk-rail>.rail-card:last-child{flex:1}
+  html:not([data-kind="minimal"]) .desk-rail{margin-top:var(--seam)}
+  /* panel rows track the half-width column, capped lower than
+     desktop; spare height is shared across walls like desktop */
+  .wall{flex:1 1 auto;
+    grid-auto-rows:minmax(min(calc((100cqw - var(--seam)*3)/4),108px),1fr)}
+  .wall[data-wall="0"]{flex-grow:2}
+  .wall[data-wall="2"]{flex-grow:.85}
+  #wall .wall:last-child{flex:1 1 auto;
+    grid-auto-rows:minmax(min(calc((100cqw - var(--seam)*3)/4),108px),1fr)}
+  body.editing .wall{min-height:calc((100cqw - var(--seam)*3)/4)}
+  /* rail carries the month calendar, as on desktop */
+  body:not(.editing) .panel[data-pid="cal"],
+  body:not(.editing) .secbar.cal-sec{display:none}
+  body:not(.editing) .wall:not(:has(> .panel:not([data-pid="cal"]))){
+    display:none}
+  body:not(.editing) .wall[data-wall="2"]:has(> .panel:nth-child(3):last-child){
+    grid-template-columns:repeat(3,1fr);
+    grid-auto-rows:minmax(96px,1fr)}
+  body:not(.editing) .wall[data-wall="2"]:has(> .panel:nth-child(3):last-child)
+    > .panel{grid-column:span 1;grid-row:span 1}
+  /* 擬物 density: one notch down from the phone wall, not up
+     like desktop — the column is phone-width, just paired */
+  .secbar{height:40px}
+  .secbar .t{font-size:15px;letter-spacing:.26em;text-indent:.26em}
+  .icopanel .pin{padding:10px 2px 2px;gap:3px}
+  .icopanel .icowrap svg.obj{width:46px;height:46px}
+  body:not(.editing) .wall[data-wall="2"] .icowrap svg.obj{
+    width:42px;height:42px}
+  .icopanel .lab{font-size:13px}
+  .icopanel .sub{font-size:11px}
+  .icopanel[data-size="2x2"] .obj{width:60px;height:60px}
+  .icopanel[data-size="2x2"] .lab{font-size:15px}
+  .clockpanel .pin{padding:12px 8px 6px}
+  .clockpanel .pin>svg.obj{width:60px;height:60px}
+  .clockpanel .digital{font-size:38px}
+  .clockpanel .place{font-size:12px}
+  .clockpanel .dmeta{font-size:12.5px}
+  .clockpanel .dsub{font-size:11.5px}
+  .clockpanel[data-size="4x2"] .obj{width:64px;height:64px}
+  .clockpanel[data-size="4x2"] .digital{font-size:42px}
+  .widepanel .pin{gap:9px;padding:8px 10px 10px}
+  .widepanel .pin>svg.obj{width:40px;height:40px}
+  .widepanel .wtext{font-size:13.5px}
+  .widepanel[data-size="4x2"] .obj{width:48px;height:48px}
+  .widepanel[data-size="4x2"] .wtext{font-size:14.5px}
+  .wtodo{min-height:48px;font-size:14.5px;padding:4px 12px}
+  .wtodo .box{width:28px;height:28px}
+  .genre button{min-height:72px;padding:14px 16px 10px;gap:13px}
+  .genre .g-t{font-size:19px}
+  .editbar{padding:8px 10px;gap:8px}
+  .editbar button{padding:0 8px;font-size:13.5px}
+  .backupbar{padding:11px 12px}
+  /* rail density */
+  .rail-head{padding:8px 12px}
+  .rail-title{font-size:14.5px}
+  .rail-act{min-height:34px;padding:0 12px;font-size:12.5px}
+  .rail-nav{width:34px;height:34px;font-size:18px}
+  .rcal{padding:6px 8px 2px}
+  .rcal-day{height:38px;font-size:14px;gap:2px}
+  .rcal-day .dn{min-width:27px;height:27px}
+  .rail-sel-lab{padding:5px 12px 2px;font-size:12.5px}
+  .rail-item{padding:7px 12px;min-height:42px}
+  .rail-item .t{font-size:14px}
+  .rail-empty{padding:8px 12px 10px;font-size:13.5px}
+  .rail-add{width:calc(100% - 20px);margin:4px 10px 10px;min-height:44px;
+    font-size:14px}
+  .rail-inbox{padding:2px 0 8px}
+  .rail-inbox-item{padding:5px 12px 7px}
+  .rail-inbox-top .t{font-size:14px}
+  .rail-keys button{min-height:36px;font-size:13px}
+  .rail-wx{flex-wrap:wrap;padding:10px 12px 4px;gap:8px 10px}
+  .rail-wx .fw-v{font-size:24px}
+  .rail-wx .fw-days{width:100%;justify-content:space-between;padding-top:2px}
+  .rail-stat{padding:7px 12px}
+  .rail-stat .v{font-size:16px}
+  .rail-card .budgetbar{margin:2px 12px 12px}
+  /* sub views: centred narrower than desktop, sheet unchanged */
+  section.sub{width:100%;max-width:600px;margin-left:auto;margin-right:auto}
+  #view-cal.sub{max-width:560px}
+  .sheet{max-width:560px}
+  /* 極簡： overview + rail in the right half, today in the left;
+     symmetric 14px insets keep the gutter centred on the fold */
+  html[data-kind="minimal"] .topbar{padding:calc(22px + env(safe-area-inset-top,0px)) 16px 2px}
+  html[data-kind="minimal"] .topbar .date{font-size:26px}
+  html[data-kind="minimal"] .topbar .demo{margin-top:10px}
+  html[data-kind="minimal"] #freshStrip{margin:16px 14px 0}
+  html[data-kind="minimal"] .fhead{margin:0 2px 10px}
+  html[data-kind="minimal"] .fhead h2{font-size:20px}
+  html[data-kind="minimal"] .fweather{flex-wrap:wrap;padding:12px 14px;
+    border-radius:20px;margin-bottom:10px}
+  html[data-kind="minimal"] .fweather .fw-v{font-size:26px}
+  html[data-kind="minimal"] .fweather .fw-days{width:100%;
+    justify-content:space-between;padding-top:2px}
+  html[data-kind="minimal"] .fgrid{gap:10px}
+  html[data-kind="minimal"] .fcell{min-height:92px;padding:13px 14px 12px;
+    border-radius:20px}
+  html[data-kind="minimal"] .fv{font-size:26px}
+  html[data-kind="minimal"] .fk{font-size:12.5px}
+  html[data-kind="minimal"] #freshHome{padding:2px 14px 36px}
+  html[data-kind="minimal"] #freshHome .seclabel{font-size:18px;
+    padding:22px 2px 10px}
+  html[data-kind="minimal"] #freshHome .row{min-height:60px;border-radius:18px}
+  html[data-kind="minimal"] .fnav{margin-top:14px}
+  html[data-kind="minimal"] .fnav button{min-height:46px}
+  html[data-kind="minimal"] .fnav .fadd{width:50px;height:50px;min-height:50px}
+  html[data-kind="minimal"] .fchip{min-height:46px;padding:0 15px;font-size:14px}
+  html[data-kind="minimal"] body.listmode #genre.on{padding:12px 14px 32px}
+  html[data-kind="minimal"] #genre button{min-height:64px;padding:14px 16px}
+  html[data-kind="minimal"] .desk-rail{gap:12px;padding:12px 14px 36px}
+  html[data-kind="minimal"] .rail-card{border-radius:20px}
+  html[data-kind="minimal"] .rail-head{padding:14px 16px 2px;gap:6px}
+  html[data-kind="minimal"] .rail-title{font-size:15.5px;white-space:nowrap}
+  html[data-kind="minimal"] .rail-act{padding:0 10px}
+  html[data-kind="minimal"] .backupbar{margin:14px 14px 0;padding:14px 16px}
+  html[data-kind="minimal"] section.sub{padding:0 16px 40px}
+}
+
 /* mouse hover: subtle lift/brighten, touch layouts unchanged */
 @media(hover:hover) and (pointer:fine){
   button.panel:hover{filter:brightness(1.07)}
@@ -2448,7 +2593,7 @@ html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · v48</span>
+    <span class="demo" id="saveState">本機保存 · v49</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
@@ -2741,7 +2886,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · v48":"未能本機保存 · v48";
+  if(el)el.textContent=storageOk?"本機保存 · v49":"未能本機保存 · v49";
 }
 
 /* ---------- little objects that sit on the material ---------- */
@@ -4190,7 +4335,7 @@ function renderFresh(){
 }
 
 /* ---------- desktop rail: calendar + Inbox + summary ----------
-   Rendered always, shown only at >=900px (CSS). Same entries and
+   Rendered always, shown only at >=640px (CSS). Same entries and
    shared calCursor/selDay as the calendar page, so selecting a
    day or scheduling from the rail is the same state everywhere;
    nothing extra is stored. */
