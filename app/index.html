@@ -727,7 +727,9 @@ html[data-kind="minimal"] .qslot .catkeys{margin-top:10px}
 .sheet input::placeholder{color:var(--ph)}
 .catkeys,.whenkeys,.repeatkeys{display:grid;gap:2px;padding:0 2px}
 .catkeys{grid-template-columns:repeat(4,1fr)}
-.whenkeys{grid-template-columns:repeat(3,1fr)}
+.whenkeys{grid-template-columns:1fr}
+.whenkeys button{display:flex;align-items:center;justify-content:center;gap:10px}
+.whenkeys .whenhint{font-size:11.5px;font-weight:500;letter-spacing:.02em;opacity:.75}
 .repeatkeys{grid-template-columns:repeat(4,1fr)}
 .catkeys button,.whenkeys button,.repeatkeys button{min-height:52px;color:var(--muted);
   font-size:14.5px;font-weight:700;letter-spacing:.1em;
@@ -2595,7 +2597,7 @@ html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · v50</span>
+    <span class="demo" id="saveState">本機保存 · v51</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
@@ -2750,7 +2752,7 @@ html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
     <button data-c="購物">購物</button><button data-c="其他">其他</button>
   </div>
   <div class="whenkeys" id="whenKeys" style="margin-top:2px">
-    <button data-w="today">今日</button><button data-w="tmr">明日</button><button data-w="inbox">未排期</button>
+    <button id="inboxToggle" aria-pressed="false">未排期<span class="whenhint">放入 Inbox，之後再排</span></button>
   </div>
   <div id="repeatWrap">
     <div class="repeatlab">重複<span>到期自動生成下一筆；刪除一筆只跳過該次，改為不重複才停止</span></div>
@@ -2759,7 +2761,7 @@ html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
       <button data-r="weekly">每週</button><button data-r="monthly">每月</button>
     </div>
   </div>
-  <div class="field"><input type="date" id="sheetDate"></div>
+  <div class="field" id="sheetDateField"><input type="date" id="sheetDate"></div>
   <div class="sh-actions">
     <button class="sh-cancel" id="sheetCancel">取消</button>
     <button class="sh-save" id="sheetSave">儲存</button>
@@ -2888,7 +2890,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · v50":"未能本機保存 · v50";
+  if(el)el.textContent=storageOk?"本機保存 · v51":"未能本機保存 · v51";
 }
 
 /* ---------- little objects that sit on the material ---------- */
@@ -3180,7 +3182,7 @@ function buttonNote(b){
   if(b.hasAttribute("data-fadd"))return PANEL_NOTE.plus;
   if(b.hasAttribute("data-toggle"))return PANEL_NOTE.todo;
   if(b.hasAttribute("data-edit"))return PANEL_NOTE.plus;
-  var attrs=["data-fquick","data-theme","data-c","data-w","data-r","data-f",
+  var attrs=["data-fquick","data-theme","data-c","data-r","data-f",
     "data-qpreset","data-qcat","data-qico"];
   for(var j=0;j<attrs.length;j++){
     var v=b.getAttribute(attrs[j]);
@@ -3305,7 +3307,7 @@ var view="home", listMode=!!(SAVED&&SAVED.listMode);
 var calCursor=new Date();calCursor.setDate(1);
 var selDay=key(new Date());
 var searchQ="",searchFilter="all";
-var sheetType="todo",sheetCat="餐飲",sheetWhen="today",sheetRepeat="none",editingId=null;
+var sheetType="todo",sheetCat="餐飲",sheetInbox=false,sheetRepeat="none",editingId=null;
 
 function byDate(k){return entries.filter(function(e){return e.date===k})}
 function inboxItems(){return entries.filter(function(e){return e.date===null})}
@@ -4024,17 +4026,21 @@ function syncSheet(){
     b.classList.toggle("on",b.getAttribute("data-t")===sheetType)});
   Array.prototype.forEach.call(document.querySelectorAll("#catKeys button"),function(b){
     b.classList.toggle("on",b.getAttribute("data-c")===sheetCat)});
-  Array.prototype.forEach.call(document.querySelectorAll("#whenKeys button"),function(b){
-    b.classList.toggle("on",b.getAttribute("data-w")===sheetWhen)});
+  if(sheetType!=="todo")sheetInbox=false;
+  $("#inboxToggle").classList.toggle("on",sheetInbox);
+  $("#inboxToggle").setAttribute("aria-pressed",sheetInbox?"true":"false");
   Array.prototype.forEach.call(document.querySelectorAll("#repeatKeys button"),function(b){
     b.classList.toggle("on",b.getAttribute("data-r")===sheetRepeat)});
   var isExp=sheetType==="expense";
   $("#amtField").classList.toggle("hidden",!isExp);
   $("#catKeys").classList.toggle("hidden",!isExp);
-  $("#whenKeys").classList.toggle("hidden",sheetType==="journal");
+  /* 未排期 is a todo-only toggle; the date field is the one
+     source of truth for every dated record */
+  $("#whenKeys").classList.toggle("hidden",sheetType!=="todo");
+  $("#sheetDateField").classList.toggle("hidden",sheetInbox);
   /* repeating needs a date: no repeat for journal / unscheduled */
   $("#repeatWrap").classList.toggle("hidden",
-    sheetType==="journal"||sheetWhen==="inbox");
+    sheetType==="journal"||sheetInbox);
   $("#sheetTitle").placeholder=
     sheetType==="todo"?"要做甚麼？":sheetType==="expense"?"支出項目，例如：午餐":"寫下今日的一句話";
 }
@@ -4044,13 +4050,8 @@ function openSheet(type,dateKey,preset){
   $("#sheetSave").textContent="儲存";
   $("#sheetDelete").classList.add("hidden");
   sheetType=type||"todo";
-  if(dateKey){
-    $("#sheetDate").value=dateKey;
-    sheetWhen=dateKey===key(new Date())?"today":
-      dateKey===key(addDays(new Date(),1))?"tmr":"today";
-  }else{
-    $("#sheetDate").value=key(new Date());sheetWhen="today";
-  }
+  sheetInbox=false;
+  $("#sheetDate").value=dateKey||key(new Date());
   $("#sheetTitle").value=preset&&preset.title?preset.title:"";
   $("#sheetAmount").value=preset&&preset.amount?preset.amount:"";
   if(preset&&preset.cat)sheetCat=preset.cat;
@@ -4079,8 +4080,7 @@ function openEditSheet(id){
   $("#sheetTitle").value=e.title;
   $("#sheetAmount").value=e.amount||"";
   $("#sheetDate").value=e.date||key(new Date());
-  sheetWhen=!e.date?"inbox":
-    e.date===key(addDays(new Date(),1))?"tmr":"today";
+  sheetInbox=sheetType==="todo"&&!e.date;
   syncSheet();
   $("#scrim").classList.add("on");$("#sheet").classList.add("on");
   setTimeout(function(){
@@ -4100,10 +4100,8 @@ function closeSheet(){
 function saveSheet(){
   var title=$("#sheetTitle").value.trim();
   if(!title){toast("先寫下內容");$("#sheetTitle").focus();return}
-  var date=null;
-  if(sheetType==="journal")date=$("#sheetDate").value||key(new Date());
-  else if(sheetWhen==="today")date=$("#sheetDate").value||key(new Date());
-  else if(sheetWhen==="tmr")date=key(addDays(new Date(),1));
+  var date=(sheetType==="todo"&&sheetInbox)?null:
+    ($("#sheetDate").value||key(new Date()));
   var amount=0;
   if(sheetType==="expense"){
     amount=Math.max(0,parseFloat($("#sheetAmount").value)||0);
@@ -4875,20 +4873,20 @@ Array.prototype.forEach.call(document.querySelectorAll("#filterKeys button"),fun
   };
 });
 Array.prototype.forEach.call(document.querySelectorAll("#typeKeys button"),function(b){
-  b.onclick=function(){sheetType=b.getAttribute("data-t");syncSheet()}});
-Array.prototype.forEach.call(document.querySelectorAll("#catKeys button"),function(b){
-  b.onclick=function(){sheetCat=b.getAttribute("data-c");syncSheet()}});
-Array.prototype.forEach.call(document.querySelectorAll("#whenKeys button"),function(b){
   b.onclick=function(){
-    sheetWhen=b.getAttribute("data-w");
-    if(sheetWhen==="today")$("#sheetDate").value=key(new Date());
-    if(sheetWhen==="tmr")$("#sheetDate").value=key(addDays(new Date(),1));
+    sheetType=b.getAttribute("data-t");
+    if(sheetType!=="todo")sheetInbox=false;
     syncSheet();
   }});
+Array.prototype.forEach.call(document.querySelectorAll("#catKeys button"),function(b){
+  b.onclick=function(){sheetCat=b.getAttribute("data-c");syncSheet()}});
+$("#inboxToggle").onclick=function(){
+  sheetInbox=!sheetInbox;
+  if(!sheetInbox&&!$("#sheetDate").value)$("#sheetDate").value=key(new Date());
+  syncSheet();
+};
 Array.prototype.forEach.call(document.querySelectorAll("#repeatKeys button"),function(b){
   b.onclick=function(){sheetRepeat=b.getAttribute("data-r");syncSheet()}});
-$("#sheetDate").addEventListener("change",function(){
-  if(sheetWhen==="inbox")sheetWhen="today";syncSheet()});
 $("#sheetSave").onclick=saveSheet;
 $("#sheetCancel").onclick=closeSheet;
 $("#sheetX").onclick=closeSheet;
