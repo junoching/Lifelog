@@ -2228,9 +2228,9 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
 
 /* ---------- desktop / iPad two-column home ----------
    Width, not device, decides: below 640px the phone layout is
-   untouched (single column, rail hidden); 640-899px is the
-   compact 50/50 tier further down (foldable / iPad portrait).
-   At 900px and up the
+   untouched (single column, rail hidden); 640-1023px is the
+   compact 50/50 tier further down (foldable opened either way
+   round / iPad portrait). At 1024px and up the
    home view becomes two columns — today on the left (panel wall
    or 極簡 today list), overview + a rail on the right carrying
    the month calendar, Inbox and weather/stats summary, so the
@@ -2238,7 +2238,7 @@ html[data-theme="teenage"] #genre .g-n{background:var(--ink);color:var(--bg)}
    centred at a readable width instead of stretching. */
 .home-main{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
 .desk-rail{display:none}
-@media(min-width:900px){
+@media(min-width:1024px){
   .shell{max-width:1080px}
   html[data-kind="minimal"] .shell{max-width:1080px;overflow:clip}
   /* balanced columns (55/45) with the same --seam groove between
@@ -2417,10 +2417,10 @@ html[data-kind="minimal"] .rail-card .budgetbar i{background:var(--purple)}
 html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
 .rail-sum{padding-bottom:6px}
 
-/* ---------- compact two-column home: 640–899px ----------
+/* ---------- compact two-column home: 640–1023px ----------
    The middle tier, sized for a foldable opened up (iPhone Duo
-   inner screen portrait is 669px, fold dead centre) and iPad
-   portrait. Same two columns as desktop — today left, overview
+   inner screen is 669px portrait / 951px landscape, fold dead
+   centre either way) and iPad portrait. Same two columns as desktop — today left, overview
    + rail right — but split exactly 50/50 with only the --seam
    groove between them, so the seam lands on the fold and no
    panel or card ever crosses it. The shell runs full-bleed
@@ -2428,8 +2428,10 @@ html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
    as wide as the screen allows, and type / panel density step
    down one notch from desktop so a ~333px column does not feel
    squeezed. Below 640px the phone layout is untouched; at
-   900px and up the 55/45 desktop tier above takes over. */
-@media(min-width:640px) and (max-width:899px){
+   1024px and up the 55/45 desktop tier above takes over, so
+   the Duo opened landscape (951px) keeps its seam on the fold
+   instead of the 55/45 split cutting through the left column. */
+@media(min-width:640px) and (max-width:1023px){
   .shell{max-width:none}
   html[data-kind="minimal"] .shell{max-width:none;margin:0;border-radius:0;
     box-shadow:none;overflow:clip;
@@ -2593,7 +2595,7 @@ html[data-kind="minimal"] .rail-card .budgetbar i.over{background:#d64545}
   <div class="topbar">
     <span class="segs" aria-hidden="true"><i class="r"></i><i class="c"></i><i class="b"></i></span>
     <span class="date num" id="topDate"></span>
-    <span class="demo" id="saveState">本機保存 · v49</span>
+    <span class="demo" id="saveState">本機保存 · v50</span>
     <button class="sndkey" id="settingsKey" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
@@ -2886,7 +2888,7 @@ function saveState(){
 }
 function syncSaveLabel(){
   var el=document.querySelector("#saveState");
-  if(el)el.textContent=storageOk?"本機保存 · v49":"未能本機保存 · v49";
+  if(el)el.textContent=storageOk?"本機保存 · v50":"未能本機保存 · v50";
 }
 
 /* ---------- little objects that sit on the material ---------- */
